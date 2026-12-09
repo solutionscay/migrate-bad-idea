@@ -9,3 +9,13 @@ filemaker-source/saxml/*.xml
 
 # macOS metadata
 .DS_Store
+
+# .NET build output
+bin/
+obj/
+publish/
+
+# SQLite databases (demo and test)
+*.db
+*.db-shm
+*.db-wal

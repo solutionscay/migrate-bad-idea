@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../BadIdea.Contracts/BadIdea.Contracts.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- Seed data: the real FileMaker export. The build copies it to the output, so a publish and the image contain it. -->
+  <PropertyGroup>
+    <ExportDir>$(MSBuildThisFileDirectory)../../filemaker-source/exports/2026-12-09_082427/</ExportDir>
+    <SeedTables>OrderStatus;ProcessStatus;ProcessID;Shipping;Material;Laser;Product;CutSheet;ProductOnSheet;CutSheetFilesForSheets;Job;SubJob;SubJobTask;LaserTaskTimes;containers_manifest</SeedTables>
+  </PropertyGroup>
+  <ItemGroup>
+    <SeedTable Include="$(SeedTables)" />
+    <Content Include="@(SeedTable->'$(ExportDir)%(Identity).csv')" Link="seed/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ExportDir)containers/CutSheet/**/*" Link="seed/containers/CutSheet/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,36 @@
+using BadIdea.Contracts;
+using BadIdea.Server.Data;
+using BadIdea.Server.Laser;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    // appsettings.json and the seed folder are next to the program, also when the start folder is different.
+    ContentRootPath = AppContext.BaseDirectory,
+});
+
+builder.Services.AddDbContext<ShopDb>((services, options) =>
+{
+    var path = Path.GetFullPath(services.GetRequiredService<IConfiguration>()["Database:Path"] ?? "data/badidea.db");
+    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+    options.UseSqlite(new SqliteConnectionStringBuilder { DataSource = path }.ToString());
+});
+builder.Services.AddScoped<Seeder>();
+builder.Services.AddScoped<LaserQueries>();
+builder.Services.AddScoped<LaserCommands>();
+builder.Services.ConfigureHttpJsonOptions(options => ApiJson.Configure(options.SerializerOptions));
+builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(options.PayloadSerializerOptions));
+
+var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+    await scope.ServiceProvider.GetRequiredService<Seeder>().RunAsync();
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapLaserApi();
+app.MapHub<EventsHub>(ApiRoutes.Hub);
+app.Run();
+
+public partial class Program;
