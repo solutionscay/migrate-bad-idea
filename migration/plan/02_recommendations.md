@@ -1,5 +1,7 @@
 # Technology and Architecture Recommendation
 
+> **Decision for the proof of concept (2026-12-09, project owner).** The proof of concept in `src/` does not use the TypeScript and PostgreSQL recommendation below. It uses a .NET desktop client (Avalonia), an ASP.NET Core minimal API, SQLite through EF Core in WAL mode, and SignalR for live updates. Only the server opens the database. The rest of this file and of the plan is unchanged: the schema names (04), the laser endpoints (05), the screen (06) and the laser rules (07) still apply. `SELECT ... FOR UPDATE` becomes `BEGIN IMMEDIATE`, and the partial unique indexes stay.
+
 Every choice in this file is a **product decision**. No stakeholder has set weights, named a team stack or stated hosting constraints yet (D-27 to D-31, D-57 to D-62 are `unavailable`). The candidates below are ranked only by hard gates and by what the objects show. Revisit this file once D-03, D-04 and D-58 are answered.
 
 ## Decision basis
