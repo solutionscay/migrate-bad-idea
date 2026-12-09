@@ -1,0 +1,18 @@
+source_id,source_hash,kind,file,id,name,records,record_rules,field_rules,layouts,value_lists,scripts,flags,extended,target_role,open_question
+Bad_Idea_New.fmp12/privilege-sets/1-Full_Access.txt,79a19561dac1b3ae2fc484d01ab96583dd655183a60bdca5cdd8bc22518940f2,privilege-sets,Bad Idea New.fmp12,1,[Full Access],all,none,none,all,all,all,"allowModifyPassword
+manageAccounts
+managedExtended
+menu=All
+overrideValidationWarning
+exporting
+printing",fmreauthenticate10,admin: full read/write/delete on all data plus user and role management and schema/design rights (the target app's administrator role),"The only active account (Admin) uses this set, and the file auto-signs in as Admin with an empty password (see objects/Bad_Idea_New.fmp12/file/0-options.txt), so in practice every user runs with full access. Which real user groups exist and which of them should keep admin rights in the target?"
+Bad_Idea_New.fmp12/privilege-sets/2-Data_Entry_Only.txt,60a6c12bc7d4d5933c85836faefc6523d48cfa537da4f97a4d5eb61aca2401ef,privilege-sets,Bad Idea New.fmp12,2,[Data Entry Only],all,none,none,view-only,view-only,executable-only,"allowModifyPassword
+menu=All
+idleDisconnect
+exporting
+printing",fmreauthenticate10,"editor: create, view, edit and delete on all records, no design or account management, may export and print","No account uses this set (objects/Bad_Idea_New.fmp12/accounts/). It is the FileMaker default set, unchanged. Is an editor role needed in the target, and should it keep delete rights?"
+Bad_Idea_New.fmp12/privilege-sets/3-Read-Only_Access.txt,07271326a9f958165add18f6753f9e4a2d5be1926207aea80480eefc837f4ab6,privilege-sets,Bad Idea New.fmp12,3,[Read-Only Access],view-only,none,none,view-only,view-only,executable-only,"allowModifyPassword
+menu=All
+idleDisconnect
+exporting
+printing",fmreauthenticate10,"viewer: read-only on all records (FileMaker still lets this set write global fields), may export and print","Only the inactive [Guest] account uses this set. Is a read-only role needed in the target, and should viewers keep export and print rights?"

@@ -1,0 +1,312 @@
+{
+  "format_version": 2,
+  "objects": "migration/objects",
+  "kinds": [
+    "tables"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 30,
+  "entries": [
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/148-Job.txt",
+      "source_hash": "bee807ce7a0a26c76824838936d741bca61b3aae4ff2cc424ebde3f5bff36576",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "148",
+      "name": "Job",
+      "lines": 282,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/149-Product.txt",
+      "source_hash": "98fdb6e1ad91db78e2b0b783d39c8af02dce6a415470c0e229f7a4b77f3b61d0",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "149",
+      "name": "Product",
+      "lines": 234,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt",
+      "source_hash": "2ff6e1bb4d648419a81cbdc89083d2106e6bdbf894aab8b980a36bc2973d1866",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "150",
+      "name": "ProductOnSheet",
+      "lines": 37,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/151-CutSheet.txt",
+      "source_hash": "a3b4568d785d01731644b859a3f6b520960f04a06503a36027c2026d1f8dd0c6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "151",
+      "name": "CutSheet",
+      "lines": 72,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/152-SubJob.txt",
+      "source_hash": "8ea77c6930f34bdee830f56486c9760dc447cba51b64819c1e635f0c15e3287c",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "152",
+      "name": "SubJob",
+      "lines": 247,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/154-OrderStatus.txt",
+      "source_hash": "4a504fae9554aecd719b95fd16e958e9cab7d971d7b6adbb1b7c95aed88d3e68",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "154",
+      "name": "OrderStatus",
+      "lines": 21,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/156-Material.txt",
+      "source_hash": "0f033e30bb1bc2280e55fb77d4d44cf398fe87221e2caf5e2c64eefaa8bef1b0",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "156",
+      "name": "Material",
+      "lines": 33,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/157-BrakeProfilesForProduct.txt",
+      "source_hash": "88c775a1b2661e265d307c15b70db4987a0f1a561d7975c55c5b3adaebd7176b",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "157",
+      "name": "BrakeProfilesForProduct",
+      "lines": 20,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt",
+      "source_hash": "bf0fe81e5f8d25338ccea1d0e6094bd158e1600b1c71b6b26e0c8d5d83e75de7",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "158",
+      "name": "BrakeContainers",
+      "lines": 32,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/159-BlastProfile.txt",
+      "source_hash": "db49861c3c53a15e677bd75fcc68b0475a3a0116527c7b9506a305b4bef17dba",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "159",
+      "name": "BlastProfile",
+      "lines": 37,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/160-WeldProfile.txt",
+      "source_hash": "d85f126ed9220b25cc84870697f91edd953f9aa7c16336ba0a3036f45f422523",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "160",
+      "name": "WeldProfile",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/161-TapToolingProfile.txt",
+      "source_hash": "b97d3f06665ecb5a2c530059d9660774a49714f4d09f5f2021694c762a65c79c",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "161",
+      "name": "TapToolingProfile",
+      "lines": 28,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt",
+      "source_hash": "52efa89eec8777b8624b3ed683b52dd3ac2532c701f8e32ff4952e7915fdc708",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "162",
+      "name": "FinishingContainers",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt",
+      "source_hash": "a5d9127db12b18c350964b58341c8ee9d34bf5288e26ccf48f2dc38bcc24b277",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "163",
+      "name": "WeldProfileSpecs",
+      "lines": 39,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt",
+      "source_hash": "10ad73b7d162d2034cd029724751d79c414637a784e052a9184eac85315abb7f",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "164",
+      "name": "TapToolingDetail",
+      "lines": 30,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/165-WeldContainers.txt",
+      "source_hash": "135d9e16d783a9d3fc73fdabeb72f930e003709f89202ef67e62442ea8dad7e7",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "165",
+      "name": "WeldContainers",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt",
+      "source_hash": "71dfbf54cc952558b48eb89131191b88319f880982b318ca844c9eff3fcee3b6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "167",
+      "name": "BrakeProfiles",
+      "lines": 31,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/168-Welder.txt",
+      "source_hash": "e5b61960a1c1ac269b390bce2258d2dd81efdaeae2036a00002f63d9cecc55ea",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "168",
+      "name": "Welder",
+      "lines": 12,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt",
+      "source_hash": "4c8c8fb84ce85151cd891ca69068ba3f4f7d402029cc561f5c7947dc02da4409",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "171",
+      "name": "WeldProfilesForProduct",
+      "lines": 25,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt",
+      "source_hash": "848f0860947f3af9fe15349b06b0fd82a9a940b998ec5c1bafc95f886f73a732",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "172",
+      "name": "TapToolingContainers",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/173-BlastProfileForProduct.txt",
+      "source_hash": "0873e19efbf90c5c3c6de78ded2d468f935a36af9f06823a8c9be0341a24925a",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "173",
+      "name": "BlastProfileForProduct",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/174-Shipping.txt",
+      "source_hash": "69e07787d7f1d80e13041473a058fb76bc779cbaede7d3eac0dd3bf199486160",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "174",
+      "name": "Shipping",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/175-ProcessID.txt",
+      "source_hash": "e3ae7b575e8d9db320e2cf043352fb7672669b03bb74431122a068c68ce42d42",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "175",
+      "name": "ProcessID",
+      "lines": 30,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/176-SubJobTask.txt",
+      "source_hash": "50d5970e7c3f57c0ffc8624650d383b760f9a58d0f0bb9974b2152c69c4ff206",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "176",
+      "name": "SubJobTask",
+      "lines": 139,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt",
+      "source_hash": "8d8acc688dad3c272998df861dc533befbf31c78f7e1539a03a97decd1596157",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "177",
+      "name": "ProcessStatus",
+      "lines": 18,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/179-globalCompleted.txt",
+      "source_hash": "f9fbfac8264d993fbcf8d0953126bfd4965c6b3a036fc55719495396b2233de2",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "179",
+      "name": "globalCompleted",
+      "lines": 13,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/181-Laser.txt",
+      "source_hash": "6f94846ca67c204a36fda93f7a8a59d704cc4e20cfa214b32f69625cb975978e",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "181",
+      "name": "Laser",
+      "lines": 28,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt",
+      "source_hash": "5884c6a6e50c98c8848b5b6186f77e07fa344991b097096f74856842512c3fa3",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "182",
+      "name": "CutSheetFilesForSheets",
+      "lines": 70,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/184-LaserTaskTimes.txt",
+      "source_hash": "4320641eebf60891209008bde949804292fd6dbdfc9c36ea6e03532e1ce8c1dd",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "184",
+      "name": "LaserTaskTimes",
+      "lines": 97,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/tables/185-TaskTimes.txt",
+      "source_hash": "00c469a977063984875fb972c67d85e4d96abcf20ee6bd575c742484f67cb655",
+      "file": "Bad Idea New.fmp12",
+      "kind": "tables",
+      "id": "185",
+      "name": "TaskTimes",
+      "lines": 76,
+      "output_file": "tables/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    }
+  ]
+}

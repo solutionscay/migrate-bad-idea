@@ -1,0 +1,14 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/file/0-options.txt,ca7771b7b5e0d35d8875bd03af7298bdd0dc028cf430da0bd705f217b0062a7f,file,Bad Idea New.fmp12,0,options,"File-level options of Bad Idea New.fmp12: on open it signs in automatically as Admin without showing sign-in fields, opens the Master Job Queue layout, and runs ScreenSetup when the first window opens.","encryption off (Encryption type=0)
+minimum version 12.0
+auto sign-in as account Admin
+ShowSignInFields=False
+AllowKeychainAccessToSavePassword=True
+RequireIOSPasscode=False
+HideAllToolbars=False
+open layout 75 Master Job Queue
+OnFirstWindowOpen -> script 30 ScreenSetup
+default menu set 1 [Standard FileMaker Menus]","objects/Bad_Idea_New.fmp12/scripts/30-ScreenSetup.txt (shows menubar, hides and locks toolbars, turns off formatting bar, then runs script 60 ""29 GetLaserQueue"")
+objects/Bad_Idea_New.fmp12/accounts/2-Admin.txt
+objects/Bad_Idea_New.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt
+layout 75 Master Job Queue",startup-logic,"The file auto-signs in as Admin (empty password, full access), so FileMaker security is effectively off. What should the target login and landing screen be (Master Job Queue, then the laser queue loaded by ""29 GetLaserQueue"")?"

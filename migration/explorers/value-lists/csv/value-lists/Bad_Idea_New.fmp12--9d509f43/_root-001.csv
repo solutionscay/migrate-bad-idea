@@ -1,0 +1,144 @@
+source_id,source_hash,kind,file,id,name,source,values,stored_display,related_to,used_by,target,open_question
+Bad_Idea_New.fmp12/value-lists/6-vlProductID.txt,e2cbcc4bda69d30ad76dbd23867c9061f478a94b23061679958cbbc1686bad65,value-lists,Bad Idea New.fmp12,6,vlProductID,field,JobProduct::ProductID#6 (base table Product),stored: JobProduct::ProductID#6; display: also JobProduct::Description#7,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/tables/185-TaskTimes.txt",lookup-query,
+Bad_Idea_New.fmp12/value-lists/8-vlPriority.txt,7eab99f6aec7daa09295414c213d377ca9248eb8b98687d90c9ecb86e62b072f,value-lists,Bad Idea New.fmp12,8,vlPriority,custom,"3: 1, 2, 3 (job priority)",same,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/162-Master_Job_Print_Layout.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt",enum,Priority is a Number field: keep 1-3 as a check constraint or enum?
+Bad_Idea_New.fmp12/value-lists/18-vlCutSheetDropDownRelated.txt,3b90ad7dbff747803a760fd165d615db34f46e63c9d497cf56f91681dc4a9ba4,value-lists,Bad Idea New.fmp12,18,vlCutSheetDropDownRelated,field,CutSheetReference::CutSheetID#6 (base table CutSheet),stored: CutSheetReference::CutSheetID#6; display: also CutSheetReference::Description#8,ProductsOnCutSheetOnJob,objects/Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt,lookup-query,Used only on layout 163-CutSheet_Entry_Copy (a copy) and as inactive validation in CutSheet and ProductOnSheet: still needed?
+Bad_Idea_New.fmp12/value-lists/20-vlStatus.txt,a2b2ad58c78e92559fe62b25f124284fece454934dced8fb80c1ab1463ff27d5,value-lists,Bad Idea New.fmp12,20,vlStatus,field,JobStatus::StatusID#7 (base table OrderStatus),same,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/tables/148-Job.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/21-vlMaterial.txt,9f9a7333b1dd48eeca43563c3c700a31e12656fd4e673b124439a5964a288f57,value-lists,Bad Idea New.fmp12,21,vlMaterial,field,Material::MaterialID#6,stored: Material::MaterialID#6; display: also Material::Description#7,,"objects/Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/22-vlCutSheetDropDown_Copy.txt,91a71656881a520968b195b8fceb8105b861d38aec8d6cc34308d3519535c494,value-lists,Bad Idea New.fmp12,22,vlCutSheetDropDown Copy,field,QuantityOnPartEntry::CutSheetID#6 (base table ProductOnSheet),stored: QuantityOnPartEntry::CutSheetID#6; display: also CutSheetOnPartEntry::Description#8 (another occurrence),ProductEntry,none found,drop-candidate,No use found: drop?
+Bad_Idea_New.fmp12/value-lists/24-vlCutSheetDropDownJobAll.txt,3aad5ce76cbb5044de0badd054edadfab077dc67b3e5684b4af29abc7139a04f,value-lists,Bad Idea New.fmp12,24,vlCutSheetDropDownJobAll,field,CutSheetReference::CutSheetID#6 (base table CutSheet),stored: CutSheetReference::CutSheetID#6; display: also CutSheetReference::Description#8,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt
+objects/Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt",lookup-query,
+Bad_Idea_New.fmp12/value-lists/25-vlBrakeProfile.txt,340e38d911fd5d37e8e5262e1c4b5e59b0efe9295f1d6debcc41bdd5aa5f0482,value-lists,Bad Idea New.fmp12,25,vlBrakeProfile,field,BrakeProfiles::BrakeProfileID#6,stored: BrakeProfiles::BrakeProfileID#6; display: also BrakeProfiles::Description#9,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/26-vlWeldProfile.txt,588184fc33f9c0f58d3fd18d9dcb0c072876ccceef588b6806ad9a037d3a80e8,value-lists,Bad Idea New.fmp12,26,vlWeldProfile,field,WeldProfiles::WeldProfileID#7 (base table WeldProfile),stored: WeldProfiles::WeldProfileID#7; display: also WeldProfiles::Description#8,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/27-vlWelderID.txt,884b306371c94f6dab845cc562a110487d4cea673b416114af3e998ab49a06b2,value-lists,Bad Idea New.fmp12,27,vlWelderID,field,Welder::WelderID#6,same,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/53-WeldProfiles.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/28-vlBlastProfiles.txt,1710f91170587ddf33a13ffb199c288500665a21d3c5fd457d3809bdf5cb1283,value-lists,Bad Idea New.fmp12,28,vlBlastProfiles,field,BlastProfile::BlastProfileID#6,stored: BlastProfile::BlastProfileID#6; display: also BlastProfile::Description#7,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/29-vlTapTooling.txt,889e1d3e640691eca1cd99c3093cf6663c80e2658edbbdda1a0ab3dd79dffebd,value-lists,Bad Idea New.fmp12,29,vlTapTooling,field,TapToolingDetail::TapToolingID#6,stored: TapToolingDetail::TapToolingID#6; display: also TapToolingDetail::Description#7,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/30-vlCutSheetDropDownJobforJob.txt,f67a8957462bcf798a0fba8331dcaa12646da7d7910010aefae56689ba303c98,value-lists,Bad Idea New.fmp12,30,vlCutSheetDropDownJobforJob,field,CutSheetReference::CutSheetID#6 (base table CutSheet),stored: CutSheetReference::CutSheetID#6; display: also CutSheetReference::Description#8,Job,"objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt",lookup-query,"Related-only from Job: the cut sheets that hold the job's product (Job -> JobProduct -> ProductOnSheet -> CutSheetReference, rel 44, 45, 37)."
+Bad_Idea_New.fmp12/value-lists/31-vlShipping.txt,271a7ab6169a3e0fd76e537361c3eea873f6f1c517f5e47014f3653424940b2d,value-lists,Bad Idea New.fmp12,31,vlShipping,field,ShippingJob::ShippingID#6 (base table Shipping),stored: ShippingJob::ShippingID#6; display: also ShippingJob::Description#8,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/162-Master_Job_Print_Layout.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/32-vlProcessID.txt,c4835b0a73f659ff8fce0f36f3d02919453aba8dd94391d0598a24acd69dccaa,value-lists,Bad Idea New.fmp12,32,vlProcessID,field,"ProcessID::ProcessID#6
+inactive: custom values Brake, Weld, Blast, Tap, Finishing",same,,"objects/Bad_Idea_New.fmp12/tables/152-SubJob.txt
+objects/Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+objects/Bad_Idea_New.fmp12/tables/185-TaskTimes.txt",reference-table,"ProcessID table has 7 records; formulas also use Laser and Completed. Which processes may a task, task time and SubJob::gCurrentProcess take?"
+Bad_Idea_New.fmp12/value-lists/33-vlProcessStatus.txt,afe0c9345c01005c43a02f1340e95119f850d58ecf3c086bfc60a317653e8a29,value-lists,Bad Idea New.fmp12,33,vlProcessStatus,field,"ProcessStatus::StatusID#6 (5 records; formulas use Ready, In Work, Paused)",same,,objects/Bad_Idea_New.fmp12/tables/176-SubJobTask.txt,reference-table,
+Bad_Idea_New.fmp12/value-lists/34-vlJobQueueProductID.txt,dfe120e28b23afd6d263d4eb4e6ace13ff0d80b68f9f06fbaf7533bbd519ed80,value-lists,Bad Idea New.fmp12,34,vlJobQueueProductID,field,SubJobProduct::ProductID#6 (base table Product),stored: SubJobProduct::ProductID#6; display: also SubJobProduct::Description#7,JobQueue,none found,drop-candidate,No use found: drop?
+Bad_Idea_New.fmp12/value-lists/35-vlJobEntryQueueStatus.txt,7f3e8d30f3c62b5561e5edff4c50297e9fbef483757582f8a99db5f880e83c0c,value-lists,Bad Idea New.fmp12,35,vlJobEntryQueueStatus,custom,"5: Canceled, In Queue, Entry, On Hold, Pending (job status choices on job entry)
+inactive: field JobStatus::StatusID#7",same,,"objects/Bad_Idea_New.fmp12/layouts/162-Master_Job_Print_Layout.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt",enum,"Job::JobStatusID validates against vlStatus (OrderStatus); these 5 must be a subset of OrderStatus values: confirm, and whether this list is a UI filter of the reference table."
+Bad_Idea_New.fmp12/value-lists/37-vlProcessIDPartEntry.txt,50a5e2af67c067d0c46c51b32a3afdf0baba611b63e8a7cf6228cbd0cc9cd038,value-lists,Bad Idea New.fmp12,37,vlProcessIDPartEntry,custom,"5: Brake, Weld, Blast, Tap, Finishing (secondary processes selectable for a part)
+inactive: field ProcessID::ProcessID#6",same,,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt",enum,Same values as the ProcessID table without Laser/Completed: keep as a filtered view of the process reference table?
+Bad_Idea_New.fmp12/value-lists/38-vlLaserAll.txt,abf70cc3e6d3665838c8dd487829d4a89ee3a6d975e2da517f5c94fd05f46b14,value-lists,Bad Idea New.fmp12,38,vlLaserAll,field,"Laser::LaserID#6
+inactive: custom values Ventis 1, Ventis 2",same,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt
+objects/Bad_Idea_New.fmp12/tables/148-Job.txt
+objects/Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt",reference-table,
+Bad_Idea_New.fmp12/value-lists/39-vlLaserAvailable.txt,b6c1613f8570f383fb3925f451ff3874dfd9a3151c64bfd529f17f54efdd47f5,value-lists,Bad Idea New.fmp12,39,vlLaserAvailable,field,"CutSheetFilesForJobs::LaserID#6 (base table CutSheetFilesForSheets)
+inactive: custom values Ventis 1, Ventis 2",same,Job,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt",lookup-query,Related-only from Job: lasers that have a cut sheet file for the job's cut sheet (rel 167).
+Bad_Idea_New.fmp12/value-lists/40-vlJob.txt,296a080d60807c58dd97faf98898b8c46cd1bbc925337e54e16156df6e8c644e,value-lists,Bad Idea New.fmp12,40,vlJob,field,Job::JobID#6,stored: Job::JobID#6; display: also Job::Description#10,,"objects/Bad_Idea_New.fmp12/tables/181-Laser.txt
+objects/Bad_Idea_New.fmp12/tables/184-LaserTaskTimes.txt",lookup-query,
+Bad_Idea_New.fmp12/value-lists/41-vlMasterQueueStatusLaser.txt,388ab4a4902e86f1211342febfd5e8f40d841d86fe9034877beee4111d98ab05,value-lists,Bad Idea New.fmp12,41,vlMasterQueueStatusLaser,custom,"5: Canceled, In Queue, In Progress, On Hold, Pending (job status choices on queue/scheduling layouts)
+inactive: field JobStatus::StatusID#7",same,,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt",enum,Differs from vlJobEntryQueueStatus (In Progress instead of Entry); both must be OrderStatus values: confirm the allowed status transitions per screen.
+Bad_Idea_New.fmp12/value-lists/42-vlShowCompleted.txt,7b42bd5ec2f0ab24264f431dad1ca8ee6d0fd65cb0bd6be1fc72af9a8f133eb3,value-lists,Bad Idea New.fmp12,42,vlShowCompleted,custom,1: Task Complete (checkbox toggle),same,,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt",ui-only,Checkbox for Job::gFilterShowCompleted on queue layouts: a UI filter toggle.

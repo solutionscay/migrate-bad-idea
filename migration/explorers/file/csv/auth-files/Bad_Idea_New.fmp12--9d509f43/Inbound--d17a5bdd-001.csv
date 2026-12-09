@@ -1,0 +1,3 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/auth-files/2-InboundAuthorization.txt,ce29040f2319d5e5219fa58a72045fc7f28f0d6cc2e116869efafe51148cb24f,auth-files,Bad Idea New.fmp12,2,InboundAuthorization,"Inbound file authorization: the file ""Content Management"" may access this file (granted by Admin on 1/26/2024).","direction inbound
+filenames ""Content Management""","unresolved: file ""Content Management"" is not in this DDR set",unresolved,Content Management is allowed to read this file. Does it actually pull data from Bad Idea New (making it a downstream consumer the target must serve through an API)? Its DDR is not in this set.

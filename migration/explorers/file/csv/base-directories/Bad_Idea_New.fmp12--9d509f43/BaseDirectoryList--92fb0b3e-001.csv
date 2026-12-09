@@ -1,0 +1,7 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/base-directories/0-BaseDirectory.txt,2fd19a093cf5396478dee5dc3f643ed4fcde1716a5fdd3a0e98974c70f9e4f77,base-directories,Bad Idea New.fmp12,0,BaseDirectory,"Base directory for externally stored container data, at the relative path ""Content Management/"".",base directory id=0: Content Management/,"objects/Bad_Idea_New.fmp12/tables/151-CutSheet.txt (Image)
+objects/Bad_Idea_New.fmp12/tables/149-Product.txt (image)
+objects/Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt (BrakeContainer)
+objects/Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt (Container)
+objects/Bad_Idea_New.fmp12/tables/165-WeldContainers.txt (Image)
+objects/Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt (Image)",container-storage,"The DDR does not say which of the six container fields store data externally in this directory. Which containers use external storage, and where does the ""Content Management/"" folder live relative to the hosted or local file?"

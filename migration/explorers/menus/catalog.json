@@ -1,0 +1,293 @@
+{
+  "format_version": 2,
+  "objects": "migration/objects",
+  "kinds": [
+    "custom-menu-sets",
+    "custom-menus"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 28,
+  "entries": [
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menu-sets/1-Standard_FileMaker_Menus.txt",
+      "source_hash": "490e9e0e76f7db1aba305d0650a6d7df0599e4f77271a15c4ee99ef621e23d93",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menu-sets",
+      "id": "1",
+      "name": "[Standard FileMaker Menus]",
+      "lines": 5,
+      "output_file": "custom-menu-sets/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menu-sets/2-BadIdeaMenuSet.txt",
+      "source_hash": "30e3bed886a99e77e65afb52f73522cb2041f8a3bd4f26fb044b2ba130a1341c",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menu-sets",
+      "id": "2",
+      "name": "BadIdeaMenuSet",
+      "lines": 7,
+      "output_file": "custom-menu-sets/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/1-Format.txt",
+      "source_hash": "58d295fc257531673b5378c61788617f162011e2d62d1a94f2321761813d6e8f",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "1",
+      "name": "[Format]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/2-Scripts.txt",
+      "source_hash": "c9b4261efb19478ad7d090b98f5adbf28687e7cedd12d034dcf24c4da7da2a20",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "2",
+      "name": "[Scripts]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/3-Window.txt",
+      "source_hash": "21c3890e7fb62affbd6d105c43bdf9be8e6a980c0f9dbad905bcd656c86fd561",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "3",
+      "name": "[Window]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/4-Recent.txt",
+      "source_hash": "7a08af2b71f7df0347e3843de22fcc50e737a129ac47ebf448c035fc34023ea2",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "4",
+      "name": "[Recent]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/5-Import_Records.txt",
+      "source_hash": "8593487f9751c80c1a8e2ffb67853d04d2c5f17f89e0a2e04ca3d55a25ae1f96",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "5",
+      "name": "[Import Records]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/6-Save_Send_Records_As.txt",
+      "source_hash": "c69c2c524018b40501d4b4027e7f01314ccf7677dd7c505bc263660319b20b1a",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "6",
+      "name": "[Save/Send Records As]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/7-Go_to_Layout.txt",
+      "source_hash": "e1477c0a1642bb6540861b760926056471741fde95cbc0e9fef56d8bd032a543",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "7",
+      "name": "[Go to Layout]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/8-Align_Text.txt",
+      "source_hash": "9f6c62053f1cad4cc18e2de6d664dd0eb24634560517e2b248e688dd64ef13a4",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "8",
+      "name": "[Align Text]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/9-Manage.txt",
+      "source_hash": "81da2e50c28c16378258b35036931cd0a94b704b5df4161e89059303ef1a9fe4",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "9",
+      "name": "[Manage]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/10-Find_Replace.txt",
+      "source_hash": "025d1cdf7c953cd4ec90be2cfbbc0f265d112a2228ec88ee584ece922da2fcc6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "10",
+      "name": "[Find/Replace]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/11-Font.txt",
+      "source_hash": "36628ee793e15287879a8e2dc8f223c76165c9a8d0e61769c3d334abdc6067e8",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "11",
+      "name": "[Font]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/12-Line_Spacing.txt",
+      "source_hash": "1846b171eb554adae8795b0a384928a990770d01cf67d9b9ca1f737a4bb88dce",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "12",
+      "name": "[Line Spacing]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/13-Sharing.txt",
+      "source_hash": "16be08a3bfe2d61d709afe2579d77a82054a36e690c0b405cc44a1403a76febd",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "13",
+      "name": "[Sharing]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/14-Go_to_Request.txt",
+      "source_hash": "6e030667486af2923515f1bcc0d6ba8a01085cd5e2f4a441c7e4d09e064f8d95",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "14",
+      "name": "[Go to Request]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/15-Go_to_Record.txt",
+      "source_hash": "aab607c031473cedf40a6eea455c62392668c627a91bb02fd6d1591bda7193e3",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "15",
+      "name": "[Go to Record]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/16-Show_Window.txt",
+      "source_hash": "c8cca0bbe665da474f7b867dccb695810d1b3ac7e105304131701e2c141e870b",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "16",
+      "name": "[Show Window]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/17-Size.txt",
+      "source_hash": "81f331cc6465bf06b53e21b95f199e060aee641b0eef62bb463708151266cf2c",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "17",
+      "name": "[Size]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/18-Spelling.txt",
+      "source_hash": "733d8ea390eb7f56e6417218d49ee13116a6e66bb541b438332bca77a3effa45",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "18",
+      "name": "[Spelling]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/19-Style.txt",
+      "source_hash": "cce2653e270f3642d9314de51e6f6bf25d9f35077763566db89687149d8f3be1",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "19",
+      "name": "[Style]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/20-Text_Color.txt",
+      "source_hash": "22d1def70d84fa01014a333fb789d22051ff96148119e77b5363676b2bfa0ec2",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "20",
+      "name": "[Text Color]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/21-Saved_Finds.txt",
+      "source_hash": "da7ecc0f5dbddcf2fba97aef5a91f41e3353831953951e974c87a1c7f7a26ce7",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "21",
+      "name": "[Saved Finds]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/22-Send.txt",
+      "source_hash": "66dc5de221ef7a032845e24fa57ec97c5f498f6b66ad29a9aadaec4fa58c1e1d",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "22",
+      "name": "[Send]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/23-Favorites.txt",
+      "source_hash": "c33cada1c2296b582eba1c0bdb24bdd2498e093625f1c10d28b578cf574d08d3",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "23",
+      "name": "[Favorites]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/24-Hosts.txt",
+      "source_hash": "a5270acc699355bd782e7ac4c4008461437600e6273602a7689875b3bdc4dbb7",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "24",
+      "name": "[Hosts]",
+      "lines": 11,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/25-Mode.txt",
+      "source_hash": "6ba3e7aac2bccbd7003d40aa6cfa9a7c9309a1c360ae059f8de9798de47b8fe6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "25",
+      "name": "Mode",
+      "lines": 28,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/custom-menus/26-Scheduling.txt",
+      "source_hash": "d5a2c1f3060193efd0983c81ebbc573012a56eb951ba388210a9c21b39158c5a",
+      "file": "Bad Idea New.fmp12",
+      "kind": "custom-menus",
+      "id": "26",
+      "name": "Scheduling",
+      "lines": 110,
+      "output_file": "custom-menus/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    }
+  ]
+}

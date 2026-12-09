@@ -1,0 +1,303 @@
+source_id,source_hash,kind,file,id,name,type,owner,tier,purpose,reads,writes,calls,callers,external,open_question
+Bad_Idea_New.fmp12/scripts/6-FilterJobEntry.txt,5f8a9d90077ff290700a37859ba526c7bde5d99f35b46a4da887b0e394ce2b2c,scripts,Bad Idea New.fmp12,6,FilterJobEntry,find-query,server-query,tier1,"Filters the Job Entry list by the status, job ID and product ID typed into global filter fields. With no status filter it shows only jobs whose status has sequence 1..3; results are sorted by job ID.","Job::gFilterStatus#21
+Job::gFilterJobID#22
+Job::gFilterProductID#23
+Job::JobStatusID#11 (find criterion step 7)
+JobStatus::Sequence#8 (find criterion step 9)
+Job::JobID#6 (find criterion step 12)
+SubJob::ProductID#7 (find criterion step 15)
+Job::ProductID#7 (find criterion step 17, cleared)
+SubJob::ProductID#7 (find criterion step 18, cleared)
+Job::JobID#6 (sort key step 21)",none,none,objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt (Field key=126 OnObjectModify; Field key=122 OnObjectExit; Field key=123 OnObjectExit),none,"Default filter JobStatus::Sequence 1..3 (step 9) defines which jobs the Job Entry screen shows; the OrderStatus records (which status names have sequence 1, 2, 3) are data, not in the DDR. Which statuses are these?"
+Bad_Idea_New.fmp12/scripts/8-2_Copy_SubJobs.txt,ce1297ea0b4146740a48e61a8792189ca9b876461b57b59e4aa9178b8713307b,scripts,Bad Idea New.fmp12,8,2 Copy SubJobs,orchestration,server-domain,tier1,"Releases a job to production: sets the job to 'In Queue' with laser status 'Ready', then for each product on the job's cut sheet creates a SubJob (part quantity = sheets needed x parts per sheet) and a routing of SubJobTask rows: Laser 'Ready', then Brake, Weld, Blast, Tap, Finishing as 'Waiting' when ticked on the product, and a final 'Completed' task 'Waiting'.","Job::CutSheetID#17
+Job::JobID#6
+Job::cSheetsNeededForJob#18
+QuantityPerSheet::CutSheetID#6 (find criterion step 8)
+QuantityPerSheet::ProductID#7
+QuantityPerSheet::Quantity#8
+JobProduct::ProductID#6 (find criterion step 31)
+JobProduct::chkSubProcesses#32","Job::JobStatusID#11 (step 4, current record)
+Job::LaserStatus#27 (step 5, current record)
+SubJob::ProductID#7 (step 16, new record)
+SubJob::JobID#6 (step 17, new record)
+SubJob::PartQuantity#10 (step 19, new record)
+SubJob::SheetQuantity#12 (step 20, new record)
+SubJobTask::ProductID#6 (steps 24 38 47 56 65 74 82, new record)
+SubJobTask::JobID#7 (steps 25 39 48 57 66 75 83, new record)
+SubJobTask::ProcessID#8 (steps 26 40 49 58 67 76 84, new record)
+SubJobTask::TaskStatusID#9 (steps 27 41 50 59 68 77 85, new record)",none,"objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt (Button key=78 'Move To Job Queue', hidden when Count(SubJob::gFilterReady) ≠ 0)",none,"Loops over the QuantityPerSheet found set from step 9 (one row per product on the cut sheet). Step 18 (SubJob::cProcessID = ""Laser"") is disabled. Step 33 takes only the first JobProduct match for the product ID. Error capture is off: if the find in step 9 or 32 finds nothing, FileMaker shows its dialog. No check stops a second run creating duplicate SubJobs beyond the button hide condition. 'Completed' is modelled as a pseudo-process task. Process names and statuses are hard-coded text."
+Bad_Idea_New.fmp12/scripts/9-FilterParts.txt,22eb93bfe6febfc685733d0e1d9c211f427e61f1764d7aa827b21e1cb6266656,scripts,Bad Idea New.fmp12,9,FilterParts,find-query,server-query,tier3,Filters the Parts Entry list by description and product ID (contains match) from global filter fields.,"ProductEntry::gFilterDescription#23
+ProductEntry::gFilterProduct#22
+ProductEntry::Description#7 (find criterion step 6 or 8)
+ProductEntry::ProductID#6 (find criterion step 11 or 13)",none,none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Field key=41 OnObjectExit; Field key=43 OnObjectExit)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Field key=319 OnObjectExit; Button key=323; Field key=332 OnObjectModify)",none,"With an empty filter the script searches ""*"" (steps 6, 11), which excludes products whose Description or ProductID is empty. Intended? Parts Entry also runs 34 GetPartList (Show All) OnRecordLoad, which may undo this filter."
+Bad_Idea_New.fmp12/scripts/10-FilterCutSheet.txt,06a6daed8e314879561c7b4133d31bd63bbb92db114c730d9a5230e2cb62c311,scripts,Bad Idea New.fmp12,10,FilterCutSheet,find-query,server-query,tier3,"Filters the Cut Sheet Entry list by description, cut sheet ID and product on the sheet (contains match) from global filter fields.","CutSheetEntry::gFilterDescription#14
+CutSheetEntry::gFilterCutSheetID#13
+CutSheetEntry::gFilterProduct#18
+CutSheetEntry::Description#8 (find criterion step 9)
+CutSheetEntry::CutSheetID#6 (find criterion step 14)
+QuantitySheetEntry::ProductID#7 (find criterion step 19)",none,none,"objects/Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt (Field key=34 OnObjectExit; Field key=36 OnObjectExit)
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt (Field key=83 OnObjectExit; Field key=84 OnObjectExit; Field key=175 OnObjectModify)",none,When all three filters are empty the find request is empty (error captured); the found set result in that case is not shown in the DDR.
+Bad_Idea_New.fmp12/scripts/11-3_ModifyBrakeID.txt,b017f409d5cbc239e719f77439a2e4527156bbdbe6f10c8b45e0a74c0a39888c,scripts,Bad Idea New.fmp12,11,3 ModifyBrakeID,utility,drop-candidate,tier3,Refreshes the brake container and brake profile portals. Pure UI refresh (effect owner would be client-ui).,none,none,none,none found (may be called by name),none,No caller found. Confirm drop.
+Bad_Idea_New.fmp12/scripts/12-4_GetRelatedWeldContainers.txt,6030588a963c5262105bfa5919c76ce5b2d1bc5b9fe2034637a2c2334479232c,scripts,Bad Idea New.fmp12,12,4 GetRelatedWeldContainers,utility,client-ui,tier3,"When a weld profile row is entered on Parts Entry, stores its ID in a global filter so the weld container and weld spec portals show that profile, and clears the brake profile filter.",none,"ProductEntry::gFilterWeldProfileID#12 (step 1, global)
+BrakeProfiles::gBrakeFilterProfileID#10 (step 4, global)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Portal key=34 OnObjectEnter param """"; Portal key=133 OnObjectEnter param WeldProfilesForProduct::WeldProfileID)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Portal key=133 OnObjectEnter param WeldProfilesForProduct::WeldProfileID)",none,none
+Bad_Idea_New.fmp12/scripts/14-6_PopulateWeldProfileID.txt,671d67182bd5fcb381e918cc497c3c02926a55d2d19ce010fd34cc4170fb76f7,scripts,Bad Idea New.fmp12,14,6 PopulateWeldProfileID,data-change,drop-candidate,tier3,Copies the selected weld profile ID (global) into WeldProfileSpecs::WeldProfileID. Effect owner would be server-domain (sets a foreign key).,ProductEntry::gFilterWeldProfileID#12,"WeldProfileSpecs::WeldProfileID#6 (step 1, related via WeldProfileSpecs)",none,none found (may be called by name),none,No caller found; the relationship WeldProfilesForProduct->WeldProfileSpecs already allows creation. Confirm drop.
+Bad_Idea_New.fmp12/scripts/16-7_GetRelatedProductIDs.txt,652b2a89cf7b708499b04e46f283aaa92c76a83b46a6b41e13b8e4fdcdb95f2f,scripts,Bad Idea New.fmp12,16,7 GetRelatedProductIDs,utility,client-ui,tier3,"When a cut sheet row is entered on Parts Entry, stores the cut sheet ID in two global filters so the products-on-sheet and cut-sheet portals show that sheet.",none,"ProductEntry::gFilterSheet#30 (step 1, global)
+CutSheetOnPartEntry::gFilterCutSheetID#13 (step 3, global)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Portal key=75 OnObjectEnter param QuantityOnPartEntry::CutSheetID; Portal key=75 OnObjectExit param """")
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Portal key=75 OnObjectEnter param QuantityOnPartEntry::CutSheetID)",none,none
+Bad_Idea_New.fmp12/scripts/17-8_GetRelatedToolingContainer.txt,98ef0150518f8babf923fca894ddb8995482ea757f4b798440a843dce012ea61,scripts,Bad Idea New.fmp12,17,8 GetRelatedToolingContainer,utility,client-ui,tier3,"When a tap tooling row is entered on Parts Entry, stores its ID in a global filter so the tap tooling container portal shows its documents.",none,"TapToolingDetail::gFilterTapToolingID#9 (step 1, global)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Portal key=193 OnObjectEnter param TapToolingForProduct::TapToolingID)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Portal key=193 OnObjectEnter param TapToolingForProduct::TapToolingID)",none,none
+Bad_Idea_New.fmp12/scripts/18-5_ClearWeldContainers.txt,a968ab02aac3cc5fc2446d310ae417a60e6bc67bad93e035920a4365693cda3f,scripts,Bad Idea New.fmp12,18,5 ClearWeldContainers,utility,client-ui,tier3,Clears the weld profile global filter and refreshes the weld container and weld spec portals.,none,"ProductEntry::gFilterWeldProfileID#12 (step 1, global)",none,objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (OnRecordLoad),none,Only caller is the 'Parts Entry Copy' layout (OnRecordLoad); the live Parts Entry layout does not call it. Is the copy layout still used?
+Bad_Idea_New.fmp12/scripts/19-9_PopulateWeldProfileIDContainer.txt,ebd5dff46c98901ec65c6f509bd5e2c513da2d42ce8d968f0d6fdb5ad4b3e62f,scripts,Bad Idea New.fmp12,19,9 PopulateWeldProfileIDContainer,data-change,server-domain,tier2,"When the weld container portal is entered, writes the selected weld profile ID into the active WeldContainers row, linking the container document to the weld profile.",ProductEntry::gFilterWeldProfileID#12,"WeldContainers::WeldProfileID#6 (step 1, portal row)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Portal key=155 OnObjectEnter)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Portal key=155 OnObjectEnter)",none,"Runs on every portal entry, so it also overwrites the profile ID on an existing row. Is it meant only for new rows?"
+Bad_Idea_New.fmp12/scripts/22-10_GetRelatedBlastProfiles.txt,09cc29a320983ff0c3eb8b5de0100bb117925e4925c14be037bbe4bf4600c9c0,scripts,Bad Idea New.fmp12,22,10 GetRelatedBlastProfiles,utility,drop-candidate,tier3,Stores a blast profile ID from the parameter in a global filter and refreshes the blast profile portal. Effect owner would be client-ui.,none,"BlastProfile::gFilterBlastProfiles#10 (step 1, global)",none,none found (may be called by name),none,No caller found. Confirm drop.
+Bad_Idea_New.fmp12/scripts/23-11_PopulateBrakeProfileIDContainer.txt,90f4fc249513ad3fc48ace4eb59386ce89db6a9baf15b4b0ea186672473be6b3,scripts,Bad Idea New.fmp12,23,11 PopulateBrakeProfileIDContainer,data-change,server-domain,tier2,"When the brake container portal is entered, writes the selected brake profile ID (global) into the active BrakeContainers row, linking the document to the brake profile.",BrakeProfiles::gBrakeFilterProfileID#10,"BrakeContainers::BrakeProfileID#6 (step 1, portal row)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Portal key=110 OnObjectEnter)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Portal key=110 OnObjectEnter)",none,"The global it reads is set by script 25, which has no caller, and cleared by script 12; it is also placed on layout 59-BrakeProfiles. Where is it set in normal use? Runs on every portal entry, also overwriting existing rows."
+Bad_Idea_New.fmp12/scripts/25-12_GetRelatedBrakeProfiles.txt,4a21becc1906db657519ec272c7b9e382e3490cfb48d089ac8e67e49dec93c65,scripts,Bad Idea New.fmp12,25,12 GetRelatedBrakeProfiles,utility,drop-candidate,tier3,Stores a brake profile ID from the parameter in a global filter and refreshes the brake container portal. Effect owner would be client-ui.,none,"BrakeProfiles::gBrakeFilterProfileID#10 (step 1, global)",none,none found (may be called by name),none,"No caller found, but script 23 depends on the global it sets. Confirm drop."
+Bad_Idea_New.fmp12/scripts/26-13_ClearBrakeContainer.txt,98b48f1973047ba66d46cbdee191bf089e455a2325fd3a642274b8d33c8cef19,scripts,Bad Idea New.fmp12,26,13 ClearBrakeContainer,utility,drop-candidate,tier3,Clears the brake profile global filter and refreshes the brake portals. Effect owner would be client-ui.,none,"BrakeProfiles::gBrakeFilterProfileID#10 (step 1, global)",none,none found (may be called by name),none,No caller found. Confirm drop.
+Bad_Idea_New.fmp12/scripts/27-1_ResetCutSheetID.txt,cfa74a92f27504f60f7a8ae731f3d48203351144cb84bb7f31a7eaa8af0fd536,scripts,Bad Idea New.fmp12,27,1 ResetCutSheetID,data-change,server-domain,tier1,"When the product on a job changes, clears the job's cut sheet and resets quantity ordered to 1; if exactly one cut sheet carries that product it assigns that sheet automatically, otherwise it puts the cursor in the cut sheet field for the user to choose.","Job::cSheetsWithThisPart#19
+ProductOnSheet::CutSheetID#6","Job::CutSheetID#17 (step 1, current record)
+Job::QuantityOrdered#8 (step 2, current record)
+Job::CutSheetID#17 (step 4, current record)",none,objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt (Field key=4 OnObjectModify),none,none
+Bad_Idea_New.fmp12/scripts/28-14_NewBrakeProfile.txt,2cc14e0cf38ebe9ec27c0120dbdc2fcde598262b038275faba32c92536256321,scripts,Bad Idea New.fmp12,28,14 NewBrakeProfile,data-change,client-ui,tier2,Opens a card window on the BrakeProfiles layout and creates a new brake profile record for the user to fill in; stores the product ID parameter in $$ProductID.,none,"create: BrakeProfiles (New Record/Request step 4, new record)",none,"objects/Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt (Button key=256 param ProductEntry::ProductID; Button key=277 param ProductEntry::ProductID)
+objects/Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt (Button key=232 param ProductEntry::ProductID)",none,"$$ProductID (step 1) is not read by any object in the DDR. Is it used, or leftover? The new profile is linked to the product only by script 29 on close."
+Bad_Idea_New.fmp12/scripts/29-15_CloseNewBrakeProfile.txt,b6da7e42effa980f5da857f646b7ead41a1edbffb8954377e1760823462af73f,scripts,Bad Idea New.fmp12,29,15 CloseNewBrakeProfile,data-change,server-domain,tier2,"Closes the profile card window, returns to Parts Entry and sets the product's brake profile to the profile that was open in the card, then moves to the Brake tab.",BrakeProfiles::BrakeProfileID#6,"ProductEntry::BrakeProfileID#42 (step 4, current record)",none,"objects/Bad_Idea_New.fmp12/layouts/49-BlastProfile.txt (Button key=11)
+objects/Bad_Idea_New.fmp12/layouts/59-BrakeProfiles.txt (Button key=5)",none,"Also called from the BlastProfile card (layout 49 button key=11): there it still reads BrakeProfiles::BrakeProfileID and writes ProductEntry::BrakeProfileID, so closing a blast profile card may set the brake profile (or blank it). Intended? Which Parts Entry record is current after Go to Layout depends on the window's found set."
+Bad_Idea_New.fmp12/scripts/30-ScreenSetup.txt,db97a277677f620ebbd2482c99db4ce96e4bec0264499424feb4a661e359e980,scripts,Bad Idea New.fmp12,30,ScreenSetup,session-setup,client-ui,tier3,"On file open: shows the menu bar, hides and locks the toolbar, turns off the formatting bar, then runs 29 GetLaserQueue.",none,none,Bad_Idea_New.fmp12/scripts/60 (step 4),"objects/Bad_Idea_New.fmp12/file/0-options.txt (file option)
+objects/Bad_Idea_New.fmp12/scripts/42-22_GetQueue.txt (step 2)
+objects/Bad_Idea_New.fmp12/scripts/80-34_GetCutSheetList.txt (step 2)",none,"Because it calls script 60 (a find), opening the file and every call from 42/80 also runs a find on whatever layout is current at that moment."
+Bad_Idea_New.fmp12/scripts/31-FIlterJobQueue.txt,d29cb92836f339402455812297bb947af8bd40a5ee5d520ce264e32da71b43cf,scripts,Bad Idea New.fmp12,31,FIlterJobQueue,find-query,server-query,tier3,"Filters the Master Job Queue by status (exact), job ID and product ID (contains) from global filter fields; with no status filter it requires any status.","Job::gFilterStatus#21
+Job::gFilterJobID#22
+Job::gFilterProductID#23
+StatusQueue::StatusID#7 (find criterion step 8 or 10)
+JobQueue::JobID#6 (find criterion step 13)
+SubJobQueue::ProductID#7 (find criterion step 16)
+JobQueue::ProductID#7 (find criterion step 18, cleared)
+SubJobQueue::ProductID#7 (find criterion step 19, cleared)",none,none,objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt (Field key=185 OnObjectExit; Field key=186 OnObjectExit; Field key=189 OnObjectModify),none,"Unlike 22 GetQueue (StatusQueue::Sequence 1..3), the default filter here is StatusQueue::StatusID ""*"", so filtering can show jobs of any status. Intended?"
+Bad_Idea_New.fmp12/scripts/32-16_Remove_Subjobs.txt,63f4cb36cd92819cb504075d75b9ac009e41ec7acb07f727a0d8ab9b4b0cde51,scripts,Bad Idea New.fmp12,32,16 Remove Subjobs,data-change,drop-candidate,tier3,Finds all SubJob records of the current job and deletes them. Effect owner would be server-domain.,"Job::JobID#6
+SubJob::JobID#6 (find criterion step 4)","delete: SubJob (Delete All Records step 6, found set from step 5)",none,none found (may be called by name),none,"No caller found. It deletes SubJob rows but not their SubJobTask rows, and does not reset the job status. Step 6 shows the delete confirmation dialog. Is un-releasing a job a needed operation?"
+Bad_Idea_New.fmp12/scripts/33-17_GetRelatedSubJobTasks.txt,2b8027fdb1cfd7fe02ee8042f3e2539166880bec98452efd9fae04174516ac44,scripts,Bad Idea New.fmp12,33,17 GetRelatedSubJobTasks,utility,client-ui,tier3,Sets the product filter global from the parameter and refreshes the sub-job task and sub-job product portals; with an empty parameter (Reset button) it also refreshes the SubJobQueue portal and leaves the field.,none,"SubJobQueue::gFilterProductID#11 (step 2, global)",none,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (Button key=244)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Button key=244)
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Button key=244)
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Button key=244)
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Button key=244)
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (Button key=331)
+objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt (Portal key=247 OnObjectEnter param SubJobQueue::ProductID; Button key=286)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (Button key=244)",none,none
+Bad_Idea_New.fmp12/scripts/34-18_ClearRelatedSubJobTasks.txt,915cf138550a453b59dda7659ece6dc0dcfa005231dd281c46607ef6e6e7c4db,scripts,Bad Idea New.fmp12,34,18 ClearRelatedSubJobTasks,utility,client-ui,tier3,"On each record load in the Master Job Queue, clears the product filter global and refreshes the sub-job task and product portals.",none,"SubJobQueue::gFilterProductID#11 (step 1, global)",none,objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt (OnRecordLoad),none,none
+Bad_Idea_New.fmp12/scripts/36-4_GetRelatedWeldQueueContainers.txt,d3f5928743b4a84b0d77966701863882a19af48b1202abbaebf2df12b50a137e,scripts,Bad Idea New.fmp12,36,4 GetRelatedWeldQueueContainers,utility,client-ui,tier3,"When a weld profile row is entered on a weld queue screen, stores its ID in a global filter so the weld container and spec portals show that profile.",none,"QueueProduct::gFilterWeldProfileID#12 (step 1, global)",none,"objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Portal key=356 OnObjectEnter param WeldQueueProfilesForProduct::WeldProfileID)
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (Portal key=559 OnObjectEnter param WeldQueueProfilesForProduct::WeldProfileID)
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt (Portal key=194 OnObjectEnter param WeldQueueProfilesForProduct::WeldProfileID)",none,"Steps 4-6 (clear brake filter, refresh brake portals) are disabled."
+Bad_Idea_New.fmp12/scripts/37-5_ClearWeldQueueContainers.txt,19a8bf8afa18f8323883683a6dceb671f390abfae06772f7e35740df51f870c5,scripts,Bad Idea New.fmp12,37,5 ClearWeldQueueContainers,utility,drop-candidate,tier3,Clears the weld queue profile global filter and refreshes the weld queue portals. Effect owner would be client-ui.,none,"QueueProduct::gFilterWeldProfileID#12 (step 1, global)",none,none found (may be called by name),none,No caller found. Confirm drop.
+Bad_Idea_New.fmp12/scripts/38-8_GetRelatedToolingQueueContainer.txt,3a33db0699889e37a8715d4885d5031f92831175c3382e96d369f49795b74b86,scripts,Bad Idea New.fmp12,38,8 GetRelatedToolingQueueContainer,utility,client-ui,tier3,"When a tap tooling row is entered on a tap queue screen, stores its ID in a global filter so the tooling container portal shows its documents.",none,"TapToolingQueueDetail::gFilterTapToolingID#9 (step 1, global)",none,"objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Portal key=434 OnObjectEnter param TapToolingQueueForProduct::TapToolingID)
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (Portal key=584 OnObjectEnter param TapToolingQueueForProduct::TapToolingID)
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt (Portal key=207 OnObjectEnter param TapToolingQueueForProduct::TapToolingID)",none,none
+Bad_Idea_New.fmp12/scripts/39-19_GetProcessQueueRecords.txt,38fe9465e60366ddb2293f464ad7c7c5dc5ad6ad2d4252d244f9f4e05f764484,scripts,Bad Idea New.fmp12,39,19 GetProcessQueueRecords,find-query,drop-candidate,tier3,Finds 'In Progress' jobs that have a task for the process named in the parameter. Effect owner would be server-query.,"QueueJob::JobStatusID#11 (find criterion step 4)
+QueueSubJobTask::ProcessID#8 (find criterion step 5)",none,none,none found (may be called by name),none,No caller found; scripts 61 and 48 appear to replace it. Confirm drop.
+Bad_Idea_New.fmp12/scripts/40-20_GetLaserQueue.txt,c37e18f66bcbebf9d709e365d6533972ce72495e57021c70e5f36edda97c53b6,scripts,Bad Idea New.fmp12,40,20 GetLaserQueue,find-query,server-query,tier1,"Builds the laser queue: clears the laser screen filters and finds jobs whose lowest open task (Ready, In Work or Paused) has process sequence 1, i.e. jobs whose next step is laser cutting.","LaserQueueJob::cMinProcessSequence#30 (find criterion step 8)
+LaserSubJobQueue::ProductID#7 (find criterion step 9, cleared)","LaserQueueJob::gFilterJobID#22 (step 5, global)
+LaserQueueJob::gFilterProductID#23 (step 6, global)
+LaserQueueJob::gFilterShowCompleted#51 (step 7, global)",none,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (OnLayoutEnter; Button key=255)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (OnLayoutEnter; Button key=210)","ExecuteSQL (step 8, via find on calculated field LaserQueueJob::cMinProcessSequence)",Steps 5-7 set global fields while in find mode; confirm they act as resets rather than criteria. Step 4 (status 'In Queue') is disabled. The definition 'laser = process sequence 1' depends on ProcessID data not in the DDR.
+Bad_Idea_New.fmp12/scripts/41-21_CompleteLaser.txt,c22b250ccf0873659a2ffd42192913811caa6cca4330d1be8fe9ada96f9ca2e4,scripts,Bad Idea New.fmp12,41,21 CompleteLaser,orchestration,server-domain,tier1,"Completes laser cutting for a job: frees the laser machine (clears Laser::JobInWork), sets the job's laser status 'Completed', stamps stop time on the job's open laser time records, and for each product sets its first task 'Completed' and the next task 'Ready'; then prints the Master Job Print Layout for the job.","LaserSubJobQueue::ProductID#7
+LaserQueueJob::JobID#6
+LaserTaskTimes::timeStop#7 (find criterion step 9)
+LaserTaskTimes::JobID#8 (find criterion step 9)
+SubJobTask::JobID#7 (find criterion step 17)
+SubJobTask::ProductID#6 (find criterion step 18)
+SubJobTask::JobID#7 (sort key step 20)
+SubJobTask::ProductID#6 (sort key step 20)
+SubJobTask::ProcessSequence#12 (sort key step 20)","Laser::JobInWork#7 (step 6, related via Laser)
+LaserQueueJob::LaserStatus#27 (step 7, current record)
+LaserTaskTimes::timeStop#7 (step 11, record found in step 10)
+SubJobTask::TaskStatusID#9 (step 22, first record of found set from step 19)
+SubJobTask::TaskStatusID#9 (step 24, next record of found set from step 19)",none,"objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (Button key=119 param LaserQueueJob::JobID)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (Button key=119 param LaserQueueJob::JobID)",Print (step 29),"Step 9 restores a saved request with JobID text ""==$JobID""; FileMaker does not evaluate variables in saved find criteria, so confirm which LaserTaskTimes rows step 11 stamps (and that only the first found row is stamped). The loop takes products with MiddleWords over the product list, so IDs with spaces would break; if $ProductCount is 0, 'Exit Loop If $i = $ProductCount' never becomes true. It assumes the first task by ProcessSequence is the laser task, even if already completed. Layout 162 runs PrintDetailSheet (Print) OnLayoutEnter, so two print dialogs may appear. Also called from layout 140-Weld_Queue_Partial."
+Bad_Idea_New.fmp12/scripts/42-22_GetQueue.txt,e5e6cb5ebabd73eb9ad7e4fe8e2b8f0196fd9388d7a824707bf387722d38b302,scripts,Bad Idea New.fmp12,42,22 GetQueue,find-query,server-query,tier1,"Opens the Master Job Queue: runs ScreenSetup, clears the queue filter globals, finds jobs whose status has sequence 1..3 and sorts by job ID.","StatusQueue::Sequence#8 (find criterion step 8)
+JobQueue::JobID#6 (sort key step 10)","JobQueue::gFilterProductID#23 (step 4, global)
+JobQueue::gFilterJobID#22 (step 5, global)
+JobQueue::gFilterStatus#21 (step 6, global)",Bad_Idea_New.fmp12/scripts/30 (step 2),"objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt (OnLayoutEnter; Button key=288)
+objects/Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt (OnLayoutEnter param ""Brake"")
+objects/Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt (OnLayoutEnter param ""Blast"")
+objects/Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt (OnLayoutEnter param ""Finishing"")
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt (OnLayoutEnter param ""Weld"")
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt (OnLayoutEnter param ""Tap"")",none,"Which job statuses have sequence 1..3 is data (OrderStatus), not in the DDR. Step 2 (ScreenSetup) runs script 60, which does its own find first. The Old_* queue layouts pass a process name as parameter, which this script ignores."
+Bad_Idea_New.fmp12/scripts/43-23_MoveToNextProcess.txt,fcd898d7306632dcafbf89f87242defe171fdae1f3853040e28636cbf9cfe689,scripts,Bad Idea New.fmp12,43,23 MoveToNextProcess,data-change,server-domain,tier1,"Legacy process step: for the current task's job and product, finds tasks with status sequence below 4, marks the first (by process sequence) 'Completed' and the next 'Ready'; if that next task is the 'Completed' pseudo-process and the job has no earlier open process, sets the job status to 'Completed'.","QueueSubJobTask::ProcessID#8
+QueueSubJobTask::ProductID#6
+QueueSubJobTask::JobID#7
+QueueSubJobTask::JobID#7 (find criterion step 9)
+QueueSubJobTask::ProductID#6 (find criterion step 10)
+QueueSubJobTask::StatusSequence#13 (find criterion step 11)
+QueueSubJobTask::JobID#7 (sort key step 13)
+QueueSubJobTask::ProductID#6 (sort key step 13)
+QueueSubJobTask::ProcessSequence#12 (sort key step 13)
+QueueSubJobTask::StatusSequence#13 (sort key step 13)
+QueueJob::cMinProcessID#29","QueueSubJobTask::TaskStatusID#9 (step 15, first record of found set from step 12)
+QueueSubJobTask::TaskStatusID#9 (step 17, next record of found set from step 12)
+QueueJob::JobStatusID#11 (step 20, related via QueueJob)",none,"objects/Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt (Button key=189)
+objects/Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt (Button key=207)
+objects/Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt (Button key=213)
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt (Button key=216)
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt (Button key=221)","ExecuteSQL (step 19, via calculated field QueueJob::cMinProcessID)","Only callers are the Old_* queue layouts (83, 88, 89, 91, 92). Are they still reachable? This is the only script that sets a job to 'Completed'; the current 31 CompleteBrake does not. Is job completion handled elsewhere now? Step 18 (Pause) is disabled."
+Bad_Idea_New.fmp12/scripts/45-FilterLaserQueue.txt,17982f9043897cd5520523a16aa5d93faa5fc8c098b26ff8c9c874e3c0a4df11,scripts,Bad Idea New.fmp12,45,FilterLaserQueue,find-query,server-query,tier1,"Filters the laser queue: by default shows jobs whose next open process is laser (sequence 1), narrowed by status (exact), job ID and product ID; with 'show completed' set it instead finds laser tasks (process sequence 1) with status sequence 5.","LaserQueueJob::gFilterStatus#21
+LaserQueueJob::gFilterJobID#22
+LaserQueueJob::gFilterProductID#23
+LaserQueueJob::gFilterShowCompleted#51
+LaserQueueJob::cMinProcessSequence#30 (find criterion step 8)
+LaserQueueJob::JobStatusID#11 (find criterion step 10 or 12)
+LaserQueueJob::JobID#6 (find criterion step 15 or 17)
+LaserSubJobQueue::ProductID#7 (find criterion step 20 or 22)
+LaserQueueSubJobTask::ProcessSequence#12 (find criterion step 25)
+LaserQueueSubJobTask::StatusSequence#13 (find criterion step 26)",none,none,"objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (Field key=227 OnObjectExit; Field key=228 OnObjectExit; Field key=232 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (Field key=182 OnObjectExit; Field key=183 OnObjectExit; Field key=187 OnObjectModify; Field key=276 OnObjectModify)","ExecuteSQL (step 8, via find on calculated field LaserQueueJob::cMinProcessSequence)","Status sequence 5 is taken to mean completed; ProcessStatus data is not in the DDR. It is also called from the Brake/Weld/Blast/Tap/Finishing Scheduling layouts, which are based on QueueSubJob, not LaserQueueJob. Is that intended there?"
+Bad_Idea_New.fmp12/scripts/46-21_StartLaser.txt,5bb70135ae75e357d6ba02c0b8c142234aa4972b517c935584ec37ed15326aa9,scripts,Bad Idea New.fmp12,46,21 StartLaser,orchestration,server-domain,tier1,"Starts or resumes laser cutting for a job: sets laser status 'In Work' and job status 'In Progress', marks the laser machine as busy with this job, opens a new laser time record, and sets each product's first task to 'In Work'.","LaserSubJobQueue::ProductID#7
+LaserQueueJob::JobID#6
+SubJobTask::JobID#7 (find criterion step 17)
+SubJobTask::ProductID#6 (find criterion step 18)
+SubJobTask::JobID#7 (sort key step 20)
+SubJobTask::ProductID#6 (sort key step 20)
+SubJobTask::ProcessSequence#12 (sort key step 20)","LaserQueueJob::LaserStatus#27 (step 6, current record)
+LaserQueueJob::JobStatusID#11 (step 7, current record)
+Laser::JobInWork#7 (step 8, related via Laser)
+LaserTaskTimes::JobID#8 (step 11, new record)
+SubJobTask::TaskStatusID#9 (step 22, first record of found set from step 19)",none,"objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (Button key=120; Button key=150)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (Button key=120; Button key=150)",none,"One-job-per-laser is enforced only by button hide conditions on layout 87 (Laser::JobInWork), not in the script. The laser time start value is not set here; is it an auto-enter on LaserTaskTimes? Same MiddleWords / zero-product loop risk as script 41. Step 27 (Refresh Window) is disabled. Also called from layout 140-Weld_Queue_Partial."
+Bad_Idea_New.fmp12/scripts/48-FilterQueueJobs.txt,e3603d651e9dbbf63c2dee7a4c770a593fbc95396b098609facc0a969733940e,scripts,Bad Idea New.fmp12,48,FilterQueueJobs,find-query,server-query,tier1,"Filters a process station queue: by default shows sub-jobs whose current open task is at the process sequence given as parameter, narrowed by job status (exact), job ID and product ID; with 'show completed' set it finds tasks at that sequence with status sequence 5.","QueueSubJob::gFilterStatus#20
+QueueSubJob::gFilterJobID#19
+QueueSubJob::gFilterProductID#11
+QueueJob::gFilterShowCompleted#51
+QueueSubJob::cProcessIDSequence#23 (find criterion step 8)
+QueueJob::JobStatusID#11 (find criterion step 10 or 12)
+QueueSubJobTask::JobID#7 (find criterion step 15 or 17)
+QueueSubJobTask::ProductID#6 (find criterion step 20 or 22)
+QueueSubJobTask::ProcessSequence#12 (find criterion step 25)
+QueueSubJobTask::StatusSequence#13 (find criterion step 26)",none,none,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (Field key=182 OnObjectExit param 2; Field key=183 OnObjectExit param 2; Field key=187 OnObjectModify param 2; Field key=355 OnObjectModify param 2)
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (Field key=182 OnObjectExit param 2; Field key=183 OnObjectExit param 2; Field key=187 OnObjectModify param 2)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Field key=182 OnObjectExit param 3; Field key=183 OnObjectExit param 3; Field key=187 OnObjectModify param 3; Field key=355 OnObjectModify param 3)
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Field key=182 OnObjectExit param 3; Field key=183 OnObjectExit param 3; Field key=187 OnObjectModify param 3; Field key=355 OnObjectModify param 3)
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Field key=182 OnObjectExit param 3; Field key=183 OnObjectExit param 3; Field key=187 OnObjectModify param 3; Field key=355 OnObjectModify param 3)
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Field key=182 OnObjectExit param 3; Field key=183 OnObjectExit param 3; Field key=187 OnObjectModify param 3; Field key=355 OnObjectModify param 3)
+objects/Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt (Field key=182 OnObjectExit param ""Brake""; Field key=183 OnObjectModify param ""Brake""; Field key=186 OnObjectModify param ""Brake"")
+objects/Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt (Field key=209 OnObjectExit param ""Blast""; Field key=210 OnObjectModify param ""Blast""; Field key=213 OnObjectModify param ""Blast"")
+objects/Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt (Field key=215 OnObjectExit param ""Finishing""; Field key=216 OnObjectModify param ""Finishing""; Field key=219 OnObjectModify param ""Finishing"")
+objects/Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt (Field key=218 OnObjectExit param ""Weld""; Field key=219 OnObjectModify param ""Weld""; Field key=222 OnObjectModify param ""Weld"")
+objects/Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt (Field key=223 OnObjectExit param ""Tap""; Field key=224 OnObjectModify param ""Tap""; Field key=227 OnObjectModify param ""Tap"")","ExecuteSQL (step 8, via find on calculated field QueueSubJob::cProcessIDSequence)","Brake layouts pass 2, while Weld, Blast, Tap and Finishing all pass 3, so those four queues use the same sequence filter. Is that right? The Old_* layouts pass process names (""Brake"" etc.) into a sequence field. Step 7 (filter by cProcessID) is disabled."
+Bad_Idea_New.fmp12/scripts/50-24_RefreshLaser.txt,4ae56e1ee871634ce013f78b901cbb4522940c8a45ab663be176515bb8283f3f,scripts,Bad Idea New.fmp12,50,24 RefreshLaser,validation,server-domain,tier1,"When the cut sheet changes on a job, clears the job's assigned laser if it differs from the laser of the cut sheet's files.","Job::LaserID#36
+CutSheetFilesForJobs::LaserID#6","Job::LaserID#36 (step 2, current record)",none,"objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt (Field key=56 OnObjectModify; Field key=202 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt (Field key=187 OnObjectModify; Field key=197 OnObjectModify)",none,"Also triggered from layout 44-CutSheet_Entry (CutSheetEntry context), where Job:: is a related or unrelated occurrence; which job record does it change there?"
+Bad_Idea_New.fmp12/scripts/51-25_MoveLaserDateFilter.txt,123168ce0390d2d54b88decf4784808685aae544dda66296687be6f74cb289e7,scripts,Bad Idea New.fmp12,51,25 MoveLaserDateFilter,utility,client-ui,tier3,Moves the laser schedule date filter back or forward by the parameter (-1 or +1 day) and refreshes the schedule portal.,none,"LaserQueueJob::gFilterLaserJobDate#42 (step 1, global)",none,objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (Button key=349 param -1; Button key=350 param 1),none,none
+Bad_Idea_New.fmp12/scripts/52-26_ChangeTaskStartDate.txt,6890180a40ab639b9ae4307074b9c2e1491f61e16edf892b3e3c7f1b16cdbde1,scripts,Bad Idea New.fmp12,52,26 ChangeTaskStartDate,utility,client-ui,tier3,Refreshes the laser schedule portal when the selected laser changes.,none,none,none,objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (Field key=351 OnObjectModify),none,Name says 'ChangeTaskStartDate' but it only refreshes a portal; the only caller is the gSelectedLaser field on Laser Scheduling.
+Bad_Idea_New.fmp12/scripts/53-27_SelectRecordInLaserSchedule.txt,78d7f4338c9f8a966189d006c05de2351efff4cd8b2bcf1382496451541956c5,scripts,Bad Idea New.fmp12,53,27 SelectRecordInLaserSchedule,navigation,client-ui,tier3,"Walks the found set from the first record until it reaches the job whose ID is the parameter, selecting that job when its row in the laser schedule is clicked.",none,none,none,objects/Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt (GroupButton key=347 param LaserQueueJobSchedule::JobID),none,none
+Bad_Idea_New.fmp12/scripts/55-28_GetRelatedSubJobTasks.txt,ab22aac027b356b7f67ac66c26d796b5292ae98395fde448f95acad825235012,scripts,Bad Idea New.fmp12,55,28 GetRelatedSubJobTasks,utility,client-ui,tier3,Sets the product filter global from the parameter and refreshes the sub-job product portal on the Master Job Queue.,none,"SubJobQueue::gFilterProductID#11 (step 1, global)",none,objects/Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt (Portal key=152 OnObjectEnter param SubJobTask::ProductID),none,none
+Bad_Idea_New.fmp12/scripts/59-21_PauseLaser.txt,c9a3f212035ba10bcbc71bb8d55d79b16d786481ccf07e0871c83b9f85711db9,scripts,Bad Idea New.fmp12,59,21 PauseLaser,orchestration,server-domain,tier1,"Pauses laser cutting for a job: frees the laser machine, sets laser status 'Paused', stamps stop time on the job's open laser time records, and sets each product's first task to 'Paused'.","LaserSubJobQueue::ProductID#7
+LaserQueueJob::JobID#6
+LaserTaskTimes::timeStop#7 (find criterion step 9)
+LaserTaskTimes::JobID#8 (find criterion step 9)
+SubJobTask::JobID#7 (find criterion step 17)
+SubJobTask::ProductID#6 (find criterion step 18)
+SubJobTask::JobID#7 (sort key step 20)
+SubJobTask::ProductID#6 (sort key step 20)
+SubJobTask::ProcessSequence#12 (sort key step 20)","Laser::JobInWork#7 (step 6, related via Laser)
+LaserQueueJob::LaserStatus#27 (step 7, current record)
+LaserTaskTimes::timeStop#7 (step 11, record found in step 10)
+SubJobTask::TaskStatusID#9 (step 22, first record of found set from step 19)",none,"objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (Button key=151 param LaserQueueJob::JobID)
+objects/Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt (Button key=151 param LaserQueueJob::JobID)",none,"Same saved-request ""==$JobID"" question as script 41 (step 9). Job status stays 'In Progress' while paused. Same MiddleWords / zero-product loop risk. Also called from layout 140-Weld_Queue_Partial."
+Bad_Idea_New.fmp12/scripts/60-29_GetLaserQueue.txt,034316b2e832bbc7df096c939581a518a486a0101ad1237efaca659f113734d6,scripts,Bad Idea New.fmp12,60,29 GetLaserQueue,find-query,server-query,tier1,"Resets the Job Entry list: clears the job filter globals and finds jobs whose status has sequence 0..1, sorted by job ID. Despite its name it is used by the Job Entry 'Reset' button and on file open.","JobStatus::Sequence#8 (find criterion step 7)
+JobQueue::JobID#6 (sort key step 9)","Job::gFilterProductID#23 (step 3, global)
+Job::gFilterJobID#22 (step 4, global)
+Job::gFilterStatus#21 (step 5, global)",none,"objects/Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt (Button key=247)
+objects/Bad_Idea_New.fmp12/scripts/30-ScreenSetup.txt (step 4)",none,"Which statuses have sequence 0..1 is data, not in the DDR. Through ScreenSetup it also runs on file open and inside 22 GetQueue and 34 GetCutSheetList, where it does a find on other layouts. Name '29 GetLaserQueue' does not match what it does."
+Bad_Idea_New.fmp12/scripts/61-30_GetTaskQueue.txt,1ef3f6aa27abcb36a2dfa07d5879111ab4c6a6c42528b362e5a98509c24ec213,scripts,Bad Idea New.fmp12,61,30 GetTaskQueue,find-query,server-query,tier1,"Opens a process station queue: remembers the station in a global, clears the queue filters and finds sub-jobs whose current open task (Ready, In Work or Paused) is the process named in the parameter.","QueueSubJob::cProcessID#8 (find criterion step 10)
+QueueSubJob::ProductID#7 (find criterion step 11, cleared)","QueueSubJob::gCurrentProcess#29 (step 2, global)
+QueueSubJob::gFilterStatus#20 (step 5, global)
+QueueSubJob::gFilterJobID#19 (step 6, global)
+QueueSubJob::gFilterProductID#11 (step 7, global)
+QueueJob::gFilterShowCompleted#51 (step 9, global)",none,"objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt (OnLayoutEnter param ""Brake""; Button key=255 param ""Brake"")
+objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (OnLayoutEnter param ""Brake""; Button key=210 param ""Brake"")
+objects/Bad_Idea_New.fmp12/layouts/140-Weld_Queue_Partial.txt (OnLayoutEnter param 3; Button key=210 param 3)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (OnLayoutEnter param ""Weld""; Button key=210 param ""Weld"")
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (OnLayoutEnter param ""Blast""; Button key=210 param ""Blast"")
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (OnLayoutEnter param ""Tap""; Button key=210 param ""Tap"")
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (OnLayoutEnter param ""Finishing""; Button key=210 param ""Finishing"")
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (OnLayoutEnter param ""Weld""; Button key=255 param ""Weld"")
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt (OnLayoutEnter param ""Blast""; Button key=255 param ""Blast"")
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt (OnLayoutEnter param ""Finishing""; Button key=255 param ""Finishing"")
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (OnLayoutEnter param ""Tap""; Button key=255 param ""Tap"")","ExecuteSQL (step 10, via find on calculated field QueueSubJob::cProcessID)","Steps 5-9 set globals while in find mode; confirm they act as resets. Layout 140-Weld_Queue_Partial passes 3, a number, into a process-name filter. Step 8 is disabled."
+Bad_Idea_New.fmp12/scripts/62-31_StartBrake.txt,c59a4f7d893b30f15c117c7bd88819b484ec2a9b5ac5ac9a36dff94cb9c9a8c2,scripts,Bad Idea New.fmp12,62,31 StartBrake,orchestration,server-domain,tier1,"Starts or resumes work at a process station (Brake, Weld, Blast, Tap, Finishing): opens a TaskTimes record for the job, process and product (quantity only on Start), sets that product's task for the process to 'In Work', and returns to the same portal row.","QueueSubJob::JobID#6
+QueueSubJob::cProcessID#8
+QueueSubJob::ProductID#7
+QueueSubJob::PartQuantity#10
+QueueSubJobTask::JobID#7 (find criterion step 20)
+QueueSubJobTask::ProcessID#8 (find criterion step 21)
+QueueSubJobTask::ProductID#6 (find criterion step 22)","TaskTimes::JobID#25 (step 12, new record)
+TaskTimes::ProcessID#26 (step 13, new record)
+TaskTimes::ProductID#27 (step 14, new record)
+TaskTimes::Quantity#28 (step 16, new record)
+QueueSubJobTask::TaskStatusID#9 (step 25, first record of found set from step 23)",none,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (Button key=150 param ""Resume""; Button key=120 param ""Start"")
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Button key=414 param ""Resume""; Button key=415 param ""Start"")
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Button key=414 param ""Resume""; Button key=415 param ""Start"")
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Button key=414 param ""Resume""; Button key=415 param ""Start"")
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Button key=414 param ""Resume""; Button key=415 param ""Start"")","ExecuteSQL (step 7, via calculated field QueueSubJob::cProcessID)","Runs only when the parameter is ""Start"" or ""Resume"". Step 21 matches ProcessID without ""=="", so it is a contains match. No check that the station is free or that the task is Ready. Name says Brake but all five station queues call it."
+Bad_Idea_New.fmp12/scripts/63-31_PauseBrake.txt,ef0f331430678b4de5b77df3799793a19f28b30df740dba94463ba85c6ed5c87,scripts,Bad Idea New.fmp12,63,31 PauseBrake,orchestration,server-domain,tier1,"Pauses work at a process station: stamps stop time on the open TaskTimes rows for the job, process and product, and sets that product's task for the process to 'Paused'.","QueueSubJob::JobID#6
+QueueSubJob::cProcessID#8
+QueueSubJob::ProductID#7
+TaskTimes::timeStop#7 (find criterion step 9)
+TaskTimes::JobID#25 (find criterion step 9)
+TaskTimes::ProcessID#26 (find criterion step 9)
+TaskTimes::ProductID#27 (find criterion step 9)
+QueueSubJobTask::JobID#7 (find criterion step 14)
+QueueSubJobTask::ProcessID#8 (find criterion step 15)
+QueueSubJobTask::ProductID#6 (find criterion step 16)","TaskTimes::timeStop#7 (step 11, record found in step 10)
+QueueSubJobTask::TaskStatusID#9 (step 19, first record of found set from step 17)",none,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (Button key=151)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Button key=418)
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Button key=418)
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Button key=418)
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Button key=418)","ExecuteSQL (step 5, via calculated field QueueSubJob::cProcessID)","Step 9 restores a saved request with literal ""==$JobID"", ""==$ProcessID"", ""==$ProductID""; FileMaker does not evaluate variables in saved criteria, so confirm which TaskTimes rows step 11 stamps. $Quantity (step 7) is set but not used."
+Bad_Idea_New.fmp12/scripts/65-31_CompleteBrake.txt,ffab31ecfd8669e43ceb02f1088e6b3cb101ead1d0ff4b430bb61eded9e2be6b,scripts,Bad Idea New.fmp12,65,31 CompleteBrake,orchestration,server-domain,tier1,"Completes work at a process station: stamps stop time on the open TaskTimes rows, finds the product's tasks from the current process sequence through 7, marks the first 'Completed' and the next 'Ready', then prints the Master Job Print Layout.","QueueSubJob::JobID#6
+QueueSubJob::cProcessID#8
+QueueSubJob::ProductID#7
+QueueSubJob::cProcessIDSequence#23
+TaskTimes::timeStop#7 (find criterion step 9)
+TaskTimes::JobID#25 (find criterion step 9)
+TaskTimes::ProcessID#26 (find criterion step 9)
+TaskTimes::ProductID#27 (find criterion step 9)
+QueueSubJobTask::JobID#7 (find criterion step 14)
+QueueSubJobTask::ProcessSequence#12 (find criterion step 15)
+QueueSubJobTask::ProductID#6 (find criterion step 16)
+SubJobTask::JobID#7 (sort key step 18)
+SubJobTask::ProductID#6 (sort key step 18)
+SubJobTask::ProcessSequence#12 (sort key step 18)","TaskTimes::timeStop#7 (step 11, record found in step 10)
+QueueSubJobTask::TaskStatusID#9 (step 20, first record of found set from step 17)
+QueueSubJobTask::TaskStatusID#9 (step 22, next record of found set from step 17)",none,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (Button key=119)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Button key=417)
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Button key=417)
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Button key=417)
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Button key=417)","ExecuteSQL (steps 4 and 7, via calculated fields QueueSubJob::cProcessID and cProcessIDSequence)
+Print (step 24)",Same saved-request literal-variable question as script 63 (step 9). Step 18 sorts by SubJobTask fields on the QueueSubJobTask layout; if SubJobTask is not related to that context the sort has no effect and 'first/next' follow creation order. The upper bound 7 is hard-coded. It never sets the job to 'Completed' (only script 43 does). Layout 162 also prints OnLayoutEnter (script 75).
+Bad_Idea_New.fmp12/scripts/66-refreshWindow.txt,ec646f4012934cf13eff936cdd82c5bb4e129230291c8c42f34ae2b34b266601,scripts,Bad Idea New.fmp12,66,refreshWindow,utility,drop-candidate,tier3,Commits the record and refreshes the portal and window. Effect owner would be client-ui.,none,none,none,none found (may be called by name),none,No caller found. Confirm drop.
+Bad_Idea_New.fmp12/scripts/67-25_MoveQueueDateFilter.txt,034fda0267e288f7279c9090bc712dda214775021bd508529ba8a07614cb7d46,scripts,Bad Idea New.fmp12,67,25 MoveQueueDateFilter,utility,client-ui,tier3,Moves the station schedule date filter back or forward by the parameter (-1 or +1 day) and refreshes the schedule portal.,none,"QueueSubJobTask::gFilterScheduleDate#27 (step 1, global)",none,"objects/Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt (Button key=349 param -1; Button key=350 param 1)
+objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (Button key=349 param -1; Button key=350 param 1)
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt (Button key=349 param -1; Button key=350 param 1)
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt (Button key=349 param -1; Button key=350 param 1)
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (Button key=349 param -1; Button key=350 param 1)",none,none
+Bad_Idea_New.fmp12/scripts/71-UpdateEditTimeWorksheet.txt,8993ebcca909119ab8a2835568cbb4a700c732fe22a781080eab21c1008bc88f,scripts,Bad Idea New.fmp12,71,UpdateEditTimeWorksheet,utility,client-ui,tier3,"After a time entry is edited in the TaskTimes portal on a station queue, commits the record and refreshes the portal and window.",none,none,none,"objects/Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt (Portal key=345 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/146-Weld_Queue.txt (Portal key=421 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/155-Blast_Queue.txt (Portal key=426 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/156-Tap_Queue.txt (Portal key=426 OnObjectModify)
+objects/Bad_Idea_New.fmp12/layouts/157-Finishing_Queue.txt (Portal key=426 OnObjectModify)",none,Step 1 (copy ProcessID into TaskTimes) is disabled.
+Bad_Idea_New.fmp12/scripts/72-32_UpdateSchedulePortal.txt,8184436fe5505f03e438c4af9e8a915a30b957d0405a2ec234067cf8c291aaae,scripts,Bad Idea New.fmp12,72,32 UpdateSchedulePortal,utility,client-ui,tier3,Refreshes the schedule portal after a task's schedule date is validated on the station scheduling layouts.,none,none,none,"objects/Bad_Idea_New.fmp12/layouts/158-Weld_Scheduling.txt (Field key=531 OnObjectValidate)
+objects/Bad_Idea_New.fmp12/layouts/159-Blast_Scheduling.txt (Field key=531 OnObjectValidate)
+objects/Bad_Idea_New.fmp12/layouts/160-Finishing_Scheduling.txt (Field key=531 OnObjectValidate)
+objects/Bad_Idea_New.fmp12/layouts/161-Tap_Scheduling.txt (Field key=531 OnObjectValidate)",none,none
+Bad_Idea_New.fmp12/scripts/73-GoToLayoutMenu.txt,0893096f4650e5990eb018e03440623ce688df73d56a6f864beec360a94a00b0,scripts,Bad Idea New.fmp12,73,GoToLayoutMenu,navigation,client-ui,tier3,Goes to the layout named in the parameter; used by the 'Scheduling' custom menu.,none,none,none,"objects/Bad_Idea_New.fmp12/custom-menus/26-Scheduling.txt (param ""Laser Schedule""; param ""Brake Schedule""; param ""Weld Schedule""; param ""Blast Schedule""; param ""Tap Schedule""; param ""Finishing Schedule"")",none,"The menu passes ""Laser Schedule"", ""Brake Schedule"" etc., but the layouts are named ""Laser Scheduling"", ""Brake Scheduling"" etc., so Go to Layout by name would not find them. The custom menu set 2-BadIdeaMenuSet is not assigned to any layout or as file default in the DDR. Is this menu in use?"

@@ -1,0 +1,7 @@
+"ROWID","ROWMODID","ProductID","WeldProfileID","Sequence"
+"1","9","BRENT","BrentWeldProfile2","1"
+"3","1","BRENT2","BrentWeldProfile1","1"
+"4","2","BRENT","BrentWeldProfile1","2"
+"11","0","BRENT2","BrentWeldProfile2","2"
+"12","0","BRENT2","BrentWeldProfile3","3"
+"13","0","BRENT2","BrentWeldProfile4","4"

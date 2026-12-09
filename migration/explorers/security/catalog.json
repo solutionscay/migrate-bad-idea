@@ -1,0 +1,164 @@
+{
+  "format_version": 2,
+  "objects": "migration/objects",
+  "kinds": [
+    "accounts",
+    "extended-privileges",
+    "privilege-sets"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 15,
+  "entries": [
+    {
+      "source_id": "Bad_Idea_New.fmp12/accounts/1-Guest.txt",
+      "source_hash": "d45e096e431d85e3b3f4f6f2da6458ca8f5a2693f05c84d9d1f0f884dba43693",
+      "file": "Bad Idea New.fmp12",
+      "kind": "accounts",
+      "id": "1",
+      "name": "[Guest]",
+      "lines": 5,
+      "output_file": "accounts/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/accounts/2-Admin.txt",
+      "source_hash": "7591f5d736ce65eb81369ce56c587c2cf57a7912f169ef3742b10a763e35a293",
+      "file": "Bad Idea New.fmp12",
+      "kind": "accounts",
+      "id": "2",
+      "name": "Admin",
+      "lines": 5,
+      "output_file": "accounts/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/1-fmwebdirect.txt",
+      "source_hash": "17e7653e4ce0dc5e977f73ab35a1e0c9d4e9a144c4ae5ad6760e285e8c43d7bf",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "1",
+      "name": "fmwebdirect",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/2-fmxdbc.txt",
+      "source_hash": "984185b2e3601bdbe16c20662441fce63918832211653e342c4eadb1a7a707e7",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "2",
+      "name": "fmxdbc",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/3-fmapp.txt",
+      "source_hash": "72b4d1f3d09a871a342d3d32c93085250c9261370c47ab45fbbeadc0990775ec",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "3",
+      "name": "fmapp",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/4-fmreauthenticate10.txt",
+      "source_hash": "18acaf9628332c385ad9dcdd0f23797249150ca4e2887067a207add7ab484c36",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "4",
+      "name": "fmreauthenticate10",
+      "lines": 9,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/5-fmxml.txt",
+      "source_hash": "a06639f4838678e328956ec9ad013573ba3a6d260a317d15b0e065bca506f434",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "5",
+      "name": "fmxml",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/6-fmphp.txt",
+      "source_hash": "4690a50714135d22afc274cc38fea4a56335889e73c6fa5dbbf9bcf68e0df243",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "6",
+      "name": "fmphp",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/7-fmextscriptaccess.txt",
+      "source_hash": "a3ac0b720b9a3717539edd67acf7787c0e4838a4692179b3232909e777171c90",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "7",
+      "name": "fmextscriptaccess",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/8-fmurlscript.txt",
+      "source_hash": "659d70460fc42c61d9a25bfb7db9903f3cd888a51d832ae07dcebdb0f1a32599",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "8",
+      "name": "fmurlscript",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/9-fmrest.txt",
+      "source_hash": "cd36970564d6e47dbb96b50bc26dfe05882da6cf21ad8130273d3a889d6600f3",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "9",
+      "name": "fmrest",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/extended-privileges/10-fmodata.txt",
+      "source_hash": "69177e817c8c848782b81a7f7aebf722ae57d3c56816a08ff5b4547356c8d266",
+      "file": "Bad Idea New.fmp12",
+      "kind": "extended-privileges",
+      "id": "10",
+      "name": "fmodata",
+      "lines": 5,
+      "output_file": "extended-privileges/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/privilege-sets/1-Full_Access.txt",
+      "source_hash": "79a19561dac1b3ae2fc484d01ab96583dd655183a60bdca5cdd8bc22518940f2",
+      "file": "Bad Idea New.fmp12",
+      "kind": "privilege-sets",
+      "id": "1",
+      "name": "[Full Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/privilege-sets/2-Data_Entry_Only.txt",
+      "source_hash": "60a6c12bc7d4d5933c85836faefc6523d48cfa537da4f97a4d5eb61aca2401ef",
+      "file": "Bad Idea New.fmp12",
+      "kind": "privilege-sets",
+      "id": "2",
+      "name": "[Data Entry Only]",
+      "lines": 9,
+      "output_file": "privilege-sets/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/privilege-sets/3-Read-Only_Access.txt",
+      "source_hash": "07271326a9f958165add18f6753f9e4a2d5be1926207aea80480eefc837f4ab6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "privilege-sets",
+      "id": "3",
+      "name": "[Read-Only Access]",
+      "lines": 9,
+      "output_file": "privilege-sets/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    }
+  ]
+}

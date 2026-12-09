@@ -1,0 +1,11 @@
+# FileMaker DDR exports
+filemaker-source/ddr/*.xml
+
+# FileMaker Save-as-XML exports
+filemaker-source/saxml/*.xml
+
+# FileMaker databases
+*.fmp12
+
+# macOS metadata
+.DS_Store

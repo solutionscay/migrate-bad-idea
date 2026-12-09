@@ -1,0 +1,8 @@
+"ROWID","ROWMODID","StatusID","Sequence"
+"5","1","Canceled","-2"
+"6","1","On Hold","-1"
+"7","2","Entry","0"
+"8","1","Pending","2"
+"9","1","In Progress","3"
+"10","2","Completed","4"
+"11","0","In Queue","1"

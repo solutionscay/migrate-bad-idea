@@ -1,0 +1,4 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/auth-files/catalog-AuthFileCatalog.txt,6f34413e9c5e424dce85f46cdb04f1017515d096291f4899eebd1443f9982961,auth-files,Bad Idea New.fmp12,catalog,AuthFileCatalog,File access protection is on: only authorized files may reference or be referenced by this file.,requireAuthorization=True,"objects/Bad_Idea_New.fmp12/auth-files/1-OutboundAuthorization.txt
+objects/Bad_Idea_New.fmp12/auth-files/2-InboundAuthorization.txt
+objects/Bad_Idea_New.fmp12/auth-files/3-OutboundAuthorization.txt",deployment-setting,none

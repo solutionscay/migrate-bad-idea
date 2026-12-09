@@ -1,0 +1,449 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+Bad_Idea_New.fmp12/layouts/33-Job_Entry.txt,9efcdba010d5dea00c2165bd3214fc74dd224749a6a1945c0103f84771948646,layouts,Bad Idea New.fmp12,33,Job Entry,form,"Job (base Job, Bad Idea New.fmp12)","key 78 button ""Move To Job Queue"" | hidden when Count(SubJob::gFilterReady) ≠ 0 — SubJob::gFilterReady is a global that auto-enters ""Ready"", so the button hides once the job has related SubJob records (already moved to the job queue)",none,"key 4 field Job::ProductID | OnObjectModify | script 27 ""1 ResetCutSheetID"" | clears Job::CutSheetID, sets QuantityOrdered to 1, and auto-fills the cut sheet when the product is on exactly one sheet (else moves to the cut sheet field)
+key 56 field Job::CutSheetID | OnObjectModify | script 50 ""24 RefreshLaser"" | clears Job::LaserID when it differs from the laser of the job's cut sheet file (CutSheetFilesForJobs::LaserID)
+key 126 field Job::gFilterStatus | OnObjectModify | script 6 ""FilterJobEntry"" | finds Job records by the status, job ID and product filter globals (status sequence 1..3 when no status), sorts by JobID
+key 202 field CutSheetOnJob::Description | OnObjectModify | script 50 ""24 RefreshLaser"" | clears Job::LaserID when it differs from the laser of the job's cut sheet file (CutSheetFilesForJobs::LaserID)
+key 122 field Job::gFilterJobID | OnObjectExit | script 6 ""FilterJobEntry"" | finds Job records by the status, job ID and product filter globals (status sequence 1..3 when no status), sorts by JobID
+key 123 field Job::gFilterProductID | OnObjectExit | script 6 ""FilterJobEntry"" | finds Job records by the status, job ID and product filter globals (status sequence 1..3 when no status), sorts by JobID","key 336 Item Detail | no step
+key 335 Cut Sheet Detail | no step
+key 78 Move To Job Queue | script 8 ""2 Copy SubJobs"" | none
+key 249 (nav bar group) | no step
+key 250 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 251 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 253 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 254 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 255 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 256 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 257 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 258 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 261 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 262 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 263 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 264 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 265 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 266 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 268 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 269 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 337 (group: Job Entry / New Job) | no step
+key 173 New Job | New Record/Request | none
+key 247 Reset | script 60 ""29 GetLaserQueue"" | none
+key 302 (group: Status, Job ID and 8 more labels) | no step
+key 303 Status | Sort Records by Field JobStatus::Sequence ascending | none
+key 316 Job ID | Sort Records by Field JobQueue::JobID ascending | none
+key 318 Job Description | Sort Records by Field JobQueue::Description ascending | none
+key 320 Product | Sort Records by Field JobQueue::ProductID ascending | none
+key 322 Job Status | Sort Records by Field JobQueue::ProductID ascending | none
+key 324 Start Date | Sort Records by Field JobQueue::StartDate ascending | none
+key 326 Due | Sort Records by Field JobQueue::DueDate ascending | none
+key 328 Priority | Sort Records by Field JobQueue::Priority ascending | none
+key 330 Min Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 332 Customer | Sort Records by Field JobQueue::LaserID ascending | none",none,"key 48 | ProductsOnCutSheetOnJob | sort ProductsOnCutSheetOnJob::ProductID ascending | none
+key 73 | SubJob | sort SubJob::ProductID ascending | none
+key 305 | Job | unsorted | none","vlCutSheetDropDownJobforJob (id 30)
+vlJobEntryQueueStatus (id 35)
+vlLaserAvailable (id 39)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. Column-header sort buttons sort by JobQueue:: and QueueSubJob:: fields although the layout context is Job; the ""Job Status"" header sorts by JobQueue::ProductID and the ""Customer"" header by JobQueue::LaserID. The Reset button runs ""29 GetLaserQueue"", which finds jobs with JobStatus sequence 0..1, while the status filter (FilterJobEntry) defaults to sequence 1..3; confirm the intended reset. Key 336 ""Item Detail"" and key 335 ""Cut Sheet Detail"" are group buttons with no step (panel frames)."
+Bad_Idea_New.fmp12/layouts/42-Parts_Entry.txt,379a1f253fa877b3df76abd65b50ddce0a8a37fac91bb8a6d67d24913bad2d8d,layouts,Bad Idea New.fmp12,42,Parts Entry,form,"ProductEntry (base Product, Bad Idea New.fmp12)",none,none,"layout | OnRecordLoad | script 81 ""34 GetPartList"" | clears the part filter globals and shows all records
+key 75 portal | OnObjectEnter | script 16 ""7 GetRelatedProductIDs"" | stores the cut sheet ID (parameter) in the part/cut-sheet filter globals and refreshes the products-on-sheet and cut sheet image portals | param cut sheet ID of the clicked row (QuantityOnPartEntry::CutSheetID)
+key 110 portal BrakeContainerPortal | OnObjectEnter | script 23 ""11 PopulateBrakeProfileIDContainer"" | stamps BrakeProfiles::gBrakeFilterProfileID on the BrakeContainers row being entered
+key 133 portal WeldSequence | OnObjectEnter | script 12 ""4 GetRelatedWeldContainers"" | stores the weld profile ID (parameter) in ProductEntry::gFilterWeldProfileID and refreshes the weld image and weld spec portals; clears the brake profile filter | param weld profile ID of the clicked row
+key 155 portal WeldContainers | OnObjectEnter | script 19 ""9 PopulateWeldProfileIDContainer"" | stamps the selected weld profile (ProductEntry::gFilterWeldProfileID) on the WeldContainers row being entered
+key 193 portal | OnObjectEnter | script 17 ""8 GetRelatedToolingContainer"" | stores the tap tooling ID (parameter) in TapToolingDetail::gFilterTapToolingID and refreshes the tooling image portal | param tap tooling ID of the clicked row
+key 319 field ProductEntry::gFilterDescription | OnObjectExit | script 9 ""FilterParts"" | finds ProductEntry (part) records matching the description and product ID filter globals
+key 332 field ProductEntry::gFilterProduct | OnObjectModify | script 9 ""FilterParts"" | finds ProductEntry (part) records matching the description and product ID filter globals","key 313 Part Image | no step
+key 310 Cut Sheet Detail | no step
+key 232 Edit Brake Profile | script 28 ""14 NewBrakeProfile"" | current part (ProductEntry::ProductID)
+key 256 New Brake Profile | script 76 ""14 Edit Brake Profile"" | current part (ProductEntry::ProductID)
+key 180 (group around field WeldProfilesForProduct::WeldProfileID, WeldProfilesForProduct::Sequence, WeldProfiles::Description) | no step
+key 343 (group around field BlastProfile::Description, ProductEntry::BlastProfileID) | no step
+key 344 (group: New Blast Profile / Edit Blast Profile) | no step
+key 277 New Blast Profile | script 77 ""33 NewBlastProfile"" | current part (ProductEntry::ProductID)
+key 278 Edit Blast Profile | script 78 ""33 EditBlastProfile"" | current part (ProductEntry::ProductID)
+key 230 (group around field TapToolingDetail::Description, TapToolingForProduct::TapToolingID, TapToolingForProduct::Sequence, TapToolingDetail::Notes) | no step
+key 284 (nav bar group) | no step
+key 285 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 286 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 288 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 289 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 290 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 291 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 292 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 293 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 296 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 297 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 298 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 299 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 300 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 301 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 305 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 306 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 323 Reset | script 9 ""FilterParts"" | none
+key 328 Product ID | Sort Records by Field ProductEntry::ProductID ascending | none
+key 330 Description | Sort Records by Field ProductEntry::Description ascending | none
+key 333 (group: Part Entry / New Part) | no step
+key 335 New Part | New Record/Request | none",none,"key 75 | QuantityOnPartEntry | unsorted | none
+key 204 | ProductsOnCutSheetOnPartEntry | unsorted | only rows of the cut sheet selected in ProductEntry::gFilterSheet
+key 336 | CutSheetOnPartEntry | unsorted | only the cut sheet selected in ProductEntry::gFilterSheet
+key 110 | BrakeContainers | sort BrakeContainers::Step ascending | none
+key 133 | WeldProfilesForProduct | sort WeldProfilesForProduct::Sequence ascending | none
+key 155 | WeldContainers | unsorted | only images of the selected weld profile (ProductEntry::gFilterWeldProfileID)
+key 169 | WeldProfileSpecs | unsorted | only specs of the selected weld profile (ProductEntry::gFilterWeldProfileID)
+key 193 | TapToolingForProduct | sort TapToolingForProduct::Sequence ascending | none
+key 199 | TapToolingContainers | unsorted | only images of the selected tap tooling (TapToolingDetail::gFilterTapToolingID)
+key 190 | FinishingContainers | unsorted | none
+key 324 | ProductEntry | unsorted | none","vlBlastProfiles (id 28)
+vlBrakeProfile (id 25)
+vlCutSheetDropDownJobAll (id 24)
+vlProcessIDPartEntry (id 37)
+vlProductID (id 6)
+vlTapTooling (id 29)
+vlWeldProfile (id 26)
+vlWelderID (id 27)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. On the Brake tab the button labelled ""Edit Brake Profile"" runs 14 NewBrakeProfile and the button labelled ""New Brake Profile"" runs 14 Edit Brake Profile; are the labels swapped? The Reset button runs FilterParts, not 34 GetPartList (which clears the filters). The layout OnRecordLoad trigger runs 34 GetPartList (Show All Records) on every record load; confirm this is intended. The description filter field uses value list vlProductID."
+Bad_Idea_New.fmp12/layouts/44-CutSheet_Entry.txt,2d7026cca1aaf38214e14c6ede915624317d6cf829a81068dea295378ddfbc0a,layouts,Bad Idea New.fmp12,44,CutSheet Entry,form,"CutSheetEntry (base CutSheet, Bad Idea New.fmp12)",none,none,"layout | OnLayoutEnter | script 80 ""34 GetCutSheetList"" | runs ScreenSetup, clears the cut sheet filter globals, shows all records and sorts
+key 83 field CutSheetEntry::gFilterCutSheetID | OnObjectExit | script 10 ""FilterCutSheet"" | finds CutSheetEntry records matching the description, cut sheet ID and product filter globals
+key 84 field CutSheetEntry::gFilterDescription | OnObjectExit | script 10 ""FilterCutSheet"" | finds CutSheetEntry records matching the description, cut sheet ID and product filter globals
+key 175 field CutSheetEntry::gFilterProduct | OnObjectModify | script 10 ""FilterCutSheet"" | finds CutSheetEntry records matching the description, cut sheet ID and product filter globals
+key 187 field CutSheetEntry::CutSheetID | OnObjectModify | script 50 ""24 RefreshLaser"" | clears Job::LaserID when it differs from the laser of the job's cut sheet file (CutSheetFilesForJobs::LaserID)
+key 197 field CutSheetEntry::Description | OnObjectModify | script 50 ""24 RefreshLaser"" | clears Job::LaserID when it differs from the laser of the job's cut sheet file (CutSheetFilesForJobs::LaserID)","key 57 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 58 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 60 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 61 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 62 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 63 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 64 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 65 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 68 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 69 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 70 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 71 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 72 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 73 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 76 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 79 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 217 (group: Cut Sheet ID, Description and 4 more labels) | no step
+key 90 Reset | script 80 ""34 GetCutSheetList"" | none
+key 171 Cut Sheet ID | Sort Records by Field CutSheetEntry::CutSheetID ascending | none
+key 173 Description | Sort Records by Field CutSheetEntry::Description ascending | none",none,"key 94 | CutSheetEntry | unsorted | none
+key 25 | QuantitySheetEntry | unsorted | none
+key 52 | CutSheetFilesForSheetEntry | unsorted | only cut sheet files of the current cut sheet","vlCutSheetDropDownJobforJob (id 30)
+vlLaserAll (id 38)
+vlMaterial (id 21)
+vlProductID (id 6)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. The cut sheet ID and description fields run 24 RefreshLaser, which reads and clears Job::LaserID, while this layout's context is CutSheetEntry; confirm the trigger has any effect here. The description filter field uses value list vlProductID. There is no New Cut Sheet button on this layout (the unused copy, layout 163, has one)."
+Bad_Idea_New.fmp12/layouts/75-Master_Job_Queue.txt,c4f8207547e3f705c29db888b052e043c501c5d5842d5ef2e51c6a1e33147615,layouts,Bad Idea New.fmp12,75,Master Job Queue,list,"JobQueue (base Job, Bad Idea New.fmp12)",none,none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter)
+layout | OnRecordLoad | script 34 ""18 ClearRelatedSubJobTasks"" | clears SubJobQueue::gFilterProductID and refreshes the task and product portals
+key 247 portal portalSubJobQueue | OnObjectEnter | script 33 ""17 GetRelatedSubJobTasks"" | stores the product ID (parameter) in SubJobQueue::gFilterProductID and refreshes the task and product portals; an empty parameter shows all | param product ID of the clicked order item
+key 152 portal portalSubJobTask | OnObjectEnter | script 55 ""28 GetRelatedSubJobTasks"" | stores the product ID (parameter) in SubJobQueue::gFilterProductID and refreshes the product detail portal | param product ID of the clicked task row
+key 185 field JobQueue::gFilterJobID | OnObjectExit | script 31 ""FIlterJobQueue"" | finds JobQueue records by the status, job ID and product filter globals
+key 186 field JobQueue::gFilterProductID | OnObjectExit | script 31 ""FIlterJobQueue"" | finds JobQueue records by the status, job ID and product filter globals
+key 189 field JobQueue::gFilterStatus | OnObjectModify | script 31 ""FIlterJobQueue"" | finds JobQueue records by the status, job ID and product filter globals","key 293 Task Detail | no step
+key 285 (group) | no step
+key 157 (group around field SubJobTask::ProductID, SubJobTask::ProcessID, SubJobTask::TaskStatusID, SubJobTaskProduct::Description) | no step
+key 286 Show All | script 33 ""17 GetRelatedSubJobTasks"" | none
+key 287 (group around field JobQueue::gFilterStatus) | no step
+key 288 Reset | script 42 ""22 GetQueue"" | none
+key 322 (nav bar group) | no step
+key 298 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 299 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 301 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 304 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 307 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 305 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 306 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 302 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 310 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 311 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 312 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 313 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 314 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 320 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 317 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 323 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 359 (group: Status, Job ID and 8 more labels) | no step
+key 325 Status | Sort Records by Field JobStatus::Sequence ascending | none
+key 338 Job ID | Sort Records by Field JobQueue::JobID ascending | none
+key 340 Job Description | Sort Records by Field JobQueue::Description ascending | none
+key 342 Product | Sort Records by Field JobQueue::ProductID ascending | none
+key 344 Job Status | Sort Records by Field JobQueue::ProductID ascending | none
+key 346 Start Date | Sort Records by Field JobQueue::StartDate ascending | none
+key 348 Due | Sort Records by Field JobQueue::DueDate ascending | none
+key 350 Priority | Sort Records by Field JobQueue::Priority ascending | none
+key 352 Min Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 354 Customer | Sort Records by Field JobQueue::LaserID ascending | none",none,"key 247 | SubJobQueue | sort SubJob::ProductID ascending | none
+key 152 | SubJobTask | sort SubJobTask::ProductID ascending, SubJobTask::ProcessSequence ascending, SubJobTask::StatusSequence ascending | tasks of the product selected in SubJobQueue::gFilterProductID (all products when empty) whose ProcessID is not ""Completed""
+key 280 | SubJobProduct | unsorted | only the product selected in SubJobQueue::gFilterProductID
+key 327 | JobQueue | unsorted | none","vlJobEntryQueueStatus (id 35)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. Opened when the file opens (file options OnOpen layout). The task portal (key 152) filter compares SubJobTask::ProcessID with ""Completed""; should it compare TaskStatusID? Column headers: ""Job Status"" sorts by JobQueue::ProductID, ""Customer"" by JobQueue::LaserID, ""Status"" by JobStatus::Sequence and ""Min Task"" by QueueSubJob::cProcessIDSequence (other table occurrences than the JobQueue context). The OnLayoutEnter trigger runs 22 GetQueue with no parameter."
+Bad_Idea_New.fmp12/layouts/83-Old_Brake_Queue.txt,a61b90f2236fdb18d1e5bb4e24139f286dbb47a928390ca469386117def40696,layouts,Bad Idea New.fmp12,83,Old Brake Queue,list,"QueueSubJobTask (base SubJobTask, Bad Idea New.fmp12)","key 189 button ""Complete"" | hidden when the task status is not ""In Work""
+key 190 button ""Start"" | hidden when the task status is not ""Ready""",none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter) | param process name ""Brake""
+key 182 field QueueJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Brake"" (FilterQueueJobs uses it as the process sequence)
+key 183 field QueueJob::gFilterProductID | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Brake"" (FilterQueueJobs uses it as the process sequence)
+key 186 field QueueJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Brake"" (FilterQueueJobs uses it as the process sequence)","key 189 Complete | script 43 ""23 MoveToNextProcess"" | none
+key 190 Start | Set Field QueueSubJobTask::TaskStatusID = ""In Work"" | none",none,"key 108 | QueueSubJobTask | unsorted | none
+key 125 | QueueSubJobList | unsorted | none
+key 179 | BrakeQueueContainers | unsorted | none","vlProductID (id 6)
+vlStatus (id 20)",drop-candidate,"Named ""Old""; superseded by Brake Queue (id 133). No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping. Its triggers pass ""Brake"" to 22 GetQueue, which reads no parameter, and to FilterQueueJobs, which puts the parameter in QueueSubJob::cProcessIDSequence (a sequence number on the newer queues)."
+Bad_Idea_New.fmp12/layouts/87-Laser_Queue.txt,cbc8ed321cbf11a1c169240a2319869aabd4df55e8615b4639a5a32c0a732fd3,layouts,Bad Idea New.fmp12,87,Laser Queue,list,"LaserQueueJob (base Job, Bad Idea New.fmp12)","key 120 button ""Start"" | hidden unless the job is ""In Queue"", its laser status is ""Ready"", a laser is assigned, and that laser is idle or already working this job
+key 151 button ""Pause"" | hidden unless the laser status is ""In Work"" and this job is the laser's job in work
+key 269 field LaserQueueJob::cTotalLaserTime | hidden until the laser status is ""Completed""
+key 268 group button | hidden until the laser status is ""Completed""
+key 84 field CutSheetFilesForSheets::cLaserAverageTime | hidden when the laser time per sheet is negative (no valid average)
+key 270 text ""Actual Laser Time"" | hidden until the laser status is ""Completed""
+key 154 popover button | hidden until the laser status is ""Completed""
+key 119 button ""Complete"" | hidden unless the laser status is ""In Work"" and this job is the laser's job in work
+key 150 button ""Resume"" | hidden unless the laser status is ""Paused"", a laser is assigned, and that laser is idle or already working this job",none,"layout | OnLayoutEnter | script 40 ""20 GetLaserQueue"" | clears the laser queue filter globals and finds laser jobs whose next process step is the laser (cMinProcessSequence = 1)
+key 182 field LaserQueueJob::gFilterJobID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 183 field LaserQueueJob::gFilterProductID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 187 field LaserQueueJob::gFilterStatus | OnObjectModify | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 276 field LaserQueueJob::gFilterShowCompleted | OnObjectModify | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked","key 120 Start | script 46 ""21 StartLaser"" | none
+key 151 Pause | script 59 ""21 PauseLaser"" | current job (LaserQueueJob::JobID)
+key 268 (group around field LaserQueueJob::cTotalLaserTime) | no step
+key 153 (group around field LaserQueueJob::cTotalEstimatedJobTime) | no step
+key 154 (icon) | opens popover ""Edit Time Worked""
+key 162 (group around field LaserQueueJob::cTotalLaserTime) | no step
+key 119 Complete | script 41 ""21 CompleteLaser"" | current job (LaserQueueJob::JobID)
+key 244 Show All | script 33 ""17 GetRelatedSubJobTasks"" | none
+key 272 (group: Cut Sheet, Description and 5 more labels) | no step
+key 150 Resume | script 46 ""21 StartLaser"" | none
+key 277 (nav bar group) | no step
+key 278 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 279 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 281 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 282 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 283 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 284 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 285 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 286 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 289 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 290 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 291 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 292 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 293 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 294 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 297 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 364 (group: Job ID, Product and 13 more labels) | no step
+key 186 (group around field LaserQueueJob::gFilterStatus) | no step
+key 210 Reset | script 40 ""20 GetLaserQueue"" | none
+key 330 (group: Laser Status, Laser and 9 more labels) | no step
+key 331 Laser Status | Sort Records by Field LaserQueueStatus::Sequence ascending | none
+key 344 Job ID | Sort Records by Field QueueSubJob::JobID ascending | none
+key 346 Product ID | Sort Records by Field QueueSubJob::ProductID ascending | none
+key 348 Description | Sort Records by Field LaserQueueJob::Description ascending | none
+key 350 Job Status | Sort Records by Field QueueJobStatus::Sequence ascending | none
+key 352 Laser Date | Sort Records by Field QueueSubJob::cBrakeDate ascending | none
+key 354 Due | Sort Records by Field QueueJob::DueDate ascending | none
+key 356 Priority | Sort Records by Field QueueJob::Priority ascending | none
+key 358 Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 360 Laser | Sort Records by Field LaserQueueJob::LaserID ascending | none
+key 363 Part Entry | Go to Layout id 42 ""Parts Entry"" | none",none,"key 156 | LaserTaskTimes | sort LaserTaskTimes::timeStart ascending | none
+key 234 | LaserSubJobQueue | sort SubJob::ProductID ascending | none
+key 333 | LaserQueueJob | unsorted | none","vlLaserAvailable (id 39)
+vlMasterQueueStatusLaser (id 41)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlShowCompleted (id 42)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. Group key 268 and its field key 269 both carry the same hide rule. Column-header sorts use QueueSubJob::, QueueJob::, LaserQueueStatus:: and QueueJobStatus:: fields while the context is LaserQueueJob; the ""Laser Date"" header sorts by QueueSubJob::cBrakeDate. The ""Show All"" button runs 17 GetRelatedSubJobTasks without a parameter."
+Bad_Idea_New.fmp12/layouts/88-Old_Blast_Queue.txt,ba674afdd7c4c083495ae62b169ee52b9dfe7d1d73b87c5a0470a107d689b537,layouts,Bad Idea New.fmp12,88,Old Blast Queue,list,"QueueSubJobTask (base SubJobTask, Bad Idea New.fmp12)","key 207 button ""Complete"" | hidden when the task status is not ""In Work""
+key 208 button ""Start"" | hidden when the task status is not ""Ready""",none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter) | param process name ""Blast""
+key 209 field QueueJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Blast"" (FilterQueueJobs uses it as the process sequence)
+key 210 field QueueJob::gFilterProductID | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Blast"" (FilterQueueJobs uses it as the process sequence)
+key 213 field QueueJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Blast"" (FilterQueueJobs uses it as the process sequence)","key 207 Complete | script 43 ""23 MoveToNextProcess"" | none
+key 208 Start | Set Field QueueSubJobTask::TaskStatusID = ""In Work"" | none",none,"key 125 | QueueSubJobList | unsorted | none
+key 198 | QueueSubJobTask | unsorted | none","vlProductID (id 6)
+vlStatus (id 20)",drop-candidate,"Named ""Old""; superseded by Blast Queue (id 155). No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping. Its triggers pass ""Blast"" to 22 GetQueue (reads no parameter) and to FilterQueueJobs (expects a process sequence on the newer queues)."
+Bad_Idea_New.fmp12/layouts/89-Old_FinishQueue.txt,cd777400f52112ae0d8ab0f44226fec26d8805e9ab9b968538ffbaae8c0971ab,layouts,Bad Idea New.fmp12,89,Old FinishQueue,list,"QueueSubJobTask (base SubJobTask, Bad Idea New.fmp12)","key 213 button ""Complete"" | hidden when the task status is not ""In Work""
+key 214 button ""Start"" | hidden when the task status is not ""Ready""",none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter) | param process name ""Finishing""
+key 215 field QueueJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Finishing"" (FilterQueueJobs uses it as the process sequence)
+key 216 field QueueJob::gFilterProductID | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Finishing"" (FilterQueueJobs uses it as the process sequence)
+key 219 field QueueJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Finishing"" (FilterQueueJobs uses it as the process sequence)","key 213 Complete | script 43 ""23 MoveToNextProcess"" | none
+key 214 Start | Set Field QueueSubJobTask::TaskStatusID = ""In Work"" | none",none,"key 125 | QueueSubJobList | unsorted | none
+key 201 | FinishingQueueContainers | unsorted | none
+key 204 | QueueSubJobTask | unsorted | none","vlProductID (id 6)
+vlStatus (id 20)",drop-candidate,"Named ""Old""; superseded by Finishing Queue (id 157). No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping. Its triggers pass ""Finishing"" to 22 GetQueue (reads no parameter) and to FilterQueueJobs (expects a process sequence on the newer queues)."
+Bad_Idea_New.fmp12/layouts/91-Old_Weld_Queue.txt,38f2c6dcafd8588d2b36869304909e000ff29ec79d6a12cd4808c3a61e2365b5,layouts,Bad Idea New.fmp12,91,Old Weld Queue,list,"QueueSubJobTask (base SubJobTask, Bad Idea New.fmp12)","key 216 button ""Complete"" | hidden when the task status is not ""In Work""
+key 217 button ""Start"" | hidden when the task status is not ""Ready""",none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter) | param process name ""Weld""
+key 194 portal WeldQueueProfilesforProduct | OnObjectEnter | script 36 ""4 GetRelatedWeldQueueContainers"" | stores the weld profile ID (parameter) in QueueProduct::gFilterWeldProfileID and refreshes the weld image and weld spec portals | param weld profile ID of the clicked row
+key 218 field QueueJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Weld"" (FilterQueueJobs uses it as the process sequence)
+key 219 field QueueJob::gFilterProductID | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Weld"" (FilterQueueJobs uses it as the process sequence)
+key 222 field QueueJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Weld"" (FilterQueueJobs uses it as the process sequence)","key 216 Complete | script 43 ""23 MoveToNextProcess"" | none
+key 217 Start | Set Field QueueSubJobTask::TaskStatusID = ""In Work"" | none",none,"key 125 | QueueSubJobList | unsorted | none
+key 194 | WeldQueueProfilesForProduct | unsorted | none
+key 198 | WeldQueueProfileSpecs | unsorted | only specs of the selected weld profile (QueueProduct::gFilterWeldProfileID)
+key 203 | WeldQueueContainers | unsorted | only images of the selected weld profile (QueueProduct::gFilterWeldProfileID)
+key 207 | QueueSubJobTask | unsorted | none","vlProductID (id 6)
+vlStatus (id 20)",drop-candidate,"Named ""Old""; superseded by Weld Queue (id 146). No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping. Its triggers pass ""Weld"" to 22 GetQueue (reads no parameter) and to FilterQueueJobs (expects a process sequence on the newer queues)."
+Bad_Idea_New.fmp12/layouts/92-Old_Tap_Queue.txt,d902e1684fffe12b82a60311dfa58ad90fcad6e1b9a22a9ffd8dcfd1685a8ad7,layouts,Bad Idea New.fmp12,92,Old Tap Queue,list,"QueueSubJobTask (base SubJobTask, Bad Idea New.fmp12)","key 221 button ""Complete"" | hidden when the task status is not ""In Work""
+key 222 button ""Start"" | hidden when the task status is not ""Ready""",none,"layout | OnLayoutEnter | script 42 ""22 GetQueue"" | runs ScreenSetup, clears the JobQueue filter globals, finds jobs with status sequence 1..3 and sorts by JobID (does not read a parameter) | param process name ""Tap""
+key 207 portal | OnObjectEnter | script 38 ""8 GetRelatedToolingQueueContainer"" | stores the tap tooling ID (parameter) in TapToolingQueueDetail::gFilterTapToolingID and refreshes the tooling image portal | param tap tooling ID of the clicked row
+key 223 field QueueJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Tap"" (FilterQueueJobs uses it as the process sequence)
+key 224 field QueueJob::gFilterProductID | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Tap"" (FilterQueueJobs uses it as the process sequence)
+key 227 field QueueJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param process name ""Tap"" (FilterQueueJobs uses it as the process sequence)","key 221 Complete | script 43 ""23 MoveToNextProcess"" | none
+key 222 Start | Set Field QueueSubJobTask::TaskStatusID = ""In Work"" | none",none,"key 125 | QueueSubJobList | unsorted | none
+key 203 | TapToolingQueueContainers | unsorted | only images of the selected tap tooling (TapToolingQueueDetail::gFilterTapToolingID)
+key 207 | TapToolingQueueForProduct | sort TapToolingQueueForProduct::Sequence ascending | filter off (only images of the selected tap tooling (TapToolingQueueDetail::gFilterTapToolingID))
+key 212 | QueueSubJobTask | unsorted | none","vlProductID (id 6)
+vlStatus (id 20)",drop-candidate,"Named ""Old""; superseded by Tap Queue (id 156). No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping. Its triggers pass ""Tap"" to 22 GetQueue (reads no parameter) and to FilterQueueJobs (expects a process sequence on the newer queues). The tooling portal (key 207) has a disabled filter that names the image table occurrence."
+Bad_Idea_New.fmp12/layouts/117-Laser_Scheduling.txt,4313bb6e816b6d282ba3813c32776ca7c784b78ca8091ed142801ba6b4796673,layouts,Bad Idea New.fmp12,117,Laser Scheduling,list,"LaserQueueJob (base Job, Bad Idea New.fmp12)","key 394 field LaserQueueJob::cLaserTimePerSheetInTime | hidden when the laser time per sheet is negative or empty
+key 395 text ""Average Cut Time"" | hidden when the laser time per sheet is negative or empty","key 502 field LaserQueueJobSchedule::cTotalTimeSQL | when the total scheduled time is 8:00 or more | style (dark red background, bold white text)","layout | OnLayoutEnter | script 40 ""20 GetLaserQueue"" | clears the laser queue filter globals and finds laser jobs whose next process step is the laser (cMinProcessSequence = 1)
+key 227 field LaserQueueJob::gFilterJobID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 228 field LaserQueueJob::gFilterProductID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 232 field LaserQueueJob::gFilterStatus | OnObjectModify | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 351 field LaserQueueJobSchedule::gSelectedLaser | OnObjectModify | script 52 ""26 ChangeTaskStartDate"" | refreshes the LaserQueueJobSchedule portal","key 231 (group around field LaserQueueJob::gFilterStatus) | no step
+key 255 Reset | script 40 ""20 GetLaserQueue"" | none
+key 429 (group: Items on Order, Qty and 4 more labels) | no step
+key 331 Show All | script 33 ""17 GetRelatedSubJobTasks"" | none
+key 347 (group around field LaserQueueJobSchedule::JobID) | script 53 ""27 SelectRecordInLaserSchedule"" | job ID of the clicked schedule row
+key 349 (icon) | script 51 ""25 MoveLaserDateFilter"" | -1 (move the date filter back one day)
+key 350 (icon) | script 51 ""25 MoveLaserDateFilter"" | 1 (move the date filter forward one day)
+key 373 Job ID | no step
+key 375 Description | no step
+key 377 Laser Status | no step
+key 379 Due | no step
+key 381 Priority | no step
+key 383 Est. Time | no step
+key 407 (group around field LaserQueueJob::cTotalEstimatedJobTime) | no step
+key 432 (nav bar group) | no step
+key 433 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 434 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 436 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 437 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 438 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 439 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 440 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 441 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 444 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 445 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 446 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 447 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 448 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 449 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 451 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 453 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 455 Laser Status | Sort Records by Field LaserQueueStatus::Sequence ascending | none
+key 467 Job ID | Sort Records by Field QueueSubJob::JobID ascending | none
+key 469 Product ID | Sort Records by Field QueueSubJob::ProductID ascending | none
+key 471 Description | Sort Records by Field LaserQueueJob::Description ascending | none
+key 473 Job Status | Sort Records by Field QueueJobStatus::Sequence ascending | none
+key 475 Laser Date | Sort Records by Field QueueSubJob::cBrakeDate ascending | none
+key 477 Due | Sort Records by Field QueueJob::DueDate ascending | none
+key 479 Priority | Sort Records by Field QueueJob::Priority ascending | none
+key 481 Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 484 Laser | Sort Records by Field LaserQueueJob::LaserID ascending | none",none,"key 321 | LaserSubJobQueue | sort SubJob::ProductID ascending | none
+key 341 | LaserQueueJobSchedule | sort LaserQueueJobSchedule::JobID ascending | filter off (jobs whose laser status is not ""Completed"")
+key 457 | LaserQueueJob | unsorted | none
+key 491 | QueueSubJobTaskForSchedule | unsorted | only tasks of the current process (SubJob::gCurrentProcess)","vlLaserAll (id 38)
+vlLaserAvailable (id 39)
+vlMasterQueueStatusLaser (id 41)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. The schedule portal (key 341) filter ""LaserStatus ≠ Completed"" is disabled, so completed jobs show. Portal key 491 has a filter but no fields, and the conditional format sits on field key 502 (LaserQueueJobSchedule::cTotalTimeSQL#52) outside any portal. The total text merges QueueSubJobTask::gFilterScheduleDate while the date picker sets LaserQueueJob::gFilterLaserJobDate; confirm which date the total uses. Schedule column headers (keys 373-383) are group buttons with no step. List column-header sorts use QueueSubJob::, QueueJob:: and status table occurrences while the context is LaserQueueJob; ""Laser Date"" sorts by QueueSubJob::cBrakeDate. The Scheduling custom menu calls GoToLayoutMenu with ""Laser Schedule"", which does not match the layout name ""Laser Scheduling""."
+Bad_Idea_New.fmp12/layouts/128-Brake_Scheduling.txt,626ac296a4477edb533cf40a0031c99f8e1105589fb1540190b832202786d70b,layouts,Bad Idea New.fmp12,128,Brake Scheduling,list,"QueueSubJob (base SubJob, Bad Idea New.fmp12)",none,"key 605 field QueueSubJobTaskForSchedule::cWorkdayMinutesSumAsTime | when the total scheduled time is 8:00 or more | style (dark red background, bold white text)","layout | OnLayoutEnter | script 61 ""30 GetTaskQueue"" | stores the process name (parameter) in QueueSubJob::gCurrentProcess, clears the filters and finds sub-jobs whose current process equals it | param process name ""Brake""
+key 227 field QueueSubJob::gFilterJobID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 228 field QueueSubJob::gFilterProductID | OnObjectExit | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked
+key 232 field QueueSubJob::gFilterStatus | OnObjectModify | script 45 ""FilterLaserQueue"" | finds LaserQueueJob records by the status, job ID and product filter globals, or completed laser tasks when Show Completed is ticked","key 231 (group around field QueueSubJob::gFilterStatus) | no step
+key 255 Reset | script 61 ""30 GetTaskQueue"" | process name ""Brake""
+key 331 Show All | script 33 ""17 GetRelatedSubJobTasks"" | none
+key 347 (group around field QueueSubJobTaskForSchedule::JobID) | no step
+key 349 (icon) | script 67 ""25 MoveQueueDateFilter"" | -1 (move the date filter back one day)
+key 350 (icon) | script 67 ""25 MoveQueueDateFilter"" | 1 (move the date filter forward one day)
+key 373 Job ID | no step
+key 375 Product Description | no step
+key 377 Product ID | no step
+key 379 Due | no step
+key 381 Priority | no step
+key 383 Est. Time | no step
+key 445 <<gCurrentProcess>> Date | Sort Records by Field QueueSubJob::cBrakeDate ascending | none
+key 453 <<gCurrentProcess>> Status | Sort Records by Field LaserQueueStatus::Sequence ascending | none
+key 437 Job ID | Sort Records by Field QueueSubJob::JobID ascending | none
+key 439 Product ID | Sort Records by Field QueueSubJob::ProductID ascending | none
+key 441 Description | Sort Records by Field QueueJob::Description ascending | none
+key 443 Job Status | Sort Records by Field QueueJobStatus::Sequence ascending | none
+key 447 Due | Sort Records by Field QueueJob::DueDate ascending | none
+key 449 Priority | Sort Records by Field QueueJob::Priority ascending | none
+key 451 Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 577 (nav bar group) | no step
+key 578 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 579 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 581 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 582 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 583 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 584 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 585 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 586 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 589 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 590 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 591 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 592 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 593 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 594 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 596 Part Entry | Go to Layout id 42 ""Parts Entry"" | none
+key 597 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none",none,"key 321 | QueueSubJobList | unsorted | none
+key 341 | QueueSubJobTaskForSchedule | unsorted | only Brake tasks (no date restriction)
+key 428 | QueueSubJob | unsorted | none
+key 526 | QueueSubJobTask | unsorted | only the task of the current process (QueueSubJob::gCurrentProcess)
+key 552 | BrakeQueueContainers | unsorted | none
+key 604 | QueueSubJobTaskForSchedule | unsorted | only tasks of the current process (SubJob::gCurrentProcess)","vlMasterQueueStatusLaser (id 41)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. Filter fields (job ID, product, status) run FilterLaserQueue, a script that searches LaserQueueJob fields, while this layout's context and filter globals are QueueSubJob; confirm the filters work here. The Scheduling custom menu calls GoToLayoutMenu with names like ""Brake Schedule"", which do not match the layout name ""Brake Scheduling""; confirm how the menu reaches this screen. The schedule portal (key 341) filter is ProcessID = ""Brake"" with no schedule-date restriction, unlike the other process schedules; confirm. Schedule column headers (keys 373-383) are group buttons with no step."
+Bad_Idea_New.fmp12/layouts/133-Brake_Queue.txt,f049bb6d604bafbe19ab41d7533d780c43b6bd1fc29f51a29409c897f4c89c1c,layouts,Bad Idea New.fmp12,133,Brake Queue,list,"QueueSubJob (base SubJob, Bad Idea New.fmp12)","key 150 button ""Resume"" | hidden unless the job is ""In Progress"", the sub-job's current process is this screen's process (gCurrentProcess) and its process status is ""Paused""
+key 120 button ""Start"" | hidden unless the job is ""In Progress"", the sub-job's current process is this screen's process (gCurrentProcess) and its process status is ""Ready""
+key 119 button ""Complete"" | hidden unless the job is ""In Progress"", the sub-job's current process is this screen's process (gCurrentProcess) and its process status is ""In Work""
+key 151 button ""Pause"" | hidden unless the job is ""In Progress"", the sub-job's current process is this screen's process (gCurrentProcess) and its process status is ""In Work""",none,"layout | OnLayoutEnter | script 61 ""30 GetTaskQueue"" | stores the process name (parameter) in QueueSubJob::gCurrentProcess, clears the filters and finds sub-jobs whose current process equals it | param process name ""Brake""
+key 182 field QueueSubJob::gFilterJobID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param 2 (process sequence number)
+key 183 field QueueSubJob::gFilterProductID | OnObjectExit | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param 2 (process sequence number)
+key 187 field QueueSubJob::gFilterStatus | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param 2 (process sequence number)
+key 345 portal | OnObjectModify | script 71 ""UpdateEditTimeWorksheet"" | commits the record and refreshes the portal and window after a time entry is edited
+key 355 field QueueJob::gFilterShowCompleted | OnObjectModify | script 48 ""FilterQueueJobs"" | finds QueueSubJob records for the process sequence given as parameter, filtered by status, job ID and product globals, or completed tasks when Show Completed is ticked | param 2 (process sequence number)","key 150 Resume | script 62 ""31 StartBrake"" | ""Resume"" (resume a paused task)
+key 120 Start | script 62 ""31 StartBrake"" | ""Start"" (start a ready task)
+key 361 (group: Complete / Pause) | no step
+key 119 Complete | script 65 ""31 CompleteBrake"" | none
+key 151 Pause | script 63 ""31 PauseBrake"" | none
+key 186 (group around field QueueSubJob::gFilterStatus) | no step
+key 210 Reset | script 61 ""30 GetTaskQueue"" | process name ""Brake""
+key 362 (group: Brake Profile / Description) | no step
+key 343 (icon) | opens popover ""Edit Time Worked""
+key 364 (nav bar group) | no step
+key 365 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 366 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 368 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 369 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 370 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 371 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 372 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 373 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 376 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 377 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 378 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 379 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 380 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 381 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 384 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 415 (group: <<gCurrentProcess>> Date, <<gCurrentProcess>> Status and 7 more labels) | no step
+key 416 <<gCurrentProcess>> Date | Sort Records by Field QueueSubJob::cBrakeDate ascending | none
+key 418 <<gCurrentProcess>> Status | Sort Records by Field LaserQueueStatus::Sequence ascending | none
+key 430 Job ID | Sort Records by Field QueueSubJob::JobID ascending | none
+key 432 Product ID | Sort Records by Field QueueSubJob::ProductID ascending | none
+key 434 Description | Sort Records by Field QueueJob::Description ascending | none
+key 436 Job Status | Sort Records by Field QueueJobStatus::Sequence ascending | none
+key 438 Due | Sort Records by Field QueueJob::DueDate ascending | none
+key 440 Priority | Sort Records by Field QueueJob::Priority ascending | none
+key 442 Task | Sort Records by Field QueueSubJob::cProcessIDSequence ascending | none
+key 444 Part Entry | Go to Layout id 42 ""Parts Entry"" | none",none,"key 234 | QueueSubJobList | unsorted | none
+key 274 | BrakeQueueContainers | unsorted | none
+key 298 | QueueSubJobTask | unsorted | only the task of the current process (QueueSubJob::gCurrentProcess)
+key 345 | TaskTimes | sort LaserTaskTimes::timeStart ascending | only time entries of the current process (QueueSubJob::gCurrentProcess)
+key 420 | QueueSubJob | unsorted | none","vlMasterQueueStatusLaser (id 41)
+vlPriority (id 8)
+vlProductID (id 6)
+vlShipping (id 31)
+vlShowCompleted (id 42)
+vlStatus (id 20)",page,"Shared nav bar: the ""Queues > Finishing"" segment opens Finishing Scheduling (id 160) instead of Finishing Queue (id 157), so Finishing Queue is unreachable from the nav bar; confirm the intended target. Filter triggers pass process sequence 2 to FilterQueueJobs. Start/Resume/Pause/Complete reuse the scripts 31 StartBrake, 31 PauseBrake and 31 CompleteBrake for every process; confirm they are process-generic. The detail label reads ""Brake Date"" on every process queue. The time-entry popover portal sorts by LaserTaskTimes::timeStart, a different table occurrence from its TaskTimes rows."

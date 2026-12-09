@@ -1,0 +1,81 @@
+source_id,source_hash,kind,file,id,name,purpose,context,hide_rules,conditional_formats,triggers,buttons,tooltips,portals,value_lists,target,open_question
+Bad_Idea_New.fmp12/layouts/162-Master_Job_Print_Layout.txt,dad55742c56e74b27b11458e12cc754a961a48aba65524ffd6c2487bb183d95c,layouts,Bad Idea New.fmp12,162,Master Job Print Layout,report-print,"JobQueue (base Job, Bad Idea New.fmp12)",none,none,"layout | OnLayoutEnter | script 75 ""PrintDetailSheet"" | prints the current layout (Print step)","key 342 (group: Product ID, Product Description and 2 more labels) | no step
+key 343 (group: Quantity, Job ID and 8 more labels) | no step
+key 341 (group: Task Detail, Product ID and 3 more labels) | no step",none,"key 247 | SubJobQueue | sort SubJob::ProductID ascending | none
+key 152 | SubJobTask | sort SubJobTask::ProductID ascending, SubJobTask::ProcessSequence ascending, SubJobTask::StatusSequence ascending | tasks of the job's product whose ProcessID is not ""Completed""","vlJobEntryQueueStatus (id 35)
+vlPriority (id 8)
+vlShipping (id 31)",print,"Opened by 21 CompleteLaser and 31 CompleteBrake, which go to this layout, print and return. Its own OnLayoutEnter trigger also runs PrintDetailSheet (Print), so completing a task may print twice; confirm. The task portal (key 152) filter compares SubJobTask::ProcessID with ""Completed""; should it compare TaskStatusID? Key 341, 342 and 343 are group buttons with no step (layout groups)."
+Bad_Idea_New.fmp12/layouts/163-CutSheet_Entry_Copy.txt,762ba8409c1fc72d219add3bf17cc7c5136ac0f00580814a1395aab2a8581b1c,layouts,Bad Idea New.fmp12,163,CutSheet Entry Copy,form,"CutSheetEntry (base CutSheet, Bad Idea New.fmp12)",none,none,"key 34 field CutSheetEntry::gFilterCutSheetID | OnObjectExit | script 10 ""FilterCutSheet"" | finds CutSheetEntry records matching the description, cut sheet ID and product filter globals
+key 36 field CutSheetEntry::gFilterDescription | OnObjectExit | script 10 ""FilterCutSheet"" | finds CutSheetEntry records matching the description, cut sheet ID and product filter globals","key 46 New Cut Sheet | New Record/Request | none
+key 47 Copy Cut Sheet | Duplicate Record/Request | none
+key 56 (nav bar group) | no step
+key 57 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 58 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 60 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 61 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 62 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 63 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 64 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 65 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 68 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 69 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 70 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 71 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 72 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 73 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 76 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 79 Part Entry | Go to Layout id 42 ""Parts Entry"" | none",none,"key 1 | CutSheetEntry | unsorted | none
+key 25 | QuantitySheetEntry | unsorted | none
+key 52 | CutSheetFilesForSheetEntry | unsorted | only cut sheet files of the current cut sheet","vlCutSheetDropDownRelated (id 18)
+vlLaserAll (id 38)
+vlMaterial (id 21)
+vlProductID (id 6)",drop-candidate,"Copy of CutSheet Entry (id 44) with extra Material Usage/Cost, Cut Time, LaserCost and Notes fields and New/Copy Cut Sheet buttons. No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping."
+Bad_Idea_New.fmp12/layouts/164-Parts_Entry_Copy.txt,5ed3e66b9a80916dcfc8cfbc00bde388887760486cdd1d28eca596b58d2d6d8f,layouts,Bad Idea New.fmp12,164,Parts Entry Copy,form,"ProductEntry (base Product, Bad Idea New.fmp12)",none,none,"layout | OnRecordLoad | script 18 ""5 ClearWeldContainers"" | clears the weld profile filter and refreshes the weld image and weld spec portals
+key 34 portal | OnObjectEnter | script 12 ""4 GetRelatedWeldContainers"" | stores the weld profile ID (parameter) in ProductEntry::gFilterWeldProfileID and refreshes the weld image and weld spec portals; clears the brake profile filter | param empty string
+key 41 field ProductEntry::gFilterProduct | OnObjectExit | script 9 ""FilterParts"" | finds ProductEntry (part) records matching the description and product ID filter globals
+key 43 field ProductEntry::gFilterDescription | OnObjectExit | script 9 ""FilterParts"" | finds ProductEntry (part) records matching the description and product ID filter globals
+key 75 portal | OnObjectEnter | script 16 ""7 GetRelatedProductIDs"" | stores the cut sheet ID (parameter) in the part/cut-sheet filter globals and refreshes the products-on-sheet and cut sheet image portals | param cut sheet ID of the clicked row (QuantityOnPartEntry::CutSheetID)
+key 75 portal | OnObjectExit | script 16 ""7 GetRelatedProductIDs"" | stores the cut sheet ID (parameter) in the part/cut-sheet filter globals and refreshes the products-on-sheet and cut sheet image portals | param empty string
+key 110 portal BrakeContainerPortal | OnObjectEnter | script 23 ""11 PopulateBrakeProfileIDContainer"" | stamps BrakeProfiles::gBrakeFilterProfileID on the BrakeContainers row being entered
+key 133 portal WeldSequence | OnObjectEnter | script 12 ""4 GetRelatedWeldContainers"" | stores the weld profile ID (parameter) in ProductEntry::gFilterWeldProfileID and refreshes the weld image and weld spec portals; clears the brake profile filter | param weld profile ID of the clicked row
+key 155 portal WeldContainers | OnObjectEnter | script 19 ""9 PopulateWeldProfileIDContainer"" | stamps the selected weld profile (ProductEntry::gFilterWeldProfileID) on the WeldContainers row being entered
+key 193 portal | OnObjectEnter | script 17 ""8 GetRelatedToolingContainer"" | stores the tap tooling ID (parameter) in TapToolingDetail::gFilterTapToolingID and refreshes the tooling image portal | param tap tooling ID of the clicked row","key 214 (group around field QuantityOnPartEntry::CutSheetID, QuantityOnPartEntry::Quantity) | no step
+key 232 Edit Brake Profile | no step
+key 256 New Brake Profile | script 28 ""14 NewBrakeProfile"" | current part (ProductEntry::ProductID)
+key 180 (group around field WeldProfilesForProduct::WeldProfileID, WeldProfilesForProduct::Sequence, WeldProfiles::Description) | no step
+key 277 New Blast Profile | script 28 ""14 NewBrakeProfile"" | current part (ProductEntry::ProductID)
+key 278 Edit Blast Profile | no step
+key 230 (group around field TapToolingDetail::Description, TapToolingForProduct::TapToolingID, TapToolingForProduct::Sequence, TapToolingDetail::Notes) | no step
+key 284 (nav bar group) | no step
+key 285 Master Job Queue | Go to Layout id 75 ""Master Job Queue"" | none
+key 286 Job Entry | Go to Layout id 33 ""Job Entry"" | none
+key 288 Laser | Go to Layout id 117 ""Laser Scheduling"" | none
+key 289 Brake | Go to Layout id 128 ""Brake Scheduling"" | none
+key 290 Weld | Go to Layout id 158 ""Weld Scheduling"" | none
+key 291 Blast | Go to Layout id 159 ""Blast Scheduling"" | none
+key 292 Tap | Go to Layout id 161 ""Tap Scheduling"" | none
+key 293 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 296 Laser | Go to Layout id 87 ""Laser Queue"" | none
+key 297 Brake | Go to Layout id 133 ""Brake Queue"" | none
+key 298 Weld | Go to Layout id 146 ""Weld Queue"" | none
+key 299 Blast | Go to Layout id 155 ""Blast Queue"" | none
+key 300 Tap | Go to Layout id 156 ""Tap Queue"" | none
+key 301 Finishing | Go to Layout id 160 ""Finishing Scheduling"" | none
+key 305 Cut Sheet Entry | Go to Layout id 44 ""CutSheet Entry"" | none
+key 306 Part Entry | Go to Layout id 42 ""Parts Entry"" | none",none,"key 34 | ProductEntry | unsorted | none
+key 75 | QuantityOnPartEntry | unsorted | none
+key 204 | ProductsOnCutSheetOnPartEntry | unsorted | only rows of the cut sheet selected in ProductEntry::gFilterSheet
+key 110 | BrakeContainers | sort BrakeContainers::Step ascending | none
+key 133 | WeldProfilesForProduct | sort WeldProfilesForProduct::Sequence ascending | none
+key 155 | WeldContainers | unsorted | only images of the selected weld profile (ProductEntry::gFilterWeldProfileID)
+key 169 | WeldProfileSpecs | unsorted | only specs of the selected weld profile (ProductEntry::gFilterWeldProfileID)
+key 193 | TapToolingForProduct | sort TapToolingForProduct::Sequence ascending | none
+key 199 | TapToolingContainers | unsorted | only images of the selected tap tooling (TapToolingDetail::gFilterTapToolingID)
+key 190 | FinishingContainers | unsorted | none","vlBlastProfiles (id 28)
+vlBrakeProfile (id 25)
+vlCutSheetDropDownJobAll (id 24)
+vlProcessIDPartEntry (id 37)
+vlProductID (id 6)
+vlTapTooling (id 29)
+vlWeldProfile (id 26)
+vlWelderID (id 27)",drop-candidate,"Copy of Parts Entry (id 42), an earlier variant: OnRecordLoad runs 5 ClearWeldContainers; the ""Edit Brake Profile"" and ""Edit Blast Profile"" buttons have no step and ""New Blast Profile"" runs 14 NewBrakeProfile; a part-list portal (key 34) runs 4 GetRelatedWeldContainers with an empty parameter on entry. No reference found (no script, button, trigger or file option opens it; a calculated Go to Layout via script 73 GoToLayoutMenu cannot be ruled out). Confirm it is unused by imports, exports or the Data API before dropping."

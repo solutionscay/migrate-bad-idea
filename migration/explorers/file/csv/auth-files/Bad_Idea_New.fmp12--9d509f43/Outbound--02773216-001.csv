@@ -1,0 +1,5 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/auth-files/1-OutboundAuthorization.txt,da9ba46e695ee9918b42d2994a6f1e66ad9a8f73cc179d67406836c35dd77250,auth-files,Bad Idea New.fmp12,1,OutboundAuthorization,"Outbound file authorization for ""Content Management"", granted by Admin on 1/26/2024.","direction outbound
+filenames ""Content Management""","unresolved: file ""Content Management"" is not in this DDR set",drop-candidate,Is the Content Management file part of the solution to migrate? It is not in this DDR set.
+Bad_Idea_New.fmp12/auth-files/3-OutboundAuthorization.txt,17173cc7cb6894d9c4268d3c57d81b1072205f86b404628b13708b0097d846e6,auth-files,Bad Idea New.fmp12,3,OutboundAuthorization,"Outbound file authorization for ""Laser Parts Finale Setup Converted"", granted by Admin on 1/29/2024.","direction outbound
+filenames ""Laser Parts Finale Setup Converted""","unresolved: file ""Laser Parts Finale Setup Converted"" is not in this DDR set",drop-candidate,Is the Laser Parts Finale Setup Converted file still used? It is not in this DDR set and no object here references its data source.

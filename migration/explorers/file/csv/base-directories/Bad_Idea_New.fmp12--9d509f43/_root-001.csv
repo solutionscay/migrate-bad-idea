@@ -1,0 +1,2 @@
+source_id,source_hash,kind,file,id,name,meaning,settings,references,target,open_question
+Bad_Idea_New.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt,43ab75695d50db64ab8583df2b35319b7cc5f348cf7ee922d21a465f04e643e1,base-directories,Bad Idea New.fmp12,catalog,BaseDirectoryCatalog,Container storage options for the file: thumbnails are generated and kept as temporary files.,Thumbnails type=Temporary state=True,objects/Bad_Idea_New.fmp12/base-directories/0-BaseDirectory.txt,container-storage,none

@@ -1,0 +1,105 @@
+{
+  "format_version": 2,
+  "objects": "migration/objects",
+  "kinds": [
+    "auth-files",
+    "base-directories",
+    "data-sources",
+    "file"
+  ],
+  "batch_size": 50,
+  "batch_lines": 6000,
+  "count": 9,
+  "entries": [
+    {
+      "source_id": "Bad_Idea_New.fmp12/auth-files/catalog-AuthFileCatalog.txt",
+      "source_hash": "6f34413e9c5e424dce85f46cdb04f1017515d096291f4899eebd1443f9982961",
+      "file": "Bad Idea New.fmp12",
+      "kind": "auth-files",
+      "id": "catalog",
+      "name": "AuthFileCatalog",
+      "lines": 5,
+      "output_file": "auth-files/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/auth-files/1-OutboundAuthorization.txt",
+      "source_hash": "da9ba46e695ee9918b42d2994a6f1e66ad9a8f73cc179d67406836c35dd77250",
+      "file": "Bad Idea New.fmp12",
+      "kind": "auth-files",
+      "id": "1",
+      "name": "OutboundAuthorization",
+      "lines": 6,
+      "output_file": "auth-files/Bad_Idea_New.fmp12--9d509f43/Outbound--02773216-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/auth-files/2-InboundAuthorization.txt",
+      "source_hash": "ce29040f2319d5e5219fa58a72045fc7f28f0d6cc2e116869efafe51148cb24f",
+      "file": "Bad Idea New.fmp12",
+      "kind": "auth-files",
+      "id": "2",
+      "name": "InboundAuthorization",
+      "lines": 6,
+      "output_file": "auth-files/Bad_Idea_New.fmp12--9d509f43/Inbound--d17a5bdd-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/auth-files/3-OutboundAuthorization.txt",
+      "source_hash": "17173cc7cb6894d9c4268d3c57d81b1072205f86b404628b13708b0097d846e6",
+      "file": "Bad Idea New.fmp12",
+      "kind": "auth-files",
+      "id": "3",
+      "name": "OutboundAuthorization",
+      "lines": 6,
+      "output_file": "auth-files/Bad_Idea_New.fmp12--9d509f43/Outbound--02773216-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/base-directories/0-BaseDirectory.txt",
+      "source_hash": "2fd19a093cf5396478dee5dc3f643ed4fcde1716a5fdd3a0e98974c70f9e4f77",
+      "file": "Bad Idea New.fmp12",
+      "kind": "base-directories",
+      "id": "0",
+      "name": "BaseDirectory",
+      "lines": 6,
+      "output_file": "base-directories/Bad_Idea_New.fmp12--9d509f43/BaseDirectoryList--92fb0b3e-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/base-directories/catalog-BaseDirectoryCatalog.txt",
+      "source_hash": "43ab75695d50db64ab8583df2b35319b7cc5f348cf7ee922d21a465f04e643e1",
+      "file": "Bad Idea New.fmp12",
+      "kind": "base-directories",
+      "id": "catalog",
+      "name": "BaseDirectoryCatalog",
+      "lines": 6,
+      "output_file": "base-directories/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/data-sources/1-Laser_Parts_Finale_Setup_Converted.txt",
+      "source_hash": "01c286c8c6297e3e2f434adacc69fed73d3f8e9179b8aad40cef389c7e7b9fcd",
+      "file": "Bad Idea New.fmp12",
+      "kind": "data-sources",
+      "id": "1",
+      "name": "Laser Parts Finale Setup Converted",
+      "lines": 5,
+      "output_file": "data-sources/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/data-sources/2-Content_Management.txt",
+      "source_hash": "e5879c2cf21c15175ed5967fe5dbe670dd04e01bb0b2418fa26cd6ad7ebbbb6b",
+      "file": "Bad Idea New.fmp12",
+      "kind": "data-sources",
+      "id": "2",
+      "name": "Content Management",
+      "lines": 5,
+      "output_file": "data-sources/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    },
+    {
+      "source_id": "Bad_Idea_New.fmp12/file/0-options.txt",
+      "source_hash": "ca7771b7b5e0d35d8875bd03af7298bdd0dc028cf430da0bd705f217b0062a7f",
+      "file": "Bad Idea New.fmp12",
+      "kind": "file",
+      "id": "0",
+      "name": "options",
+      "lines": 21,
+      "output_file": "file/Bad_Idea_New.fmp12--9d509f43/_root-001.csv"
+    }
+  ]
+}

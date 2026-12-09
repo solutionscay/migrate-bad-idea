@@ -1,0 +1,151 @@
+source_id,source_hash,kind,file,id,name,role,fields,regular,calculated,summary,global,container,repeating,keys,logic,logic_count,target,open_question
+Bad_Idea_New.fmp12/tables/148-Job.txt,bee807ce7a0a26c76824838936d741bca61b3aae4ff2cc424ebde3f5bff36576,tables,Bad Idea New.fmp12,148,Job,entity,34,14,13,0,7,0,0,"JobID: auto-enter serial; validation Always NotEmpty + Unique + StrictDataType Numeric, strict; parent side of Equal SubJob::JobID (rel 48, 90, 105, 114), LaserTaskTimes::JobID (rel 176), SubJobTask::JobID (rel 184)
+FK -> Product::ProductID (rel 44, 161)
+FK -> CutSheet::CutSheetID (rel 46, 113)
+FK -> OrderStatus::StatusID via JobStatusID (rel 50, 91, 179, 189)
+FK -> Shipping::ShippingID (rel 92, 111)
+FK -> ProcessStatus::StatusID via LaserStatus (rel 150, 178)
+FK -> Laser::LaserID (rel 163, 172)
+FK -> ProductOnSheet::(ProductID, CutSheetID) composite (rel 41; that pair has no unique rule)
+FK -> CutSheetFilesForSheets::(CutSheetID, LaserID) composite (rel 164, 168, 173)","6 JobID | auto-serial, validate-rule (always) | serial job number (stored as Text); must be numeric, not empty and unique; strict, no user override
+8 QuantityOrdered | validate-rule | must be numeric during data entry (user can override)
+11 JobStatusID | auto-data, validate-rule (always) | defaults to 'Entry' on creation; must be a value of vlStatus (OrderStatus::StatusID), strict (old lookup from JobStatus kept inactive)
+25 StartDate | auto-created | creation date of the job
+27 LaserStatus | auto-data, auto-lookup | defaults to 'Ready'; lookup copies LaserStatus::StatusID through rel 150, which matches on LaserStatus itself (self-referencing lookup)
+36 LaserID | validate-rule (always) | must be a value of vlLaserAll (Laser::LaserID), strict
+42 gFilterLaserJobDate | validate-rule (always) | global filter date for laser scheduling; must be a date with four-digit year, strict
+45 gSelectedLaser | validate-rule (always) | global selected laser for scheduling; must be in vlLaserAll, strict
+47 cTotalLaserTime | calc-unstored | total laser run time of the job: Sum of LaserTaskTimes::cTimeElapsed (rel 176 on JobID)
+34 cLaserTimePerSheet | calc-unstored | average laser seconds per run for the job's cut sheet file on its laser (CutSheetFilesForSheets::cLaserAverage, rel 164)
+48 cLaserTimePerSheetInTime | calc-unstored | same average as a Time value (CutSheetFilesForSheets::cLaserAverageTime)
+38 cCutSheetFileID | calc-unstored | the laser program file id for the job's cut sheet and laser (CutSheetFilesForSheets::CutSheetFileID, rel 164); also used as a match key in rel 171
+31 cMinProcessSequenceStatus | calc-unstored | ExecuteSQL: ProcessStatus.StatusID whose Sequence equals the lowest ProcessSequence among the job's SubJobTask rows in status Ready/In Work/Paused
+30 cMinProcessSequence | calc-unstored | ExecuteSQL: lowest ProcessSequence among the job's SubJobTask rows in status Ready/In Work/Paused (current production step)
+29 cMinProcessID | calc-unstored | ExecuteSQL: ProcessID whose Sequence equals that lowest ProcessSequence (the process the job is currently in)
+19 cSheetsWithThisPart | calc-unstored | number of ProductOnSheet rows for the job's product (rel 44 then 45), 0 when none
+18 cSheetsNeededForJob | calc-unstored | Ceiling(QuantityOrdered / parts per sheet from QuantityPerSheet::Quantity, matched on ProductID + CutSheetID, rel 41)
+44 cWorkdayMinutesSum | calc-unstored | Sum of cTotalEstimatedJobTimeNumber in its own context LaserQueueJobSchedule (one record, so its own value; shown through rel 170 on scheduling layouts)
+43 cTotalEstimatedJobTime | calc-unstored | estimated laser time of the job = cSheetsNeededForJob * cLaserTimePerSheet, as Time
+50 cTotalEstimatedJobTimeNumber | calc-unstored | same estimate as a Number (seconds)
+52 cTotalTimeSQL | calc-unstored | ExecuteSQL: total estimated laser seconds of all jobs with the same LaserID and LaserScheduleDate = gFilterLaserJobDate, as Time (daily load per laser)",21,table,"JobID is Text with a numeric validation: keep as text or convert to integer? LaserStatus has both constant 'Ready' and a self-referencing lookup (rel 150): which wins and is the lookup intended? Globals (gFilter*, gSelectedLaser, LaserLockout) are UI session state; confirm before dropping. cTotalTimeSQL and cWorkdayMinutesSum query unstored calculations; target needs a scheduling query."
+Bad_Idea_New.fmp12/tables/149-Product.txt,98fdb6e1ad91db78e2b0b783d39c8af02dce6a415470c0e229f7a4b77f3b61d0,tables,Bad Idea New.fmp12,149,Product,entity,27,12,11,0,4,1,0,"ProductID: validation Unique (OnlyDuringDataEntry, strict); parent side of Equal Job::ProductID (rel 44, 161), SubJob::ProductID (rel 93, 98, 162), SubJobTask::ProductID (rel 104, 175), ProductOnSheet::ProductID (rel 35, 45, 53, 58, 82, 102), WeldProfilesForProduct (rel 65, 138), TapToolingProfile (rel 68, 139), FinishingContainers (rel 70, 129)
+FK -> BrakeProfiles::BrakeProfileID (rel 116, 125)
+FK -> BlastProfile::BlastProfileID (rel 118, 127)","6 ProductID | validate-rule | unique part number during data entry, strict (value list 17 kept inactive and missing)
+41 chkLaser | calc-stored | 'Laser' when it is checked in chkSubProcesses, else empty
+36 chkBrake | calc-stored | 'Brake' when it is checked in chkSubProcesses, else empty
+37 chkWeld | calc-stored | 'Weld' when it is checked in chkSubProcesses, else empty
+38 chkBlast | calc-stored | 'Blast' when it is checked in chkSubProcesses, else empty
+39 chkTap | calc-stored | 'Tap' when it is checked in chkSubProcesses, else empty
+40 chkFinishing | calc-stored | 'Finishing' when it is checked in chkSubProcesses, else empty
+44 cAvgBrake | calc-unstored | ExecuteSQL: average Brake time per part = sum(TaskTimes.cTimeElapsed) / sum(TaskTimes.Quantity) for this product, rounded to whole seconds
+46 cAvgWeld | calc-unstored | same average per part for process Weld
+47 cAvgBlast | calc-unstored | same average per part for process Blast
+48 cAvgTap | calc-unstored | same average per part for process Tap
+49 cAvgFinishing | calc-unstored | same average per part for process Finishing",12,table,"ValueList 17 named on ProductID is missing from the DDR (inactive). cAvg* read TaskTimes.cTimeElapsed, whose formula has <Field Missing> markers: do these averages return valid values today? chkSubProcesses is a multi-value checkbox (routing): model as a product-process child table? image is a container: migrate files?"
+Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt,2ff6e1bb4d648419a81cbdc89083d2106e6bdbf894aab8b980a36bc2973d1866,tables,Bad Idea New.fmp12,150,ProductOnSheet,join,3,3,0,0,0,0,0,"(CutSheetID, ProductID): parent side of composite Equal from Job (rel 41); no unique rule on the pair
+FK -> CutSheet::CutSheetID (rel 37, 47, 56, 61, 81)
+FK -> Product::ProductID (rel 35, 45, 53, 58, 82, 102)","6 CutSheetID | validate-rule | not empty during data entry, strict (vlCutSheetDropDownRelated kept inactive)
+7 ProductID | validate-rule | not empty during data entry, strict (value list 17 kept inactive and missing)
+8 Quantity | validate-rule | number of this part nested on the sheet; numeric and not empty during data entry, strict",3,table,"ValueList 17 named on ProductID is missing from the DDR (inactive). Is (CutSheetID, ProductID) unique in the data, so it can be the primary key?"
+Bad_Idea_New.fmp12/tables/151-CutSheet.txt,a3b4568d785d01731644b859a3f6b520960f04a06503a36027c2026d1f8dd0c6,tables,Bad Idea New.fmp12,151,CutSheet,entity,10,7,0,0,3,1,0,"CutSheetID: validation NotEmpty + Unique (OnlyDuringDataEntry, strict); parent side of Equal Job::CutSheetID (rel 46, 113), ProductOnSheet::CutSheetID (rel 37, 47, 56, 61, 81)
+FK -> Material::MaterialID (rel 57, 71)","6 CutSheetID | validate-rule | unique, not empty sheet id during data entry, strict (vlCutSheetDropDownRelated kept inactive)",1,table,Image is a container: migrate files? 'Cut Time' has a space in its name.
+Bad_Idea_New.fmp12/tables/152-SubJob.txt,8ea77c6930f34bdee830f56486c9760dc447cba51b64819c1e635f0c15e3287c,tables,Bad Idea New.fmp12,152,SubJob,join,25,5,14,0,6,0,0,"(JobID, ProductID): parent side of composite Equal from SubJobTask (rel 99, 106, 152, 158); no unique rule
+FK -> Job::JobID (rel 48, 90, 105, 114)
+FK -> Product::ProductID (rel 93, 98, 162)","14 gFilterReady | auto-data | global constant 'Ready', match key in rel 152 and 158 to show only Ready tasks
+16 PartsShipped | auto-calc, validate-rule | defaults to 0 on creation; must be numeric during data entry, strict
+29 gCurrentProcess | validate-rule | global current process; must be in vlProcessID during data entry; looked up into TaskTimes::ProcessID
+17 cMinProcessSequenceStatus | calc-unstored | ExecuteSQL: ProcessStatus.StatusID whose Sequence equals the lowest ProcessSequence of the job's tasks in Ready/In Work/Paused (same formula as Job field 31)
+8 cProcessID | calc-unstored | ExecuteSQL: ProcessID of this job+product's task(s) in Ready/In Work/Paused (current process); match key in rel 156
+9 cProcessStatusID | calc-unstored | ExecuteSQL: TaskStatusID of this job+product's task(s) in Ready/In Work/Paused; match key in rel 157
+23 cProcessIDSequence | calc-unstored | ExecuteSQL: ProcessSequence of this job+product's active task(s)
+25 cBrakeDate | calc-unstored | ExecuteSQL: ScheduleDate of the Brake task for this job+product, '-' replaced by '+'
+26 cBrakeStatus | calc-unstored | ExecuteSQL: TaskStatusID of the Brake task for this job+product
+30 cWeldDate | calc-unstored | ExecuteSQL: ScheduleDate of the Weld task, '-' replaced by '+'
+28 cWeldStatus | calc-unstored | ExecuteSQL: TaskStatusID of the Weld task
+32 cBlastDate | calc-unstored | ExecuteSQL: ScheduleDate of the Blast task, '-' replaced by '+'
+31 cBlastStatus | calc-unstored | ExecuteSQL: TaskStatusID of the Blast task
+34 cTapDate | calc-unstored | ExecuteSQL: ScheduleDate of the Tap task, '-' replaced by '+'
+33 cTapStatus | calc-unstored | ExecuteSQL: TaskStatusID of the Tap task
+36 cFinishingDate | calc-unstored | ExecuteSQL: ScheduleDate of the Finishing task, '-' replaced by '+'
+35 cFinishingStatus | calc-unstored | ExecuteSQL: TaskStatusID of the Finishing task",17,table,"Is (JobID, ProductID) unique per SubJob row (one line per product per job)? gFilterReady is a global with an auto-enter constant: does FileMaker apply it, or is the value set by script? The per-process date/status calcs become a query/view over tasks. SheetQuantity has no logic: entered by hand or by script?"
+Bad_Idea_New.fmp12/tables/154-OrderStatus.txt,4a504fae9554aecd719b95fd16e958e9cab7d971d7b6adbb1b7c95aed88d3e68,tables,Bad Idea New.fmp12,154,OrderStatus,lookup,2,2,0,0,0,0,0,"StatusID: validation NotEmpty + Unique (OnlyDuringDataEntry, strict); parent side of Equal Job::JobStatusID (rel 50, 91, 179, 189)","7 StatusID | validate-rule | unique, not empty job status name, strict",1,table,Base table OrderStatus is used through occurrence JobStatus; 7 records. Sequence orders the statuses. Keep as reference table or enum?
+Bad_Idea_New.fmp12/tables/156-Material.txt,0f033e30bb1bc2280e55fb77d4d44cf398fe87221e2caf5e2c64eefaa8bef1b0,tables,Bad Idea New.fmp12,156,Material,lookup,4,4,0,0,0,0,0,"MaterialID: validation NotEmpty + Unique (OnlyDuringDataEntry, strict); parent side of Equal CutSheet::MaterialID (rel 57, 71)","6 MaterialID | validate-rule | unique, not empty material code, strict",1,table,
+Bad_Idea_New.fmp12/tables/157-BrakeProfilesForProduct.txt,88c775a1b2661e265d307c15b70db4987a0f1a561d7975c55c5b3adaebd7176b,tables,Bad Idea New.fmp12,157,BrakeProfilesForProduct,join,2,2,0,0,0,0,0,"none (no table occurrence, no relationship)","9 ProductID | validate-rule | not empty during data entry
+6 BrakeProfileID | validate-rule | not empty during data entry",2,drop-candidate,"No table occurrence points to this table, so no layout, script or relationship uses it; Product::BrakeProfileID holds one brake profile per product. Are the 6 records needed (many brake profiles per product)?"
+Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt,bf0fe81e5f8d25338ccea1d0e6094bd158e1600b1c71b6b26e0c8d5d83e75de7,tables,Bad Idea New.fmp12,158,BrakeContainers,entity,4,4,0,0,0,1,0,"none (no unique rule; Step is not empty only)
+FK -> BrakeProfiles::BrakeProfileID (rel 117, 126)","10 Step | validate-rule | brake step number, not empty during data entry
+11 Description | validate-rule | step description, not empty during data entry",2,table,"Is (BrakeProfileID, Step) unique? BrakeContainer is a container (step images): migrate files?"
+Bad_Idea_New.fmp12/tables/159-BlastProfile.txt,db49861c3c53a15e677bd75fcc68b0475a3a0116527c7b9506a305b4bef17dba,tables,Bad Idea New.fmp12,159,BlastProfile,lookup,5,4,0,0,1,0,0,"BlastProfileID: parent side of Equal Product::BlastProfileID (rel 118, 127); no unique rule",9 BlastCost | validate-rule | must be numeric during data entry (user can override),1,table,BlastProfileID has no unique validation: confirm uniqueness in the data.
+Bad_Idea_New.fmp12/tables/160-WeldProfile.txt,d85f126ed9220b25cc84870697f91edd953f9aa7c16336ba0a3036f45f422523,tables,Bad Idea New.fmp12,160,WeldProfile,lookup,2,2,0,0,0,0,0,"WeldProfileID: parent side of Equal WeldProfilesForProduct::WeldProfileID (rel 75, 131) and WeldContainers::WeldProfileID (rel 87, 133); no unique rule",none,0,table,WeldProfileID has no unique validation: confirm uniqueness in the data.
+Bad_Idea_New.fmp12/tables/161-TapToolingProfile.txt,b97d3f06665ecb5a2c530059d9660774a49714f4d09f5f2021694c762a65c79c,tables,Bad Idea New.fmp12,161,TapToolingProfile,join,3,3,0,0,0,0,0,"none (no unique rule)
+FK -> Product::ProductID (rel 68, 139)
+FK -> TapToolingDetail::TapToolingID (rel 69, 136)","6 ProductID | validate-rule | not empty during data entry
+7 TapToolingID | validate-rule | not empty during data entry
+8 Sequence | validate-rule | order of the tooling for the product; numeric and not empty during data entry",3,table,"Rel 68 deletes TapToolingProfile rows when the Product is deleted, and rel 69 deletes TapToolingDetail rows when a TapToolingProfile row is deleted (shared tooling could be lost): keep these cascades?"
+Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt,52efa89eec8777b8624b3ed683b52dd3ac2532c701f8e32ff4952e7915fdc708,tables,Bad Idea New.fmp12,162,FinishingContainers,entity,2,2,0,0,0,1,0,"none
+FK -> Product::ProductID (rel 70, 129)",none,0,table,Container is a container field (finishing images per product): migrate files?
+Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt,a5d9127db12b18c350964b58341c8ee9d34bf5288e26ccf48f2dc38bcc24b277,tables,Bad Idea New.fmp12,163,WeldProfileSpecs,entity,5,5,0,0,0,0,0,"none (no unique rule)
+FK -> WeldProfilesForProduct::WeldProfileID (rel 86, 130; that side is not unique)
+FK -> Welder::WelderID (rel 73, 132)",6 WeldProfileID | auto-calc | on creation takes the global filter Product::gFilterWeldProfileID (ProductEntry) so new specs land on the selected weld profile,1,table,"The relationships join WeldProfileSpecs to WeldProfilesForProduct, not to WeldProfile: should the target FK reference WeldProfile::WeldProfileID?"
+Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt,10ad73b7d162d2034cd029724751d79c414637a784e052a9184eac85315abb7f,tables,Bad Idea New.fmp12,164,TapToolingDetail,lookup,4,3,0,0,1,0,0,"TapToolingID: parent side of Equal TapToolingProfile::TapToolingID (rel 69, 136) and TapToolingContainers::TapToolingID (rel 80, 135); no unique rule",none,0,table,TapToolingID has no unique validation: confirm uniqueness in the data.
+Bad_Idea_New.fmp12/tables/165-WeldContainers.txt,135d9e16d783a9d3fc73fdabeb72f930e003709f89202ef67e62442ea8dad7e7,tables,Bad Idea New.fmp12,165,WeldContainers,entity,2,2,0,0,0,1,0,"none
+FK -> WeldProfile::WeldProfileID (rel 87, 133)",none,0,table,Image is a container: migrate files?
+Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt,71dfbf54cc952558b48eb89131191b88319f880982b318ca844c9eff3fcee3b6,tables,Bad Idea New.fmp12,167,BrakeProfiles,lookup,4,3,0,0,1,0,0,"BrakeProfileID: validation Unique (OnlyDuringDataEntry, not strict); parent side of Equal Product::BrakeProfileID (rel 116, 125) and BrakeContainers::BrakeProfileID (rel 117, 126)",6 BrakeProfileID | validate-rule | unique during data entry (user can override),1,table,
+Bad_Idea_New.fmp12/tables/168-Welder.txt,e5b61960a1c1ac269b390bce2258d2dd81efdaeae2036a00002f63d9cecc55ea,tables,Bad Idea New.fmp12,168,Welder,lookup,1,1,0,0,0,0,0,"WelderID: parent side of Equal WeldProfileSpecs::WelderID (rel 73, 132); no unique rule",none,0,table,"Single-field list of welders (2 records): keep as reference table, or link to a user/employee table?"
+Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt,4c8c8fb84ce85151cd891ca69068ba3f4f7d402029cc561f5c7947dc02da4409,tables,Bad Idea New.fmp12,171,WeldProfilesForProduct,join,3,3,0,0,0,0,0,"none (no unique rule)
+FK -> Product::ProductID (rel 65, 138)
+FK -> WeldProfile::WeldProfileID (rel 75, 131)","9 Sequence | validate-rule | order of the weld profile for the product, not empty during data entry",1,table,"Is (ProductID, WeldProfileID) unique?"
+Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt,848f0860947f3af9fe15349b06b0fd82a9a940b998ec5c1bafc95f886f73a732,tables,Bad Idea New.fmp12,172,TapToolingContainers,entity,2,2,0,0,0,1,0,"none
+FK -> TapToolingDetail::TapToolingID (rel 80, 135)",none,0,table,Image is a container: migrate files?
+Bad_Idea_New.fmp12/tables/173-BlastProfileForProduct.txt,0873e19efbf90c5c3c6de78ded2d468f935a36af9f06823a8c9be0341a24925a,tables,Bad Idea New.fmp12,173,BlastProfileForProduct,join,2,2,0,0,0,0,0,"none (no table occurrence, no relationship)",none,0,drop-candidate,"No table occurrence points to this table, so nothing uses it; Product::BlastProfileID holds one blast profile per product. Are the 4 records needed?"
+Bad_Idea_New.fmp12/tables/174-Shipping.txt,69e07787d7f1d80e13041473a058fb76bc779cbaede7d3eac0dd3bf199486160,tables,Bad Idea New.fmp12,174,Shipping,lookup,2,2,0,0,0,0,0,"ShippingID: parent side of Equal Job::ShippingID (rel 92, 111); no unique rule",none,0,table,ShippingID has no unique validation: confirm uniqueness in the data.
+Bad_Idea_New.fmp12/tables/175-ProcessID.txt,e3ae7b575e8d9db320e2cf043352fb7672669b03bb74431122a068c68ce42d42,tables,Bad Idea New.fmp12,175,ProcessID,lookup,4,4,0,0,0,0,0,ProcessID: parent side of Equal SubJobTask::ProcessID (rel 100) and SubJob::cProcessID (rel 156); no unique rule,none,0,table,Meaning of KeyField and TimeTable is unresolved (shown only on layout 78-ProcessID). Sequence orders the production steps and is looked up into SubJobTask::ProcessSequence. 7 records; formulas also name 'Laser' and 'Completed'.
+Bad_Idea_New.fmp12/tables/176-SubJobTask.txt,50d5970e7c3f57c0ffc8624650d383b760f9a58d0f0bb9974b2152c69c4ff206,tables,Bad Idea New.fmp12,176,SubJobTask,entity,16,7,5,2,2,0,0,"(JobID, ProductID, ProcessID): parent side of composite Equal from TaskTimes (rel 188); no unique rule
+FK -> SubJob::(JobID, ProductID) composite (rel 99, 106, 152, 158)
+FK -> Job::JobID (rel 184)
+FK -> Product::ProductID (rel 104, 175)
+FK -> ProcessID::ProcessID (rel 100)
+FK -> ProcessStatus::StatusID via TaskStatusID (rel 141)","8 ProcessID | validate-rule (always) | must be a value of vlProcessID (ProcessID::ProcessID), strict
+12 ProcessSequence | auto-lookup | copies ProcessID::Sequence through rel 100 (snapshot of the step order)
+9 TaskStatusID | validate-rule (always) | must be a value of vlProcessStatus (ProcessStatus::StatusID), strict
+13 StatusSequence | auto-lookup | copies ProcessStatus::Sequence through rel 141; copies empty values too
+29 cWorkdayMinutesSum | summary | total of cEstimatedTime over the found set (planned minutes/seconds for a day's schedule)
+38 cWorkdayMinutesSumAsTime | summary | total of cEstimatedTimeAsTime over the found set, as Time
+31 cActualTime | calc-unstored | actual time spent: Sum of TaskTimes::cTimeElapsed through rel 188
+33 cAverage | calc-unstored | empty for Laser or Completed; else Evaluate(""QueueProduct::cAvg"" & ProcessID), the product's average time per part for this process
+34 cEstimatedTime | calc-unstored | cAverage * SubJob::PartQuantity (rel 106), empty when no average
+37 cEstimatedTimeAsTime | calc-unstored | same estimate as a Time value
+36 cTotalTimeSQL | calc-unstored | ExecuteSQL: sum of cEstimatedTime for all tasks with the same ProcessID and ScheduleDate, wrapped in Time() but the field type is Date",11,table,"cTotalTimeSQL is typed Date but returns Time(): is it shown correctly anywhere? cAverage builds a field name at run time (Evaluate); target must map process -> average explicitly. Is (JobID, ProductID, ProcessID) unique?"
+Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt,8d8acc688dad3c272998df861dc533befbf31c78f7e1539a03a97decd1596157,tables,Bad Idea New.fmp12,177,ProcessStatus,lookup,2,2,0,0,0,0,0,"StatusID: parent side of Equal SubJobTask::TaskStatusID (rel 141), Job::LaserStatus (rel 150, 178), SubJob::cProcessStatusID (rel 157); no unique rule",none,0,table,Sequence orders task statuses and is looked up into SubJobTask::StatusSequence. Keep as reference table or enum?
+Bad_Idea_New.fmp12/tables/179-globalCompleted.txt,f9fbfac8264d993fbcf8d0953126bfd4965c6b3a036fc55719495396b2233de2,tables,Bad Idea New.fmp12,179,globalCompleted,settings-globals,1,0,0,0,1,0,0,none,7 gCompletedTaskStatus | auto-data | global with constant 'Ready',1,drop-candidate,No table occurrence points to this table and its only field is not referenced anywhere: drop?
+Bad_Idea_New.fmp12/tables/181-Laser.txt,6f94846ca67c204a36fda93f7a8a59d704cc4e20cfa214b32f69625cb975978e,tables,Bad Idea New.fmp12,181,Laser,entity,2,2,0,0,0,0,0,"LaserID: validation Always NotEmpty + Unique, strict; parent side of Equal Job::LaserID (rel 163, 172)","6 LaserID | validate-rule (always) | unique, not empty laser machine name, strict (vlLaserAll kept inactive)
+7 JobInWork | validate-rule | job currently running on this laser; must be in vlJob (Job::JobID) during data entry, strict; set by the laser start/pause/complete scripts",2,table,"JobInWork points to Job::JobID only through a value list (no relationship): make it an FK to Job? It is current-state data written by scripts 46-21_StartLaser, 59-21_PauseLaser, 41-21_CompleteLaser."
+Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt,5884c6a6e50c98c8848b5b6186f77e07fa344991b097096f74856842512c3fa3,tables,Bad Idea New.fmp12,182,CutSheetFilesForSheets,entity,7,3,4,0,0,0,0,"CutSheetFileID: validation Always NotEmpty, strict; parent side of composite Equal from Job::cCutSheetFileID (rel 171)
+(CutSheetID, LaserID): parent side of composite Equal from Job (rel 164, 168, 173); no unique rule
+FK -> CutSheet::CutSheetID (validation vlCutSheetDropDownJobAll; rel 166 joins through ProductOnSheet::CutSheetID)
+FK -> Laser::LaserID (validation vlLaserAll; no direct relationship)","6 LaserID | validate-rule (always) | not empty and in vlLaserAll, strict
+10 CutSheetID | validate-rule (always) | not empty and in vlCutSheetDropDownJobAll (CutSheet::CutSheetID), strict
+7 CutSheetFileID | validate-rule (always) | laser program file name/id, not empty, strict
+14 cLaserSum | calc-unstored | ExecuteSQL: total seconds of LaserTaskTimes runs for this cut sheet and file
+16 cLaserSumTime | calc-unstored | cLaserSum as Time
+17 cLaserAverage | calc-unstored | ExecuteSQL: average seconds of LaserTaskTimes runs for this cut sheet and file
+18 cLaserAverageTime | calc-unstored | cLaserAverage as Time",7,table,"Rel 166 deletes all CutSheetFilesForSheets rows of a cut sheet when a related ProductOnSheet row is deleted: keep this cascade? Is (CutSheetID, LaserID) unique, or can a sheet have several files per laser? cLaserSum/cLaserAverage filter LaserTaskTimes by cCutSheetID and cCutSheetFileID, which are unstored calcs."
+Bad_Idea_New.fmp12/tables/184-LaserTaskTimes.txt,4320641eebf60891209008bde949804292fd6dbdfc9c36ea6e03532e1ce8c1dd,tables,Bad Idea New.fmp12,184,LaserTaskTimes,log-audit,12,3,9,0,0,0,0,"none (no serial or unique rule)
+FK -> Job::JobID (rel 176)","8 JobID | validate-rule | not empty and in vlJob during data entry (an old auto-enter calc is inactive)
+6 timeStart | auto-created, validate-rule | creation timestamp = laser run start; not empty, strict
+16 cSheetQuantity | calc-unstored | sheets needed for the job (Job::cSheetsNeededForJob through rel 176)
+11 cTotalTime | calc-unstored | Sum of its own cTimeElapsed (equals cTimeElapsed for one record)
+19 cLaserID | calc-unstored | the job's LaserID (Job::LaserID), typed Number though laser ids are text
+17 cCutSheetID | calc-unstored | the job's CutSheetID (Job::CutSheetID)
+18 cCutSheetFileID | calc-unstored | the laser program file of the job (CutSheetFilesForSheets::CutSheetFileID, via Job rel 164)
+10 cTimeElapsed | calc-stored | run duration = timeStop - timeStart, 0 while timeStop is empty
+14 cTimeElapsedNumber | calc-stored | cTimeElapsed as a number of seconds
+20 cTimeElapsedAverage | calc-unstored | run duration per sheet = cTimeElapsed / cSheetQuantity, 0 when empty
+21 cTimeElapsedAverageNumber | calc-unstored | cTimeElapsedAverage as a number",11,table,"Timestamps have no timezone: confirm the server/office timezone. cLaserID is a Number calc on a text laser id: intended? cCutSheetID/cCutSheetFileID read the job's current values, so history changes if the job changes: should the target store them on the row?"
+Bad_Idea_New.fmp12/tables/185-TaskTimes.txt,00c469a977063984875fb972c67d85e4d96abcf20ee6bd575c742484f67cb655,tables,Bad Idea New.fmp12,185,TaskTimes,log-audit,8,6,2,0,0,0,0,"none (no serial or unique rule)
+FK -> SubJobTask::(JobID, ProductID, ProcessID) composite (rel 188; TaskTimes rows are deleted with the task)","25 JobID | validate-rule | not empty during data entry
+26 ProcessID | auto-lookup, validate-rule | copies the global SubJob::gCurrentProcess (QueueSubJob) through rel 188; not empty and in vlProcessID during data entry
+27 ProductID | validate-rule | not empty and in vlProductID during data entry
+6 timeStart | auto-created, validate-rule | creation timestamp = task work start; not empty, strict
+10 cTimeElapsed | calc-unstored | If(IsEmpty(<Field Missing>); 0; <Field Missing> - <Field Missing>): meant as timeStop - timeStart, but all three field references are deleted
+29 cTimeElapsedTime | calc-unstored | same broken formula with three <Field Missing> markers, as Time",6,table,"cTimeElapsed and cTimeElapsedTime have six <Field Missing> markers (unresolved.tsv): the referenced fields are gone, so the result is unresolved. Were they timeStop/timeStart (ids 7/6 here)? Product cAvg* and SubJobTask::cActualTime depend on cTimeElapsed. Quantity has an inactive auto-enter from SubJob::PartQuantity; script 62-31_StartBrake sets Quantity. Timestamps have no timezone."
