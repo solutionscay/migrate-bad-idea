@@ -137,6 +137,8 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         SelectedRow = null;
         IsQueueEmpty = false;
         Job = null;
+        _imageFileId = null;
+        CutSheetImage = null;
         Message = null;
     }
 
