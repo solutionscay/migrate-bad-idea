@@ -66,9 +66,9 @@ public sealed class ShopClient : IAsyncDisposable
 
     public Task<byte[]> FileAsync(long id) => _http.GetByteArrayAsync($"{ApiRoutes.Base}/files/{id}");
 
-    public Task<List<LaserQueueRow>> LaserQueueAsync(string? jobId, string? product, string? status, bool showCompleted) =>
-        GetAsync<List<LaserQueueRow>>($"laser-queue?q={Escape(jobId)}&product={Escape(product)}&status={Escape(status)}" +
-                                      $"&show_completed={(showCompleted ? "true" : "false")}");
+    /// <summary>The full queue. The screen filters it.</summary>
+    public Task<List<LaserQueueRow>> LaserQueueAsync(bool showCompleted) =>
+        GetAsync<List<LaserQueueRow>>($"laser-queue?show_completed={(showCompleted ? "true" : "false")}");
 
     public async Task<JobDetail> RunAsync(string action, int jobId, LaserCommand command)
     {
@@ -91,8 +91,6 @@ public sealed class ShopClient : IAsyncDisposable
 
     private async Task<T> GetAsync<T>(string path) =>
         (await _http.GetFromJsonAsync<T>($"{ApiRoutes.Base}/{path}", ApiJson.Options))!;
-
-    private static string Escape(string? value) => Uri.EscapeDataString(value ?? "");
 
     private class KeepTrying : IRetryPolicy
     {

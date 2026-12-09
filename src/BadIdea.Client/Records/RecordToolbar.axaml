@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:records="using:BadIdea.Client.Records"
+             x:Class="BadIdea.Client.Records.RecordToolbar"
+             x:DataType="records:RecordList">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#C3CDD6" />
+      <Setter Property="Foreground" Value="#EEF3F6" />
+    </Style>
+    <Style Selector="Button > PathIcon"><Setter Property="Width" Value="11" /><Setter Property="Height" Value="11" /></Style>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="26" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="6,3" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock"><Setter Property="Foreground" Value="#2F4A5C" /></Style>
+    <Style Selector="Rectangle">
+      <Setter Property="Width" Value="1" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Fill" Value="#A9B8C5" />
+      <Setter Property="Margin" Value="8,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Background="#EEF3F6" BorderBrush="#B3C0CA" BorderThickness="0,0,0,1" Padding="20,4">
+    <DockPanel>
+      <TextBox x:Name="QuickFindBox" DockPanel.Dock="Right" Width="210" Text="{Binding QuickFind}"
+               PlaceholderText="Quick find" ToolTip.Tip="Searches all columns of the list (Ctrl+F)" AutomationProperties.Name="Quick find" />
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <Button Command="{Binding FirstCommand}" ToolTip.Tip="First record" AutomationProperties.Name="First record">
+          <PathIcon Data="M2,2 H4 V14 H2 Z M14,2 V14 L5,8 Z" />
+        </Button>
+        <Button Command="{Binding PreviousCommand}" ToolTip.Tip="Previous record (Ctrl+Up)" AutomationProperties.Name="Previous record">
+          <PathIcon Data="M12,2 V14 L3,8 Z" />
+        </Button>
+        <TextBox x:Name="PositionBox" Width="46" MinWidth="0" Text="{Binding PositionInput}" IsEnabled="{Binding HasRecords}"
+                 HorizontalContentAlignment="Right" ToolTip.Tip="Type a record number and press Enter" AutomationProperties.Name="Record number">
+          <TextBox.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding GoToPositionCommand}" />
+            <KeyBinding Gesture="Escape" Command="{Binding CancelPositionInputCommand}" />
+          </TextBox.KeyBindings>
+        </TextBox>
+        <TextBlock Text="{Binding PositionOf}" Margin="0,0,2,0" />
+        <Button Command="{Binding NextCommand}" ToolTip.Tip="Next record (Ctrl+Down)" AutomationProperties.Name="Next record">
+          <PathIcon Data="M4,2 V14 L13,8 Z" />
+        </Button>
+        <Button Command="{Binding LastCommand}" ToolTip.Tip="Last record" AutomationProperties.Name="Last record">
+          <PathIcon Data="M2,2 V14 L11,8 Z M12,2 H14 V14 H12 Z" />
+        </Button>
+        <Rectangle />
+        <TextBlock Text="{Binding FoundText}" FontWeight="SemiBold" Margin="0,0,4,0" />
+        <Button Content="Show All" Command="{Binding ShowAllCommand}" ToolTip.Tip="Clears quick find and the filters (Ctrl+J)" />
+        <Rectangle />
+        <TextBlock Text="{Binding SortText}" Margin="0,0,4,0" />
+        <Button Content="Default order" Command="{Binding DefaultOrderCommand}" IsVisible="{Binding IsSorted}" />
+        <TextBlock Text="{Binding Note}" Foreground="#B3261E" FontWeight="SemiBold" Margin="8,0" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </DockPanel>
+  </Border>
+</UserControl>

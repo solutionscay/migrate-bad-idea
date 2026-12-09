@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using BadIdea.Client.Records;
 using BadIdea.Contracts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -15,7 +16,7 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
     private readonly SemaphoreSlim _refreshLock = new(1);
     private ShopClient? _client;
     private CancellationTokenSource _connecting = new();
-    private bool _updatingList;
+    private bool _loadedCompleted;
     private long? _imageFileId;
 
     // Connection and operator
@@ -50,9 +51,20 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
     [ObservableProperty] public partial string? FilterStatus { get; set; }
     [ObservableProperty] public partial bool ShowCompleted { get; set; }
     public ObservableCollection<string> Statuses { get; } = [];
-    public ObservableCollection<LaserQueueRow> Queue { get; } = [];
-    [ObservableProperty] public partial bool IsQueueEmpty { get; set; }
-    [ObservableProperty] public partial LaserQueueRow? SelectedRow { get; set; }
+    public RecordList<LaserQueueRow> Queue { get; } = new(row => row.JobId,
+        new("Job ID", row => row.JobId),
+        new("Product ID", row => row.ProductId),
+        new("Description", row => row.Description),
+        new("Priority", row => row.Priority),
+        new("Task", row => row.Task),
+        new("Laser Status", row => row.LaserStatus),
+        new("Job Status", row => row.JobStatusId),
+        new("Laser", row => row.LaserId),
+        new("Laser Date", row => row.LaserScheduleDate, row => Format.DateText(row.LaserScheduleDate)),
+        new("Due", row => row.DueDate, row => Format.DateText(row.DueDate)))
+    {
+        NoRecordsText = "No laser jobs ready.",
+    };
 
     // Selected job
     [ObservableProperty]
@@ -87,6 +99,9 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
 
     public void Start()
     {
+        Queue.Filter = MatchesFilters;
+        Queue.ClearingFilters += ClearFilterFields;
+        Queue.SelectionChanged += OnQueueSelectionChanged;
         if (settings.IsSaved)
         {
             _ = ConnectToAsync(new Uri(settings.ServerAddress), closeSettings: false);
@@ -212,8 +227,11 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         Operators.Clear();
         Statuses.Clear();
         Queue.Clear();
-        SelectedRow = null;
-        IsQueueEmpty = false;
+        ClearJob();
+    }
+
+    private void ClearJob()
+    {
         Job = null;
         _imageFileId = null;
         CutSheetImage = null;
@@ -227,16 +245,12 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         await _refreshLock.WaitAsync();
         try
         {
-            var rows = await client.LaserQueueAsync(FilterJobId, FilterProduct, FilterStatus, ShowCompleted);
+            var completed = ShowCompleted;
+            var rows = await client.LaserQueueAsync(completed);
             if (client != _client) return;
-            _updatingList = true;
-            Queue.Clear();
-            rows.ForEach(Queue.Add);
-            SelectedRow = rows.FirstOrDefault(r => r.JobId == Job?.JobId);
-            _updatingList = false;
-            IsQueueEmpty = rows.Count == 0;
+            Queue.Load(rows, isNewList: completed != _loadedCompleted);
+            _loadedCompleted = completed;
             if (Job is { } job) await LoadJobAsync(client, job.JobId);
-            else SelectedRow = rows.FirstOrDefault();
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException)
         {
@@ -244,16 +258,18 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         }
         finally
         {
-            _updatingList = false;
             _refreshLock.Release();
         }
     }
 
-    partial void OnSelectedRowChanged(LaserQueueRow? value)
+    private void OnQueueSelectionChanged(LaserQueueRow? row)
     {
-        if (_updatingList || value is null || value.JobId == Job?.JobId) return;
-        Message = null;
-        _ = SelectAsync(value.JobId);
+        if (row is null) ClearJob();
+        else if (row.JobId != Job?.JobId)
+        {
+            Message = null;
+            _ = SelectAsync(row.JobId);
+        }
     }
 
     private async Task SelectAsync(int jobId)
@@ -262,7 +278,7 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         try
         {
             var job = await client.JobAsync(jobId);
-            if (client != _client || SelectedRow?.JobId != jobId) return; // the operator selected a different job
+            if (client != _client || Queue.Selected?.JobId != jobId) return; // the operator selected a different job
             await ShowJobAsync(client, job);
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException)
@@ -337,17 +353,28 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         Message = text;
     }
 
+    /// <summary>The screen as it was at the start: the open queue, no filter, no quick find, the default order.</summary>
     [RelayCommand]
     private void Reset()
+    {
+        ShowCompleted = false;
+        Queue.Reset();
+    }
+
+    private bool MatchesFilters(LaserQueueRow row) =>
+        row.JobId.ToString().Contains(FilterJobId.Trim())
+        && (row.ProductId ?? "").Contains(FilterProduct.Trim(), StringComparison.CurrentCultureIgnoreCase)
+        && (FilterStatus is null || row.JobStatusId == FilterStatus);
+
+    private void ClearFilterFields()
     {
         FilterJobId = "";
         FilterProduct = "";
         FilterStatus = null;
-        ShowCompleted = false;
     }
 
-    partial void OnFilterJobIdChanged(string value) => _ = RefreshAsync();
-    partial void OnFilterProductChanged(string value) => _ = RefreshAsync();
-    partial void OnFilterStatusChanged(string? value) => _ = RefreshAsync();
-    partial void OnShowCompletedChanged(bool value) => _ = RefreshAsync();
+    partial void OnFilterJobIdChanged(string value) => Queue.Refilter();
+    partial void OnFilterProductChanged(string value) => Queue.Refilter();
+    partial void OnFilterStatusChanged(string? value) => Queue.Refilter();
+    partial void OnShowCompletedChanged(bool value) => _ = RefreshAsync(); // a different list, not a filter
 }

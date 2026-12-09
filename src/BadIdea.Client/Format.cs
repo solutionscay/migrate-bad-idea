@@ -7,7 +7,10 @@ namespace BadIdea.Client;
 public static class Format
 {
     public static FuncValueConverter<DateOnly?, string> Date { get; } =
-        new(value => value?.ToString("d", CultureInfo.CurrentCulture) ?? "");
+        new(DateText);
+
+    /// <summary>The same text for code, for example for quick find.</summary>
+    public static string DateText(DateOnly? value) => value?.ToString("d", CultureInfo.CurrentCulture) ?? "";
 
     public static FuncValueConverter<double?, string> Duration { get; } =
         new(value => value is { } seconds ? Text(TimeSpan.FromSeconds(seconds)) : "");

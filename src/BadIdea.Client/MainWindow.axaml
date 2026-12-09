@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="using:BadIdea.Client"
         xmlns:api="using:BadIdea.Contracts"
+        xmlns:records="using:BadIdea.Client.Records"
         x:Class="BadIdea.Client.MainWindow"
         x:DataType="app:MainViewModel"
         Title="Bad Idea - Laser Queue"
@@ -61,6 +62,19 @@
     </Style>
     <Style Selector="Ellipse.state.good"><Setter Property="Fill" Value="#5BC47A" /></Style>
     <Style Selector="Ellipse.state.bad"><Setter Property="Fill" Value="#FF6B5E" /></Style>
+    <Style Selector="Button.sort" x:DataType="records:ListColumn">
+      <Setter Property="Content" Value="{Binding HeaderText}" />
+      <Setter Property="Command" Value="{Binding SortCommand}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#3D5366" />
+      <Setter Property="Padding" Value="0,2" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="ToolTip.Tip" Value="Click to sort. Click again for the opposite order." />
+    </Style>
+    <Style Selector="Button.sort:pointerover /template/ ContentPresenter, Button.sort:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#C3CDD6" />
+      <Setter Property="Foreground" Value="#2F4A5C" />
+    </Style>
     <Style Selector="Button.action">
       <Setter Property="FontSize" Value="20" />
       <Setter Property="MinHeight" Value="64" />
@@ -92,7 +106,7 @@
     </Style>
   </Window.Styles>
 
-  <Grid RowDefinitions="Auto,Auto,Auto,*">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
 
     <!-- Navigation, operator, connection and settings -->
     <Border Background="#3A4B5C" Padding="20,5,10,5">
@@ -120,18 +134,22 @@
      </DockPanel>
     </Border>
 
+    <Panel Grid.Row="1" IsVisible="{Binding !IsSettingsOpen}">
+      <records:RecordToolbar DataContext="{Binding Queue}" />
+    </Panel>
+
     <!-- The way to Settings when the client cannot work -->
-    <Border Grid.Row="1" Classes="message refusal" BorderThickness="0,0,0,1" Padding="20,8" IsVisible="{Binding ShowConnectionNotice}">
+    <Border Grid.Row="2" Classes="message refusal" BorderThickness="0,0,0,1" Padding="20,8" IsVisible="{Binding ShowConnectionNotice}">
       <StackPanel Orientation="Horizontal" Spacing="14">
         <TextBlock Text="{Binding ConnectionText}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
         <Button Content="Open Settings" Command="{Binding OpenSettingsCommand}" />
       </StackPanel>
     </Border>
 
-    <app:SettingsView Grid.Row="2" Grid.RowSpan="2" IsVisible="{Binding IsSettingsOpen}" />
+    <app:SettingsView Grid.Row="3" Grid.RowSpan="2" IsVisible="{Binding IsSettingsOpen}" />
 
     <!-- Title, filters and queue -->
-    <Border Grid.Row="2" IsVisible="{Binding !IsSettingsOpen}" Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+    <Border Grid.Row="3" IsVisible="{Binding !IsSettingsOpen}" Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
       <Grid ColumnDefinitions="170,290,*" Height="206">
         <TextBlock Text="Laser&#10;Queue" FontSize="38" FontWeight="Bold" Foreground="#2F4A5C" TextAlignment="Center" />
         <Grid Grid.Column="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" VerticalAlignment="Center" Margin="0,0,16,0">
@@ -145,26 +163,27 @@
           <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding FilterStatus}" Margin="0,3"
                     HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status" />
         </Grid>
-        <Grid Grid.Column="2" RowDefinitions="Auto,*">
-          <Grid ColumnDefinitions="60,90,*,60,80,95,90,80,90,90" Margin="9,0,9,4">
-            <TextBlock Classes="head" Text="Job ID" />
-            <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
-            <TextBlock Classes="head" Grid.Column="2" Text="Description" />
-            <TextBlock Classes="head" Grid.Column="3" Text="Priority" />
-            <TextBlock Classes="head" Grid.Column="4" Text="Task" />
-            <TextBlock Classes="head" Grid.Column="5" Text="Laser Status" />
-            <TextBlock Classes="head" Grid.Column="6" Text="Job Status" />
-            <TextBlock Classes="head" Grid.Column="7" Text="Laser" />
-            <TextBlock Classes="head" Grid.Column="8" Text="Laser Date" />
-            <TextBlock Classes="head" Grid.Column="9" Text="Due" />
+        <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <Grid RowDefinitions="Auto,*" MinWidth="880" Width="{Binding $parent[ScrollViewer].Viewport.Width}">
+          <Grid ColumnDefinitions="60,85,*,72,80,95,90,73,90,80" Margin="9,0,9,4">
+            <Button Classes="sort" DataContext="{Binding Queue.Columns[0]}" />
+            <Button Classes="sort" Grid.Column="1" DataContext="{Binding Queue.Columns[1]}" />
+            <Button Classes="sort" Grid.Column="2" DataContext="{Binding Queue.Columns[2]}" />
+            <Button Classes="sort" Grid.Column="3" DataContext="{Binding Queue.Columns[3]}" />
+            <Button Classes="sort" Grid.Column="4" DataContext="{Binding Queue.Columns[4]}" />
+            <Button Classes="sort" Grid.Column="5" DataContext="{Binding Queue.Columns[5]}" />
+            <Button Classes="sort" Grid.Column="6" DataContext="{Binding Queue.Columns[6]}" />
+            <Button Classes="sort" Grid.Column="7" DataContext="{Binding Queue.Columns[7]}" />
+            <Button Classes="sort" Grid.Column="8" DataContext="{Binding Queue.Columns[8]}" />
+            <Button Classes="sort" Grid.Column="9" DataContext="{Binding Queue.Columns[9]}" />
           </Grid>
-          <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Queue}" SelectedItem="{Binding SelectedRow}" AutomationProperties.Name="Laser queue">
+          <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Queue.Items}" SelectedItem="{Binding Queue.Selected}" AutomationProperties.Name="Laser queue">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="api:LaserQueueRow">
-                <Grid ColumnDefinitions="60,90,*,60,80,95,90,80,90,90">
+                <Grid ColumnDefinitions="60,85,*,72,80,95,90,73,90,80">
                   <TextBlock Text="{Binding JobId}" />
                   <TextBlock Grid.Column="1" Text="{Binding ProductId}" />
-                  <TextBlock Grid.Column="2" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="2" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
                   <TextBlock Grid.Column="3" Text="{Binding Priority}" />
                   <TextBlock Grid.Column="4" Text="{Binding Task}" />
                   <TextBlock Grid.Column="5" Text="{Binding LaserStatus}" FontWeight="SemiBold" />
@@ -176,13 +195,14 @@
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>
-          <TextBlock Grid.Row="1" Text="No laser jobs ready." IsVisible="{Binding IsQueueEmpty}" HorizontalAlignment="Center" />
+          <TextBlock Grid.Row="1" Text="{Binding Queue.EmptyText}" HorizontalAlignment="Center" />
         </Grid>
+        </ScrollViewer>
       </Grid>
     </Border>
 
     <!-- The panels scroll when the window is too low for them -->
-    <ScrollViewer Grid.Row="3" IsVisible="{Binding !IsSettingsOpen}" Margin="14">
+    <ScrollViewer Grid.Row="4" IsVisible="{Binding !IsSettingsOpen}" Margin="14">
     <Grid ColumnDefinitions="*,*,*" MinHeight="460" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
 
       <!-- Job detail and items -->

@@ -5,6 +5,7 @@
     <Project Path="src/BadIdea.Client/BadIdea.Client.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/BadIdea.Client.Tests/BadIdea.Client.Tests.csproj" />
     <Project Path="tests/BadIdea.Server.Tests/BadIdea.Server.Tests.csproj" />
   </Folder>
 </Solution>
