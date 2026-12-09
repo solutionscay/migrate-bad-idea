@@ -14,7 +14,7 @@ public class App : Application
         {
             var model = new MainViewModel(ClientSettings.Load());
             desktop.MainWindow = new MainWindow { DataContext = model };
-            desktop.MainWindow.Opened += (_, _) => model.ConnectCommand.Execute(null);
+            desktop.MainWindow.Opened += (_, _) => model.Start();
         }
         base.OnFrameworkInitializationCompleted();
     }

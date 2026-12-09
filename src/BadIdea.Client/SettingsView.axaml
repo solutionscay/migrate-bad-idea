@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             x:Class="BadIdea.Client.SettingsView"
+             x:DataType="app:MainViewModel">
+  <UserControl.KeyBindings><KeyBinding Gesture="Escape" Command="{Binding CloseSettingsCommand}" /></UserControl.KeyBindings>
+
+  <Grid RowDefinitions="Auto,*">
+    <Border Background="#D8DDE4" Padding="34,10" BorderBrush="White" BorderThickness="0,0,0,1">
+      <TextBlock Text="Settings" FontSize="38" FontWeight="Bold" Foreground="#2F4A5C" />
+    </Border>
+
+    <ScrollViewer Grid.Row="1">
+      <Border Classes="panel" Margin="20" Padding="20" MaxWidth="680" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <StackPanel Spacing="12" Width="620">
+          <TextBlock Classes="title" Text="Server" />
+          <TextBlock IsVisible="{Binding IsFirstStart}" TextWrapping="Wrap" FontWeight="SemiBold"
+                     Text="Welcome. Type the address of your server, then click Connect." />
+          <StackPanel Spacing="4">
+            <TextBlock Classes="head" Text="Server address" />
+            <TextBox x:Name="Address" Text="{Binding ServerAddress}" AutomationProperties.Name="Server address">
+              <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding ConnectCommand}" /></TextBox.KeyBindings>
+            </TextBox>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Connect" Command="{Binding ConnectCommand}" />
+            <Button Content="Test connection" Command="{Binding TestAddressCommand}" />
+          </StackPanel>
+          <Border Classes="message" Classes.refusal="{Binding IsAddressResultBad}"
+                  IsVisible="{Binding AddressResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding AddressResult}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite" />
+          </Border>
+          <TextBlock TextWrapping="Wrap" Foreground="#3D5366"
+                     Text="Connect saves the address and uses it now. Test connection only checks the address: it changes nothing." />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse Classes="state" Classes.good="{Binding IsConnected}" Classes.bad="{Binding NeedsSettings}" />
+            <TextBlock Text="{Binding ConnectionText}" TextWrapping="Wrap" MaxWidth="590" />
+          </StackPanel>
+          <Button Content="Close settings" Command="{Binding CloseSettingsCommand}" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

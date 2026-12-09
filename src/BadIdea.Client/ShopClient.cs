@@ -38,6 +38,26 @@ public sealed class ShopClient : IAsyncDisposable
 
     public Task StartAsync(CancellationToken cancel) => _hub.StartAsync(cancel);
 
+    /// <summary>Asks the server for its operators. This uses no existing connection and changes nothing.</summary>
+    /// <returns>Null if the server is good, else the reason.</returns>
+    public static async Task<string?> TestAsync(Uri server)
+    {
+        using var http = new HttpClient { BaseAddress = server, Timeout = TimeSpan.FromSeconds(5) };
+        try
+        {
+            await http.GetFromJsonAsync<List<Operator>>($"{ApiRoutes.Base}/lookups/operators", ApiJson.Options);
+            return null;
+        }
+        catch (Exception e) when (e is HttpRequestException { StatusCode: not null } or System.Text.Json.JsonException)
+        {
+            return $"A program answers at {server}, but it is not a Bad Idea server.";
+        }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException)
+        {
+            return $"No server answers at {server}.";
+        }
+    }
+
     public Task<List<Operator>> OperatorsAsync() => GetAsync<List<Operator>>("lookups/operators");
 
     public Task<List<string>> OrderStatusesAsync() => GetAsync<List<string>>("lookups/order-statuses");

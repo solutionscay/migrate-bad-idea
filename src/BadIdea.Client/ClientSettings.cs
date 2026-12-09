@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace BadIdea.Client;
 
@@ -6,6 +7,12 @@ namespace BadIdea.Client;
 public class ClientSettings
 {
     public string ServerAddress { get; set; } = "http://localhost:5080";
+
+    /// <summary>False on the first start: no person has selected a server yet.</summary>
+    [JsonIgnore] public bool IsSaved { get; private set; }
+
+    public static Uri? ParseAddress(string? text) =>
+        Uri.TryCreate(text?.Trim(), UriKind.Absolute, out var server) && server.Scheme is "http" or "https" ? server : null;
 
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create),
@@ -15,7 +22,10 @@ public class ClientSettings
     {
         try
         {
-            return JsonSerializer.Deserialize<ClientSettings>(File.ReadAllText(FilePath)) ?? new();
+            var settings = JsonSerializer.Deserialize<ClientSettings>(File.ReadAllText(FilePath)) ?? new();
+            if (ParseAddress(settings.ServerAddress) is null) return new();
+            settings.IsSaved = true;
+            return settings;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
@@ -27,5 +37,6 @@ public class ClientSettings
     {
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         File.WriteAllText(FilePath, JsonSerializer.Serialize(this));
+        IsSaved = true;
     }
 }

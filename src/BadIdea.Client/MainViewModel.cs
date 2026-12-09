@@ -10,6 +10,7 @@ namespace BadIdea.Client;
 public partial class MainViewModel(ClientSettings settings) : ObservableObject
 {
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(10);
 
     private readonly SemaphoreSlim _refreshLock = new(1);
     private ShopClient? _client;
@@ -18,9 +19,28 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
     private long? _imageFileId;
 
     // Connection and operator
-    [ObservableProperty] public partial string ServerAddress { get; set; } = settings.ServerAddress;
-    [ObservableProperty] public partial string ConnectionText { get; set; } = "Not connected";
+    [ObservableProperty] public partial string ConnectionText { get; set; } = "No server is set. Type the address of your server in Settings.";
     [ObservableProperty, NotifyPropertyChangedFor(nameof(CanAct))] public partial bool IsConnected { get; set; }
+
+    /// <summary>The server does not answer, or the connection was lost. The client continues to try.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(NeedsSettings), nameof(ShowConnectionNotice))]
+    public partial bool HasConnectionProblem { get; set; }
+
+    /// <summary>The operator cannot work, and Settings is the place to correct it.</summary>
+    public bool NeedsSettings => IsFirstStart || HasConnectionProblem;
+    public bool ShowConnectionNotice => NeedsSettings && !IsSettingsOpen;
+
+    // Settings screen. ServerAddress is the typed text; it becomes the saved address only with Connect.
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowConnectionNotice))]
+    public partial bool IsSettingsOpen { get; set; }
+
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(NeedsSettings), nameof(ShowConnectionNotice))]
+    public partial bool IsFirstStart { get; set; }
+
+    [ObservableProperty] public partial string ServerAddress { get; set; } = settings.ServerAddress;
+    [ObservableProperty] public partial string? AddressResult { get; set; }
+    [ObservableProperty] public partial bool IsAddressResultBad { get; set; }
+
     [ObservableProperty] public partial Operator? SelectedOperator { get; set; }
     public ObservableCollection<Operator> Operators { get; } = [];
 
@@ -65,12 +85,72 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
     /// </summary>
     private bool Offers(string action) => Job is { } job && (job.AllowedActions.Contains(action) || job.Blocked?.Action == action);
 
+    public void Start()
+    {
+        if (settings.IsSaved)
+        {
+            _ = ConnectToAsync(new Uri(settings.ServerAddress), closeSettings: false);
+            return;
+        }
+        IsFirstStart = true;
+        OpenSettings();
+    }
+
+    [RelayCommand]
+    private void OpenSettings()
+    {
+        if (IsSettingsOpen) return;
+        ServerAddress = settings.ServerAddress;
+        AddressResult = null;
+        IsSettingsOpen = true;
+    }
+
+    [RelayCommand] private void CloseSettings() => IsSettingsOpen = false;
+
+    /// <summary>Tells if the typed address answers. The connection and the saved address do not change.</summary>
+    [RelayCommand]
+    private async Task TestAddressAsync()
+    {
+        if (ReadTypedAddress() is not { } server) return;
+        var typed = ServerAddress;
+        ShowAddressResult("Testing...", bad: false);
+        var reason = await ShopClient.TestAsync(server);
+        if (typed == ServerAddress) ShowAddressResult(reason ?? $"The server at {server} answers.", bad: reason is not null);
+    }
+
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task ConnectAsync()
+    {
+        if (ReadTypedAddress() is not { } server) return;
+        settings.ServerAddress = ServerAddress.Trim();
+        settings.Save();
+        AddressResult = null;
+        IsFirstStart = false;
+        await ConnectToAsync(server, closeSettings: true);
+    }
+
+    private Uri? ReadTypedAddress()
+    {
+        if (ClientSettings.ParseAddress(ServerAddress) is { } server) return server;
+        ShowAddressResult("The address must start with http:// or https://, for example http://192.168.1.20:5080", bad: true);
+        return null;
+    }
+
+    private void ShowAddressResult(string text, bool bad)
+    {
+        IsAddressResultBad = bad;
+        AddressResult = text;
+    }
+
+    partial void OnServerAddressChanged(string value) => AddressResult = null; // the result was for the old text
+
+    private async Task ConnectToAsync(Uri server, bool closeSettings)
     {
         _connecting.Cancel();
         var cancel = (_connecting = new CancellationTokenSource()).Token;
         IsConnected = false;
+        HasConnectionProblem = false;
+        ConnectionText = $"Connecting to {server}...";
         if (_client is { } old)
         {
             _client = null;
@@ -78,44 +158,42 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
         }
         Clear();
 
-        if (!Uri.TryCreate(ServerAddress.Trim(), UriKind.Absolute, out var server) || server.Scheme is not ("http" or "https"))
-        {
-            ConnectionText = "The address must start with http:// or https://";
-            return;
-        }
-        settings.ServerAddress = ServerAddress.Trim();
-        settings.Save();
-
         while (!cancel.IsCancellationRequested)
         {
-            ConnectionText = "Connecting...";
             var client = new ShopClient(server);
             try
             {
                 client.Changed += () => Dispatcher.UIThread.Post(() => _ = RefreshAsync());
-                client.ConnectionChanged += connected => Dispatcher.UIThread.Post(() => OnConnectionChanged(client, connected));
-                await client.StartAsync(cancel);
+                client.ConnectionChanged += connected => Dispatcher.UIThread.Post(() => OnConnectionChanged(client, server, connected));
+                using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel))
+                {
+                    timeout.CancelAfter(ConnectTimeout);
+                    await client.StartAsync(timeout.Token);
+                }
                 await LoadLookupsAsync(client);
                 cancel.ThrowIfCancellationRequested();
                 _client = client;
-                OnConnectionChanged(client, true);
+                OnConnectionChanged(client, server, true);
+                if (closeSettings) IsSettingsOpen = false;
                 return;
             }
             catch (Exception e) when (e is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or IOException)
             {
                 await client.DisposeAsync();
                 if (cancel.IsCancellationRequested) return;
-                ConnectionText = $"No server at {server}. Trying again...";
+                HasConnectionProblem = true;
+                ConnectionText = $"No server answers at {server}. Trying again...";
             }
             await Task.Delay(RetryDelay, cancel).ContinueWith(_ => { }, TaskScheduler.Default);
         }
     }
 
-    private void OnConnectionChanged(ShopClient client, bool connected)
+    private void OnConnectionChanged(ShopClient client, Uri server, bool connected)
     {
         if (client != _client) return;
         IsConnected = connected;
-        ConnectionText = connected ? "Connected" : "Connection lost. Trying again...";
+        HasConnectionProblem = !connected;
+        ConnectionText = connected ? $"Connected to {server}" : $"The connection to {server} is lost. Trying again...";
         if (connected) _ = RefreshAsync(); // changes can occur while the connection is down
     }
 

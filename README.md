@@ -66,7 +66,7 @@ In the export, the laser step of every released job is complete, so the real las
 dotnet run --project src/BadIdea.Client
 ```
 
-1. Type the server address at the top left, for example `http://192.168.1.20:5080`, and click Connect. The client keeps the address for the next start.
+1. At the first start, the client opens Settings. Type the server address, for example `http://192.168.1.20:5080`, and click Connect. The client keeps the address for the next start. To change it later, click the gear at the top right. "Test connection" checks an address and changes nothing.
 2. Select an operator at the top right.
 3. Select a job, then click Start.
 
