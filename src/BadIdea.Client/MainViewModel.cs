@@ -311,7 +311,13 @@ public partial class MainViewModel(ClientSettings settings) : ObservableObject
     [RelayCommand] private Task ResumeAsync() => RunAsync(LaserActions.Resume, "The laser runs again");
     [RelayCommand] private Task PauseAsync() => RunAsync(LaserActions.Pause, "Paused");
     [RelayCommand] private Task CompleteAsync() => RunAsync(LaserActions.Complete, "The laser step is complete");
-    [RelayCommand] private void AskComplete() => IsConfirmingComplete = true;
+    [RelayCommand]
+    private void AskComplete()
+    {
+        Message = null; // the question takes its place
+        IsConfirmingComplete = true;
+    }
+
     [RelayCommand] private void CancelComplete() => IsConfirmingComplete = false;
 
     private async Task RunAsync(string action, string doneText)

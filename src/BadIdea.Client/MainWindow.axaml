@@ -15,14 +15,17 @@
     <Style Selector="TextBlock.label">
       <Setter Property="Foreground" Value="#3D5366" />
       <Setter Property="HorizontalAlignment" Value="Right" />
-      <Setter Property="Margin" Value="8,0,6,0" />
+      <Setter Property="Margin" Value="6,0,5,0" />
     </Style>
-    <Style Selector="TextBlock.head"><Setter Property="Foreground" Value="#3D5366" /></Style>
+    <Style Selector="TextBlock.head">
+      <Setter Property="Foreground" Value="#3D5366" />
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+    </Style>
     <Style Selector="TextBlock.title">
       <Setter Property="Foreground" Value="#3D5366" />
-      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontSize" Value="{DynamicResource PanelTitleSize}" />
       <Setter Property="HorizontalAlignment" Value="Right" />
-      <Setter Property="Margin" Value="0,0,0,6" />
+      <Setter Property="Margin" Value="0,0,0,4" />
     </Style>
     <Style Selector="Border.panel">
       <Setter Property="Background" Value="#EEF3F6" />
@@ -35,13 +38,22 @@
       <Setter Property="BorderBrush" Value="#B3C0CA" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="2" />
-      <Setter Property="Padding" Value="6,0" />
-      <Setter Property="Height" Value="24" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
       <Setter Property="Margin" Value="0,1" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="TextBox"><Setter Property="Background" Value="White" /></Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="Padding" Value="8,2,0,2" />
+    </Style>
     <Style Selector="Button">
       <Setter Property="Background" Value="#4F6F86" />
       <Setter Property="Foreground" Value="White" />
@@ -56,8 +68,8 @@
       <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
     <Style Selector="Ellipse.state">
-      <Setter Property="Width" Value="10" />
-      <Setter Property="Height" Value="10" />
+      <Setter Property="Width" Value="{DynamicResource DotSize}" />
+      <Setter Property="Height" Value="{DynamicResource DotSize}" />
       <Setter Property="Fill" Value="#E8B93C" />
     </Style>
     <Style Selector="Ellipse.state.good"><Setter Property="Fill" Value="#5BC47A" /></Style>
@@ -76,8 +88,8 @@
       <Setter Property="Foreground" Value="#2F4A5C" />
     </Style>
     <Style Selector="Button.action">
-      <Setter Property="FontSize" Value="20" />
-      <Setter Property="MinHeight" Value="64" />
+      <Setter Property="FontSize" Value="{DynamicResource ActionTextSize}" />
+      <Setter Property="MinHeight" Value="{DynamicResource ActionHeight}" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -87,32 +99,65 @@
       <Setter Property="Background" Value="White" />
       <Setter Property="BorderBrush" Value="#B3C0CA" />
       <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+      <Setter Property="app:ListTable.FillWidth" Value="True" />
     </Style>
     <Style Selector="ListBox.rows ListBoxItem">
-      <Setter Property="Padding" Value="8,4" />
-      <Setter Property="MinHeight" Value="26" />
+      <Setter Property="Padding" Value="8,2,17,2" />
+      <Setter Property="MinHeight" Value="{DynamicResource RowHeight}" />
     </Style>
+    <Style Selector="ListBox.rows ListBoxItem Grid"><Setter Property="app:ListTable.FillWidth" Value="True" /></Style>
     <Style Selector="ListBox.rows ListBoxItem:nth-child(even)"><Setter Property="Background" Value="#D8DFE6" /></Style>
     <Style Selector="ListBox.rows ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="#B2D6F0" /></Style>
     <Style Selector="Border.message">
       <Setter Property="Background" Value="#DDF0E0" />
       <Setter Property="BorderBrush" Value="#2E7D46" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="Padding" Value="10,5" />
     </Style>
     <Style Selector="Border.message.refusal">
       <Setter Property="Background" Value="#FBE3E1" />
       <Setter Property="BorderBrush" Value="#B3261E" />
     </Style>
+
+    <Style Selector="Button.sort"><Setter Property="FontSize" Value="{DynamicResource TableTextSize}" /></Style>
+
+    <!-- The sizes of a bar that sits directly in the frame. The class in the selector gives these values priority
+         over the sizes in the bar itself. -->
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Button">
+      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
+      <Setter Property="Padding" Value="{DynamicResource ToolPadding}" />
+    </Style>
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) StackPanel > TextBlock">
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+    </Style>
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Rectangle">
+      <Setter Property="Margin" Value="{DynamicResource ToolRuleMargin}" />
+    </Style>
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) DockPanel > TextBox">
+      <Setter Property="MaxWidth" Value="{DynamicResource QuickFindWidth}" />
+    </Style>
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Button > PathIcon">
+      <Setter Property="Width" Value="{DynamicResource SmallIconSize}" />
+      <Setter Property="Height" Value="{DynamicResource SmallIconSize}" />
+    </Style>
+    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) TextBox">
+      <Setter Property="MinHeight" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
+      <Setter Property="Padding" Value="6,1" />
+    </Style>
   </Window.Styles>
+  <app:PageFrame>
 
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
 
     <!-- Navigation, operator, connection and settings -->
     <Border Background="#3A4B5C" Padding="20,5,10,5">
      <DockPanel>
-      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2" Height="40" VerticalAlignment="Top">
-        <ComboBox ItemsSource="{Binding Operators}" SelectedItem="{Binding SelectedOperator}" Width="140" VerticalAlignment="Center"
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2" Height="{DynamicResource BarHeight}" VerticalAlignment="Top">
+        <ComboBox ItemsSource="{Binding Operators}" SelectedItem="{Binding SelectedOperator}" Width="{DynamicResource OperatorWidth}" VerticalAlignment="Center"
                   PlaceholderText="Select operator" Background="White" AutomationProperties.Name="Operator">
           <ComboBox.ItemTemplate>
             <DataTemplate x:DataType="api:Operator"><TextBlock Text="{Binding DisplayName}" /></DataTemplate>
@@ -127,7 +172,7 @@
           </StackPanel>
         </Button>
         <Button Classes="flat" Command="{Binding OpenSettingsCommand}" ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
-          <PathIcon Width="18" Height="18" Data="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
+          <PathIcon Width="{DynamicResource IconSize}" Height="{DynamicResource IconSize}" Data="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
         </Button>
       </StackPanel>
       <app:NavigationBar />
@@ -148,19 +193,22 @@
 
     <app:SettingsView Grid.Row="3" Grid.RowSpan="2" IsVisible="{Binding IsSettingsOpen}" />
 
+    <!-- The last row of the grid. A grid puts a part with a too high row number in its last row. -->
+    <app:PageRows Grid.Row="4" Shares="3,5" Minimums="180,400">
     <!-- Title, filters and queue -->
     <Border Grid.Row="3" IsVisible="{Binding !IsSettingsOpen}" Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
       <Grid ColumnDefinitions="170,290,*" Height="206">
-        <TextBlock Text="Laser&#10;Queue" FontSize="38" FontWeight="Bold" Foreground="#2F4A5C" TextAlignment="Center" />
-        <Grid Grid.Column="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" VerticalAlignment="Center" Margin="0,0,16,0">
-          <CheckBox Grid.ColumnSpan="2" Content="Task Complete" IsChecked="{Binding ShowCompleted}" Margin="64,0,0,0" />
-          <Button Grid.Column="1" Content="Reset" Command="{Binding ResetCommand}" HorizontalAlignment="Right" />
-          <TextBlock Grid.Row="1" Classes="label" Text="Job ID" />
-          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterJobId}" Margin="0,3" AutomationProperties.Name="Filter by job ID" />
-          <TextBlock Grid.Row="2" Classes="label" Text="Product" />
-          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding FilterProduct}" Margin="0,3" AutomationProperties.Name="Filter by product" />
-          <TextBlock Grid.Row="3" Classes="label" Text="Status" />
-          <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding FilterStatus}" Margin="0,3"
+        <!-- Columns and height: see MainWindow.axaml.cs -->
+        <Grid x:Name="QueueFilters" ColumnDefinitions="Auto,*" RowDefinitions="Auto,*,*,*,*" Width="{DynamicResource FilterWidth}" Margin="0,0,16,0">
+          <TextBlock Grid.ColumnSpan="2" Text="Laser Queue" FontSize="{DynamicResource PageTitleSize}" FontWeight="Bold" Foreground="#2F4A5C" HorizontalAlignment="Center" />
+          <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="Task Complete" IsChecked="{Binding ShowCompleted}" Padding="5,0,0,0" />
+          <Button Grid.Row="1" Grid.Column="1" Content="Reset" Padding="6,5" Command="{Binding ResetCommand}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Row="2" Classes="label" Text="Job ID" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding FilterJobId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by job ID" />
+          <TextBlock Grid.Row="3" Classes="label" Text="Product" />
+          <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding FilterProduct}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product" />
+          <TextBlock Grid.Row="4" Classes="label" Text="Status" />
+          <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding FilterStatus}" VerticalAlignment="Center"
                     HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status" />
         </Grid>
         <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
@@ -206,9 +254,9 @@
     <Grid ColumnDefinitions="*,*,*" MinHeight="460" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
 
       <!-- Job detail and items -->
-      <Grid RowDefinitions="Auto,*" Margin="6">
+      <Grid x:Name="JobPanels" RowDefinitions="Auto,*" Margin="6">
         <Border Classes="panel">
-          <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+          <Grid ColumnDefinitions="Auto,*,Auto,1.25*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
             <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
             <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
             <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
@@ -233,7 +281,7 @@
         <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
           <Grid RowDefinitions="Auto,Auto,*">
             <TextBlock Classes="title" Text="Items on Order" />
-            <Grid Grid.Row="1" ColumnDefinitions="40,90,*,60" Margin="9,0,9,4">
+            <Grid Grid.Row="1" ColumnDefinitions="28,76,*,54" Margin="9,0,9,4">
               <TextBlock Classes="head" Text="Qty" />
               <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
               <TextBlock Classes="head" Grid.Column="2" Text="Product Description" />
@@ -242,10 +290,10 @@
             <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Job.Lines}" AutomationProperties.Name="Items on order">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="api:JobLine">
-                  <Grid ColumnDefinitions="40,90,*,60">
+                  <Grid ColumnDefinitions="28,76,*,54">
                     <TextBlock Text="{Binding PartQuantity}" />
                     <TextBlock Grid.Column="1" Text="{Binding ProductId}" />
-                    <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextWrapping="Wrap" Margin="0,0,8,0" />
                     <TextBlock Grid.Column="3" Text="{Binding PartsShipped}" />
                   </Grid>
                 </DataTemplate>
@@ -286,7 +334,7 @@
           </Grid>
 
           <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="0,8">
-            <Grid ColumnDefinitions="*,*,55,75" ColumnSpacing="8" Margin="9,0,9,4">
+            <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4" Margin="9,0,9,4">
               <TextBlock Classes="head" Text="Time Worked: Start" />
               <TextBlock Classes="head" Grid.Column="1" Text="Stop" />
               <TextBlock Classes="head" Grid.Column="2" Text="Time" />
@@ -295,9 +343,9 @@
             <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Job.LaserRuns}" AutomationProperties.Name="Time worked">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="api:LaserRun">
-                  <Grid ColumnDefinitions="*,*,55,75" ColumnSpacing="8">
-                    <TextBlock Text="{Binding TimeStart, Converter={x:Static app:Format.LocalTime}}" />
-                    <TextBlock Grid.Column="1" Text="{Binding TimeStop, Converter={x:Static app:Format.LocalTime}}" />
+                  <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4">
+                    <TextBlock Text="{Binding TimeStart, Converter={x:Static app:Format.LocalTime}}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Column="1" Text="{Binding Converter={x:Static app:Format.RunStop}}" TextWrapping="Wrap" />
                     <TextBlock Grid.Column="2" Text="{Binding ElapsedSeconds, Converter={x:Static app:Format.Duration}}" />
                     <TextBlock Grid.Column="3" Text="{Binding RecordedBy}" TextTrimming="CharacterEllipsis" />
                   </Grid>
@@ -315,7 +363,7 @@
             </Border>
           </StackPanel>
 
-          <StackPanel Grid.Row="3" IsEnabled="{Binding CanAct}" MinHeight="64">
+          <StackPanel Grid.Row="3" IsEnabled="{Binding CanAct}">
             <Button Classes="action" Content="Start" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}" />
             <Button Classes="action" Content="Resume" Command="{Binding ResumeCommand}" IsVisible="{Binding CanResume}" />
             <UniformGrid Rows="1">
@@ -344,5 +392,7 @@
       </Border>
     </Grid>
     </ScrollViewer>
+    </app:PageRows>
   </Grid>
+  </app:PageFrame>
 </Window>

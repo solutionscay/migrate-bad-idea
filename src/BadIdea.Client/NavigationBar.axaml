@@ -9,10 +9,10 @@
     <Style Selector="Button">
       <Setter Property="Background" Value="#6C8CA3" />
       <Setter Property="Foreground" Value="White" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Padding" Value="7,0" />
-      <Setter Property="Height" Value="34" />
+      <Setter Property="Height" Value="{DynamicResource BarButtonHeight}" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
@@ -36,7 +36,7 @@
     <Style Selector="StackPanel.group > Button"><Setter Property="CornerRadius" Value="0" /></Style>
     <Style Selector="StackPanel.group > TextBlock">
       <Setter Property="Foreground" Value="White" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
       <Setter Property="Margin" Value="0,0,6,0" />
     </Style>
   </UserControl.Styles>
