@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             x:Class="BadIdea.Client.NavigationBar"
+             x:DataType="app:MainViewModel">
+  <!-- The bar of the FileMaker layouts. The groups wrap to a second row in a narrow window.
+       The button of a screen that does not exist yet is disabled. -->
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#6C8CA3" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="7,0" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="ToolTip.Tip" Value="Not in this demo yet" />
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#4C6073" />
+      <Setter Property="Foreground" Value="#A9B8C5" />
+    </Style>
+    <Style Selector="Button.current /template/ ContentPresenter, Button.current:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D8DDE4" />
+      <Setter Property="Foreground" Value="#2F4A5C" />
+    </Style>
+    <Style Selector="StackPanel.group">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="1" />
+      <Setter Property="Margin" Value="0,3,12,3" />
+    </Style>
+    <Style Selector="StackPanel.group > Button"><Setter Property="CornerRadius" Value="0" /></Style>
+    <Style Selector="StackPanel.group > TextBlock">
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <WrapPanel>
+    <Button Margin="0,3,12,3" IsEnabled="False" AutomationProperties.Name="Master Job Queue">
+      <TextBlock Text="Master Job&#10;Queue" TextAlignment="Center" />
+    </Button>
+    <Button Margin="0,3,12,3" IsEnabled="False" Content="Job Entry" />
+    <StackPanel Classes="group">
+      <TextBlock Text="Scheduling" />
+      <Button IsEnabled="False" Content="Laser" AutomationProperties.Name="Scheduling, Laser" />
+      <Button IsEnabled="False" Content="Brake" AutomationProperties.Name="Scheduling, Brake" />
+      <Button IsEnabled="False" Content="Weld" AutomationProperties.Name="Scheduling, Weld" />
+      <Button IsEnabled="False" Content="Blast" AutomationProperties.Name="Scheduling, Blast" />
+      <Button IsEnabled="False" Content="Tap" AutomationProperties.Name="Scheduling, Tap" />
+      <Button IsEnabled="False" Content="Finishing" AutomationProperties.Name="Scheduling, Finishing" />
+    </StackPanel>
+    <StackPanel Classes="group">
+      <TextBlock Text="Queues" />
+      <Button Classes.current="{Binding !IsSettingsOpen}" Content="Laser" Command="{Binding CloseSettingsCommand}"
+              AutomationProperties.Name="Queues, Laser" />
+      <Button IsEnabled="False" Content="Brake" AutomationProperties.Name="Queues, Brake" />
+      <Button IsEnabled="False" Content="Weld" AutomationProperties.Name="Queues, Weld" />
+      <Button IsEnabled="False" Content="Blast" AutomationProperties.Name="Queues, Blast" />
+      <Button IsEnabled="False" Content="Tap" AutomationProperties.Name="Queues, Tap" />
+      <Button IsEnabled="False" Content="Finishing" AutomationProperties.Name="Queues, Finishing" />
+    </StackPanel>
+    <Button Margin="0,3,12,3" IsEnabled="False" AutomationProperties.Name="Cut Sheet Entry">
+      <TextBlock Text="Cut Sheet&#10;Entry" TextAlignment="Center" />
+    </Button>
+    <Button Margin="0,3,12,3" IsEnabled="False" Content="Part Entry" />
+  </WrapPanel>
+</UserControl>
