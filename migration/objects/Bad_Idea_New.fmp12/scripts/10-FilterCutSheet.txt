@@ -1,0 +1,82 @@
+# script 10: FilterCutSheet
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=10]
+# steps: 21 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $FilterByDescription; Value:CutSheetEntry::gFilterDescription ]
+        DisableStepCollapsed state=False
+        Value
+          refs: CutSheetEntry::gFilterDescription#14
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByDescription
+   3    Set Variable [ $FilterByCutSheetID; Value:CutSheetEntry::gFilterCutSheetID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: CutSheetEntry::gFilterCutSheetID#13
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByCutSheetID
+   4    Set Variable [ $FilterByProductID; Value:CutSheetEntry::gFilterProduct ]
+        DisableStepCollapsed state=False
+        Value
+          refs: CutSheetEntry::gFilterProduct#18
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByProductID
+   5    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    If [ $FilterByDescription = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Set Field [ CutSheetEntry::Description;  "" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=8 name=Description
+   8    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   9    Set Field [ CutSheetEntry::Description; "*" & $FilterByDescription & "*" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=8 name=Description
+  10    End If
+        DisableStepCollapsed state=False
+  11    If [ $FilterByCutSheetID = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Set Field [ CutSheetEntry::CutSheetID;  "" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=6 name=CutSheetID
+  13    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  14    Set Field [ CutSheetEntry::CutSheetID; "*" & $FilterByCutSheetID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=6 name=CutSheetID
+  15    End If
+        DisableStepCollapsed state=False
+  16    If [ $FilterByProductID = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Set Field [ QuantitySheetEntry::ProductID;  "" ]
+        DisableStepCollapsed state=False
+        Field table=QuantitySheetEntry id=7 name=ProductID
+  18    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  19    Set Field [ QuantitySheetEntry::ProductID; "*" & $FilterByProductID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=QuantitySheetEntry id=7 name=ProductID
+  20    End If
+        DisableStepCollapsed state=False
+  21    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

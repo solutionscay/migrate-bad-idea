@@ -1,0 +1,27 @@
+# layout 50: WeldProfilesForProduct
+# file: Bad Idea New.fmp12
+# folder: Profiles / Weld
+# source: LayoutCatalog/Layout[@id=50]
+# objects: 6
+# theme: Apex Blue
+# folder group: id=67 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=50 name=WeldProfilesForProduct
+  Table id=1065134 name=WeldProfilesForProduct
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,53,142,127
+    Text: ProductID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldProfilesForProduct::ProductID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,26,178,127
+    Text: WeldProfileID
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldProfilesForProduct::WeldProfileID#7
+  Object type=Text key=7 LabelKey=0 bounds=228,51,250,127
+    Text: Sequence
+  Object type=Field key=8 LabelKey=7 bounds=222,138,254,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldProfilesForProduct::Sequence#9

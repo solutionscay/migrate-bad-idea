@@ -1,0 +1,656 @@
+# layout 42: Parts Entry
+# file: Bad Idea New.fmp12
+# source: LayoutCatalog/Layout[@id=42]
+# objects: 113
+# theme: Cool
+
+Layout width=1900 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=42 name="Parts Entry"
+  Table id=1065127 name=ProductEntry
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  ScriptTriggers
+    Trigger event=OnRecordLoad id=103 triggerFlags=1(browse)
+      Script id=81 name="34 GetPartList"
+      TriggerText: "34 GetPartList"
+  Object type=GroupButton key=313 LabelKey=0 bounds=505,17,958,605
+    GroupButtonObj numOfObjs=2
+      Object type=Rect key=314 LabelKey=0 bounds=505,17,958,605
+      Object type=Text key=315 LabelKey=0 bounds=511,486,535,595
+        Text flags=2: "Part Image"
+  Object type=Rect key=311 LabelKey=0 flags=2 bounds=230,17,485,605
+  Object type=GroupButton key=310 LabelKey=0 flags=2 bounds=230,624,958,1885
+    GroupButtonObj numOfObjs=2
+      Object type=Rect key=308 LabelKey=0 flags=2 bounds=230,624,958,1885
+      Object type=Text key=309 LabelKey=0 flags=2 bounds=235,1746,261,1881
+        Text: "Cut Sheet Detail"
+  Object type=Field key=4 LabelKey=5 bounds=263,133,286,569
+    FieldObj numOfReps=1 flags=1048608 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: ProductEntry::ProductID#6
+  Object type=Text key=5 LabelKey=0 bounds=267,58,285,123
+    Text: ProductID
+  Object type=Field key=6 LabelKey=7 bounds=346,133,474,569
+    FieldObj numOfReps=1 flags=1048608 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: ProductEntry::Description#7
+  Object type=Text key=7 LabelKey=0 bounds=349,41,367,120
+    Text flags=2: Description
+  Object type=Field key=23 LabelKey=24 bounds=288,133,311,212
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: ProductEntry::UnitCost#29
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=24 LabelKey=0 bounds=292,88,310,120
+    Text: Cost
+  Object type=Field key=25 LabelKey=26 bounds=288,274,310,353
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: ProductEntry::UnitPrice#20
+      Display: number flags=2572 negativeStyle=0 currencySymbol=$ thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=2 trueString=Yes falseString=No
+  Object type=Text key=26 LabelKey=0 bounds=292,230,310,265
+    Text: Price
+  Object type=Field key=46 LabelKey=0 flags=8 bounds=538,27,948,595
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: ProductEntry::image#24
+  Object type=TabControl key=55 LabelKey=0 flags=10 bounds=240,634,948,1874
+    TabControlObj tabHeight=24 visPanelKey=57 defaultVisPanelKey=57 visPanelIndex=0 defaultVisPanelIndex=0 tabWidthModifier=0 tabJustification=1 tabFlagSet=264
+      Object type=TabPanel key=57 LabelKey=0 name=tabLaser flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Laser"
+        TabPanelObj tabLeftEdge=0 tabWidth=51 tabPanelFlagSet=1
+          Object type=Portal key=75 LabelKey=0 bounds=273,642,587,1101
+            ScriptTriggers
+              Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+                Script id=16 name="7 GetRelatedProductIDs"
+                  Calculation:
+                    | QuantityOnPartEntry::CutSheetID
+                    refs: QuantityOnPartEntry::CutSheetID#6
+                TriggerText: "7 GetRelatedProductIDs"; Parameter: QuantityOnPartEntry::CutSheetID
+            PortalObj portalFlags=21 numOfRows=13 initialRow=1
+              TableAliasKey: QuantityOnPartEntry
+              FieldList
+                Field table=QuantityOnPartEntry id=6 name=CutSheetID
+                Field table=QuantityOnPartEntry id=8 name=Quantity
+              Object type=Field key=76 LabelKey=0 bounds=274,681,297,1078
+                FieldObj numOfReps=1 flags=1705008 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: QuantityOnPartEntry::CutSheetID#6
+                  ValueList: vlCutSheetDropDownJobAll#24
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Add Part to Cut Sheet"
+              Object type=Field key=77 LabelKey=0 bounds=274,647,297,678
+                FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: QuantityOnPartEntry::Quantity#8
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Qty"
+          Object type=Portal key=204 LabelKey=0 name=ProductsOnCutSheetOnPartEntry bounds=599,642,939,1101
+            PortalObj portalFlags=149 numOfRows=13 initialRow=1
+              TableAliasKey: ProductsOnCutSheetOnPartEntry
+              FieldList
+                Field table=ProductsOnCutSheetOnPartEntry id=8 name=Quantity
+                Field table=ProductsOnCutSheetOnPartEntry id=7 name=ProductID
+                Field table=ProductsForCutSheetEntry id=7 name=Description
+              FilterCalc enable=True
+                Calculation:
+                  | ProductsOnCutSheetOnPartEntry::CutSheetID = ProductEntry::gFilterSheet
+                  refs: ProductsOnCutSheetOnPartEntry::CutSheetID#6, ProductEntry::gFilterSheet#30
+              Object type=Field key=205 LabelKey=0 flags=8 bounds=602,647,625,690
+                FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: ProductsOnCutSheetOnPartEntry::Quantity#8
+              Object type=Field key=206 LabelKey=0 flags=8 bounds=602,690,625,847
+                FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: ProductsOnCutSheetOnPartEntry::ProductID#7
+              Object type=Field key=207 LabelKey=0 flags=8 bounds=602,847,625,1078
+                FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: ProductsForCutSheetEntry::Description#7
+          Object type=Portal key=336 LabelKey=0 name=CutSheetOnPartEntry bounds=274,1114,939,1862
+            PortalObj portalFlags=144 numOfRows=1 initialRow=1
+              TableAliasKey: CutSheetOnPartEntry
+              FieldList
+                Field table=CutSheetOnPartEntry id=12 name=Image
+              FilterCalc enable=True
+                Calculation:
+                  | CutSheetOnPartEntry::CutSheetID = ProductEntry::gFilterSheet
+                  refs: CutSheetOnPartEntry::CutSheetID#6, ProductEntry::gFilterSheet#30
+              Object type=Field key=337 LabelKey=0 flags=8 bounds=279,1119,930,1857
+                FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+                  Field: CutSheetOnPartEntry::Image#12
+      Object type=TabPanel key=58 LabelKey=0 name=tabBrake flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Brake"
+        TabPanelObj tabLeftEdge=49 tabWidth=52 tabPanelFlagSet=1
+          Object type=Portal key=110 LabelKey=0 name=BrakeContainerPortal bounds=310,647,935,1861
+            ScriptTriggers
+              Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+                Script id=23 name="11 PopulateBrakeProfileIDContainer"
+                TriggerText: "11 PopulateBrakeProfileIDContainer"
+            PortalObj portalFlags=29 numOfRows=1 initialRow=1
+              TableAliasKey: BrakeContainers
+              FieldList
+                Field table=BrakeContainers id=10 name=Step
+                Field table=BrakeContainers id=7 name=BrakeContainer
+                Field table=BrakeContainers id=11 name=Description
+              SortList BlanksLast=False Maintain=True value=True
+                Sort type=Ascending
+                  PrimaryField
+                    Field table=BrakeContainers id=10 name=Step
+              Object type=Field key=111 LabelKey=0 bounds=315,652,338,701
+                FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: BrakeContainers::Step#10
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Step"
+              Object type=Field key=112 LabelKey=0 flags=8 bounds=348,652,928,1838
+                FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+                  Field: BrakeContainers::BrakeContainer#7
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "New Image"
+              Object type=Field key=114 LabelKey=0 bounds=315,714,338,957
+                FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: BrakeContainers::Description#11
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Description"
+          Object type=Button key=232 LabelKey=0 flags=8 bounds=274,1116,297,1242
+            Text flags=2: "Edit Brake Profile"
+            ButtonObj buttonFlags=0 iconSize=12 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “14 NewBrakeProfile”; Parameter: ProductEntry::ProductID ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Calculation:
+                  | ProductEntry::ProductID
+                  refs: ProductEntry::ProductID#6
+                Script id=28 name="14 NewBrakeProfile"
+          Object type=Button key=256 LabelKey=0 flags=8 bounds=274,973,297,1099
+            Text flags=2: "New Brake Profile"
+            ButtonObj buttonFlags=0 iconSize=12 displayType=0
+              Step enable=True id=1 name="Perform Script"
+                StepText: Perform Script [ “14 Edit Brake Profile”; Parameter: ProductEntry::ProductID ]
+                DisableStepCollapsed state=False
+                CurrentScript value=Pause
+                Calculation:
+                  | ProductEntry::ProductID
+                  refs: ProductEntry::ProductID#6
+                Script id=76 name="14 Edit Brake Profile"
+          Object type=Field key=267 LabelKey=0 bounds=274,739,297,957
+            FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: ProductEntry::BrakeProfileID#42
+              ValueList: vlBrakeProfile#25
+          Object type=Text key=268 LabelKey=0 bounds=278,642,312,732
+            Text flags=2: "Brake Profile"
+      Object type=TabPanel key=59 LabelKey=0 name=tabWeld flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Weld"
+        TabPanelObj tabLeftEdge=99 tabWidth=47 tabPanelFlagSet=1
+          Object type=GroupButton key=180 LabelKey=0 bounds=296,650,376,1015
+            GroupButtonObj numOfObjs=1
+              Object type=Portal key=133 LabelKey=0 name=WeldSequence bounds=296,650,376,1015
+                ScriptTriggers
+                  Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+                    Script id=12 name="4 GetRelatedWeldContainers"
+                      Calculation:
+                        | WeldProfilesForProduct::WeldProfileID
+                        refs: WeldProfilesForProduct::WeldProfileID#7
+                    TriggerText: "4 GetRelatedWeldContainers"; Parameter: WeldProfilesForProduct::WeldProfileID
+                PortalObj portalFlags=29 numOfRows=3 initialRow=1
+                  TableAliasKey: WeldProfilesForProduct
+                  FieldList
+                    Field table=WeldProfilesForProduct id=7 name=WeldProfileID
+                    Field table=WeldProfilesForProduct id=9 name=Sequence
+                    Field table=WeldProfiles id=8 name=Description
+                  SortList BlanksLast=False Maintain=True value=True
+                    Sort type=Ascending
+                      PrimaryField
+                        Field table=WeldProfilesForProduct id=9 name=Sequence
+                  Object type=Field key=135 LabelKey=0 bounds=299,708,322,847
+                    FieldObj numOfReps=1 flags=656432 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: WeldProfilesForProduct::WeldProfileID#7
+                      ValueList: vlWeldProfile#26
+                      PlaceholderText findMode=True
+                        Calculation:
+                          | "New Weld Profile"
+                  Object type=Field key=137 LabelKey=0 bounds=299,654,322,708
+                    FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                      Field: WeldProfilesForProduct::Sequence#9
+                      PlaceholderText findMode=True
+                        Calculation:
+                          | "Seq"
+                  Object type=Field key=175 LabelKey=0 bounds=299,847,322,986
+                    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                      Field: WeldProfiles::Description#8
+          Object type=Portal key=155 LabelKey=0 name=WeldContainers bounds=403,650,937,1860
+            ScriptTriggers
+              Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+                Script id=19 name="9 PopulateWeldProfileIDContainer"
+                TriggerText: "9 PopulateWeldProfileIDContainer"
+            PortalObj portalFlags=149 numOfRows=1 initialRow=1
+              TableAliasKey: WeldContainers
+              FieldList
+                Field table=WeldContainers id=7 name=Image
+              FilterCalc enable=True
+                Calculation:
+                  | WeldContainers::WeldProfileID = ProductEntry::gFilterWeldProfileID
+                  refs: WeldContainers::WeldProfileID#6, ProductEntry::gFilterWeldProfileID#12
+              Object type=Field key=156 LabelKey=0 flags=8 bounds=406,653,934,1841
+                FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+                  Field: WeldContainers::Image#7
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "New Image"
+          Object type=Portal key=169 LabelKey=0 name=WeldProfileSpecs bounds=296,1032,376,1396
+            PortalObj portalFlags=149 numOfRows=3 initialRow=1
+              TableAliasKey: WeldProfileSpecs
+              FieldList
+                Field table=WeldProfileSpecs id=7 name=WelderID
+                Field table=WeldProfileSpecs id=15 name=Amperage
+                Field table=WeldProfileSpecs id=16 name=Wire
+                Field table=WeldProfileSpecs id=17 name=Gas
+              FilterCalc enable=True
+                Calculation:
+                  | WeldProfileSpecs::WeldProfileID = ProductEntry::gFilterWeldProfileID
+                  refs: WeldProfileSpecs::WeldProfileID#6, ProductEntry::gFilterWeldProfileID#12
+              Object type=Field key=170 LabelKey=0 bounds=299,1038,322,1159
+                FieldObj numOfReps=1 flags=658464 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: WeldProfileSpecs::WelderID#7
+                  ValueList: vlWelderID#27
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Welder"
+              Object type=Field key=171 LabelKey=0 bounds=299,1162,322,1212
+                FieldObj numOfReps=1 flags=131104 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: WeldProfileSpecs::Amperage#15
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Amps"
+              Object type=Field key=172 LabelKey=0 bounds=299,1216,322,1301
+                FieldObj numOfReps=1 flags=131104 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: WeldProfileSpecs::Wire#16
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Wire"
+              Object type=Field key=173 LabelKey=0 bounds=299,1305,322,1373
+                FieldObj numOfReps=1 flags=131104 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: WeldProfileSpecs::Gas#17
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "Gas"
+          Object type=Text key=338 LabelKey=0 bounds=382,650,401,749
+            Text: "Weld Diagrams"
+          Object type=Text key=339 LabelKey=0 bounds=275,650,294,772
+            Text: "Weld Profile Specs"
+          Object type=Text key=340 LabelKey=0 bounds=275,1032,294,1154
+            Text: "Weld Profile Specs"
+      Object type=TabPanel key=60 LabelKey=0 name=tabBlast flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Blast"
+        TabPanelObj tabLeftEdge=144 tabWidth=47 tabPanelFlagSet=1
+          Object type=GroupButton key=343 LabelKey=0 bounds=286,647,308,978
+            GroupButtonObj numOfObjs=2
+              Object type=Field key=270 LabelKey=0 flags=8 bounds=286,813,308,978
+                FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                  Field: BlastProfile::Description#7
+              Object type=Field key=269 LabelKey=0 bounds=286,647,308,799
+                FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+                  Field: ProductEntry::BlastProfileID#43
+                  ValueList: vlBlastProfiles#28
+          Object type=GroupButton key=344 LabelKey=0 bounds=327,691,349,933
+            GroupButtonObj numOfObjs=2
+              Object type=Button key=277 LabelKey=0 flags=8 bounds=327,691,349,802
+                Text flags=2: "New Blast Profile"
+                ButtonObj buttonFlags=0 iconSize=12 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “33 NewBlastProfile”; Parameter: ProductEntry::ProductID ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | ProductEntry::ProductID
+                      refs: ProductEntry::ProductID#6
+                    Script id=77 name="33 NewBlastProfile"
+              Object type=Button key=278 LabelKey=0 flags=8 bounds=327,822,349,933
+                Text flags=2: "Edit Blast Profile"
+                ButtonObj buttonFlags=0 iconSize=12 displayType=0
+                  Step enable=True id=1 name="Perform Script"
+                    StepText: Perform Script [ “33 EditBlastProfile”; Parameter: ProductEntry::ProductID ]
+                    DisableStepCollapsed state=False
+                    CurrentScript value=Pause
+                    Calculation:
+                      | ProductEntry::ProductID
+                      refs: ProductEntry::ProductID#6
+                    Script id=78 name="33 EditBlastProfile"
+      Object type=TabPanel key=61 LabelKey=0 name=tabTap flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Tap"
+        TabPanelObj tabLeftEdge=189 tabWidth=40 tabPanelFlagSet=1
+          Object type=GroupButton key=230 LabelKey=0 bounds=278,645,424,981
+            GroupButtonObj numOfObjs=1
+              Object type=Portal key=193 LabelKey=0 bounds=278,645,424,981
+                ScriptTriggers
+                  Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+                    Script id=17 name="8 GetRelatedToolingContainer"
+                      Calculation:
+                        | TapToolingForProduct::TapToolingID
+                        refs: TapToolingForProduct::TapToolingID#7
+                    TriggerText: "8 GetRelatedToolingContainer"; Parameter: TapToolingForProduct::TapToolingID
+                PortalObj portalFlags=29 numOfRows=3 initialRow=1
+                  TableAliasKey: TapToolingForProduct
+                  FieldList
+                    Field table=TapToolingDetail id=7 name=Description
+                    Field table=TapToolingForProduct id=7 name=TapToolingID
+                    Field table=TapToolingForProduct id=8 name=Sequence
+                    Field table=TapToolingDetail id=8 name=Notes
+                  SortList BlanksLast=False Maintain=True value=True
+                    Sort type=Ascending
+                      PrimaryField
+                        Field table=TapToolingForProduct id=8 name=Sequence
+                  Object type=Field key=196 LabelKey=0 bounds=281,791,303,930
+                    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                      Field: TapToolingDetail::Description#7
+                  Object type=Field key=194 LabelKey=0 bounds=281,678,303,791
+                    FieldObj numOfReps=1 flags=658480 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: TapToolingForProduct::TapToolingID#7
+                      ValueList: vlTapTooling#29
+                      PlaceholderText findMode=True
+                        Calculation:
+                          | "New Tap Tooling"
+                  Object type=Field key=195 LabelKey=0 bounds=281,650,303,675
+                    FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+                      Field: TapToolingForProduct::Sequence#8
+                      PlaceholderText findMode=True
+                        Calculation:
+                          | "Qty"
+                  Object type=Field key=197 LabelKey=0 bounds=303,650,325,956
+                    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+                      Field: TapToolingDetail::Notes#8
+          Object type=Portal key=199 LabelKey=0 name=TapToolingContainers bounds=278,998,934,1864
+            PortalObj portalFlags=149 numOfRows=1 initialRow=1
+              TableAliasKey: TapToolingContainers
+              FieldList
+                Field table=TapToolingContainers id=7 name=Image
+              FilterCalc enable=True
+                Calculation:
+                  | TapToolingContainers::TapToolingID = TapToolingDetail::gFilterTapToolingID
+                  refs: TapToolingContainers::TapToolingID#6, TapToolingDetail::gFilterTapToolingID#9
+              Object type=Field key=201 LabelKey=0 flags=8 bounds=281,1001,931,1844
+                FieldObj numOfReps=1 flags=1179700 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+                  Field: TapToolingContainers::Image#7
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "New Image"
+      Object type=TabPanel key=159 LabelKey=0 name=tabFinishing flags=2 bounds=240,634,948,1874
+        TitleCalc
+          Calculation:
+            | "Finishing"
+        TabPanelObj tabLeftEdge=227 tabWidth=72 tabPanelFlagSet=1
+          Object type=Field key=189 LabelKey=0 bounds=274,701,380,1181
+            FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: ProductEntry::FinishingNotes#19
+          Object type=Portal key=190 LabelKey=0 bounds=394,644,938,1864
+            PortalObj portalFlags=21 numOfRows=1 initialRow=1
+              TableAliasKey: FinishingContainers
+              FieldList
+                Field table=FinishingContainers id=7 name=Container
+              Object type=Field key=191 LabelKey=0 flags=8 bounds=397,647,935,1845
+                FieldObj numOfReps=1 flags=131120 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+                  Field: FinishingContainers::Container#7
+                  PlaceholderText findMode=True
+                    Calculation:
+                      | "New Image"
+          Object type=Text key=341 LabelKey=0 bounds=277,650,296,690
+            Text: Notes
+  Object type=Field key=261 LabelKey=0 bounds=317,133,339,480
+    FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=3(checkbox-set) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: ProductEntry::chkSubProcesses#32
+      ValueList: vlProcessIDPartEntry#37
+  Object type=Text key=262 LabelKey=0 bounds=317,41,335,120
+    Text flags=2: Processes
+  Object type=GroupButton key=284 LabelKey=0 bounds=6,53,45,1471
+    GroupButtonObj numOfObjs=6
+      Object type=Button key=285 LabelKey=0 flags=8 bounds=6,53,45,181
+        Text flags=2: "Master Job Queue"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Master Job Queue” (JobQueue) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=75 name="Master Job Queue"
+      Object type=Button key=286 LabelKey=0 flags=8 bounds=6,206,45,334
+        Text flags=2: "Job Entry"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Job Entry” (Job) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=33 name="Job Entry"
+      Object type=ButtonBar key=287 LabelKey=0 flags=8 bounds=6,445,45,907
+        ButtonBarObj segmentKey=0
+          Object type=Button key=288 LabelKey=0 bounds=8,447,43,523
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Laser Scheduling” (LaserQueueJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=117 name="Laser Scheduling"
+            LabelCalc
+              Calculation:
+                | "Laser"
+          Object type=Button key=289 LabelKey=0 bounds=8,523,43,599
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Brake Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=128 name="Brake Scheduling"
+            LabelCalc
+              Calculation:
+                | "Brake"
+          Object type=Button key=290 LabelKey=0 bounds=8,599,43,676
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Weld Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=158 name="Weld Scheduling"
+            LabelCalc
+              Calculation:
+                | "Weld"
+          Object type=Button key=291 LabelKey=0 bounds=8,676,43,753
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Blast Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=159 name="Blast Scheduling"
+            LabelCalc
+              Calculation:
+                | "Blast"
+          Object type=Button key=292 LabelKey=0 bounds=8,753,43,829
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Tap Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=161 name="Tap Scheduling"
+            LabelCalc
+              Calculation:
+                | "Tap"
+          Object type=Button key=293 LabelKey=0 bounds=8,829,43,905
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=160 name="Finishing Scheduling"
+            LabelCalc
+              Calculation:
+                | "Finishing"
+      Object type=Text key=294 LabelKey=0 bounds=16,359,35,438
+        Text style="• Navigation Part Text": Scheduling
+      Object type=ButtonBar key=295 LabelKey=0 flags=8 bounds=6,1009,45,1471
+        ButtonBarObj segmentKey=0
+          Object type=Button key=296 LabelKey=0 bounds=8,1011,43,1087
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Laser Queue” (LaserQueueJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=87 name="Laser Queue"
+            LabelCalc
+              Calculation:
+                | "Laser"
+          Object type=Button key=297 LabelKey=0 bounds=8,1087,43,1164
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Brake Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=133 name="Brake Queue"
+            LabelCalc
+              Calculation:
+                | "Brake"
+          Object type=Button key=298 LabelKey=0 bounds=8,1164,43,1240
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Weld Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=146 name="Weld Queue"
+            LabelCalc
+              Calculation:
+                | "Weld"
+          Object type=Button key=299 LabelKey=0 bounds=8,1240,43,1316
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Blast Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=155 name="Blast Queue"
+            LabelCalc
+              Calculation:
+                | "Blast"
+          Object type=Button key=300 LabelKey=0 bounds=8,1316,43,1393
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Tap Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=156 name="Tap Queue"
+            LabelCalc
+              Calculation:
+                | "Tap"
+          Object type=Button key=301 LabelKey=0 bounds=8,1393,43,1469
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=160 name="Finishing Scheduling"
+            LabelCalc
+              Calculation:
+                | "Finishing"
+      Object type=Text key=302 LabelKey=0 bounds=16,923,34,1002
+        Text flags=2 style="• Navigation Part Text": Queues
+  Object type=Button key=305 LabelKey=0 flags=8 bounds=6,1589,44,1717
+    Text flags=2: "Cut Sheet Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “CutSheet Entry” (CutSheetEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=44 name="CutSheet Entry"
+  Object type=Button key=306 LabelKey=0 flags=8 bounds=6,1725,44,1853
+    Text flags=2: "Part Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Parts Entry” (ProductEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Parts Entry"
+  Object type=Graphic key=307 LabelKey=0 bounds=85,1770,167,1890
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Bad Idea Logo.png"
+  Object type=Text key=312 LabelKey=0 bounds=230,507,256,595
+    Text: "Part Detail"
+  Object type=Field key=319 LabelKey=0 flags=8 bounds=144,445,167,645
+    ScriptTriggers
+      Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+        Script id=9 name=FilterParts
+        TriggerText: "FilterParts"
+    FieldObj numOfReps=1 flags=2096 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: ProductEntry::gFilterDescription#23
+      ValueList: vlProductID#6
+  Object type=Text key=321 LabelKey=0 bounds=147,363,165,437
+    Text style="• Header Text": Description
+  Object type=Button key=323 LabelKey=0 flags=8 bounds=88,581,111,645
+    Text flags=2: Reset
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “FilterParts” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=9 name=FilterParts
+  Object type=Portal key=324 LabelKey=0 bounds=88,660,194,1156
+    PortalObj portalFlags=21 numOfRows=4 initialRow=1
+      TableAliasKey: ProductEntry
+      FieldList
+        Field table=ProductEntry id=6 name=ProductID
+        Field table=ProductEntry id=7 name=Description
+      Object type=Field key=325 LabelKey=0 flags=8 bounds=91,670,114,902
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: ProductEntry::ProductID#6
+      Object type=Field key=326 LabelKey=0 flags=8 bounds=91,902,114,1134
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: ProductEntry::Description#7
+  Object type=Text key=327 LabelKey=0 bounds=174,365,192,434
+    Text style="• Header Text": "Product ID"
+  Object type=GroupButton key=328 LabelKey=0 flags=8 bounds=66,670,85,760
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=154 name="Sort Records by Field"
+        StepText: Sort Records by Field [ Ascending; ProductEntry::ProductID ]
+        DisableStepCollapsed state=False
+        SortRecordsByField value=SortAscending
+        Field table=ProductEntry id=6 name=ProductID
+      Object type=Text key=329 LabelKey=0 bounds=66,670,85,760
+        Text flags=2 style="• Header Text": "Product ID"
+  Object type=GroupButton key=330 LabelKey=0 flags=8 bounds=66,902,85,1078
+    GroupButtonObj numOfObjs=1
+      Step enable=True id=154 name="Sort Records by Field"
+        StepText: Sort Records by Field [ Ascending; ProductEntry::Description ]
+        DisableStepCollapsed state=False
+        SortRecordsByField value=SortAscending
+        Field table=ProductEntry id=7 name=Description
+      Object type=Text key=331 LabelKey=0 bounds=66,902,85,1078
+        Text flags=2 style="• Header Text": Description
+  Object type=Field key=332 LabelKey=0 flags=8 bounds=170,446,193,645
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=9 name=FilterParts
+        TriggerText: "FilterParts"
+    FieldObj numOfReps=1 flags=527392 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: ProductEntry::gFilterProduct#22
+      ValueList: vlProductID#6
+  Object type=GroupButton key=333 LabelKey=0 bounds=69,13,186,385
+    GroupButtonObj numOfObjs=2
+      Object type=Text key=334 LabelKey=0 bounds=69,13,130,385
+        Text flags=2 style="• Header Text": "Part Entry"
+      Object type=Button key=335 LabelKey=0 flags=8 bounds=135,100,186,298
+        Text flags=2: "New Part"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=7 name="New Record/Request"
+            StepText: New Record/Request
+            DisableStepCollapsed state=False

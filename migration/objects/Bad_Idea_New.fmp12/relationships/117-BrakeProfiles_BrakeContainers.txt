@@ -1,0 +1,15 @@
+# relationship 117: BrakeProfiles = BrakeContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=117]
+
+Relationship id=117
+  LeftTable cascadeCreate=False cascadeDelete=False name=BrakeProfiles to=1065142 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=BrakeContainers to=1065132 base=Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=BrakeProfiles id=6 name=BrakeProfileID
+      RightField
+        Field table=BrakeContainers id=6 name=BrakeProfileID

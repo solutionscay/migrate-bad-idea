@@ -1,0 +1,41 @@
+# layout 81: SubJobTask
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=81]
+# objects: 11
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=81 name=SubJobTask
+  Table id=1065161 name=SubJobTask
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,53,142,127
+    Text: ProductID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: SubJobTask::ProductID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,81,178,127
+    Text: JobID
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: SubJobTask::JobID#7
+  Object type=Text key=5 LabelKey=0 bounds=192,49,214,127
+    Text: ProcessID
+  Object type=Field key=6 LabelKey=5 bounds=186,138,218,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: SubJobTask::ProcessID#8
+  Object type=Text key=7 LabelKey=0 bounds=228,31,250,127
+    Text: TaskStatusID
+  Object type=Field key=8 LabelKey=7 bounds=222,138,254,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: SubJobTask::TaskStatusID#9
+  Object type=Field key=74 LabelKey=0 flags=12416 bounds=25,354,47,433
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: SubJobTask::ProcessSequence#12
+  Object type=Field key=75 LabelKey=0 flags=12416 bounds=25,433,47,493
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: SubJobTask::StatusSequence#13
+  Object type=Field key=172 LabelKey=0 flags=8320 bounds=25,354,47,467
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobQueue::PartQuantity#10

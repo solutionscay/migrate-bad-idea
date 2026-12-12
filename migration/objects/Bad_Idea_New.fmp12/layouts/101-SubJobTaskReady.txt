@@ -1,0 +1,27 @@
+# layout 101: SubJobTaskReady
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=101]
+# objects: 5
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=101 name=SubJobTaskReady
+  Table id=1065200 name=SubJobTaskReady
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::ProductID#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::JobID#7
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::ProcessID#8
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::TaskStatusID#9
+  Object type=Field key=28 LabelKey=0 flags=8320 bounds=21,480,39,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: SubJobQueue::gFilterReady#14

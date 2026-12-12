@@ -1,0 +1,11 @@
+# value list 29: vlTapTooling
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=29]
+
+ValueList id=29 name=vlTapTooling
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=TapToolingDetail id=6 name=TapToolingID
+  SecondaryField show=False sort=False
+    Field table=TapToolingDetail id=7 name=Description
+  ShowRelated value=False

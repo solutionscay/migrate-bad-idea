@@ -1,0 +1,127 @@
+# script 46: 21 StartLaser
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=46]
+# steps: 27 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Set Variable [ $ProductIDs; Value:List ( LaserSubJobQueue::ProductID ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:List, LaserSubJobQueue::ProductID#7
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProductIDs
+   4    Set Variable [ $ProductCount; Value:Count ( LaserSubJobQueue::ProductID ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Count, LaserSubJobQueue::ProductID#7
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProductCount
+   5    Set Variable [ $JobID; Value:LaserQueueJob::JobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: LaserQueueJob::JobID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $JobID
+   6    Set Field [ LaserQueueJob::LaserStatus; "In Work" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=27 name=LaserStatus
+   7    Set Field [ LaserQueueJob::JobStatusID; "In Progress" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=11 name=JobStatusID
+   8    Set Field [ Laser::JobInWork; LaserQueueJob::JobID ]
+        DisableStepCollapsed state=False
+        refs: LaserQueueJob::JobID#6
+        Field table=Laser id=7 name=JobInWork
+   9    Go to Layout [ “LaserTaskTimes” (LaserTaskTimes) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=126 name=LaserTaskTimes
+  10    New Record/Request
+        DisableStepCollapsed state=False
+  11    Set Field [ LaserTaskTimes::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=LaserTaskTimes id=8 name=JobID
+  12    Go to Layout [ “SubJobTask” (SubJobTask) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=81 name=SubJobTask
+  13    Set Variable [ $i; Value:1 ]
+        DisableStepCollapsed state=False
+        Name: $i
+  14    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Set Variable [ $FirstProduct; Value:MiddleWords ( $ProductIDs; $i; 1 ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:MiddleWords
+        Name: $FirstProduct
+  16    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  17    Set Field [ SubJobTask::JobID; "==" & $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  18    Set Field [ SubJobTask::ProductID; "==" & MiddleWords ( $ProductIDs; $i; 1 ) ]
+        DisableStepCollapsed state=False
+        refs: fn:MiddleWords
+        Field table=SubJobTask id=6 name=ProductID
+  19    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        Query
+          RequestRow operation=Include
+            Criteria
+              Field tableId=1065161 table=SubJobTask id=7 name=JobID
+              Text: 2
+  20    Sort Records [ Keep records in sorted order; Specified Sort Order: SubJobTask::JobID; ascending
+        SubJobTask::ProductID; ascending
+        SubJobTask::ProcessSequence; ascending ]
+        [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=SubJobTask id=7 name=JobID
+          Sort type=Ascending
+            PrimaryField
+              Field table=SubJobTask id=6 name=ProductID
+          Sort type=Ascending
+            PrimaryField
+              Field table=SubJobTask id=12 name=ProcessSequence
+  21    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  22    Set Field [ SubJobTask::TaskStatusID; "In Work" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  23    Exit Loop If [ $i = $ProductCount ]
+        DisableStepCollapsed state=False
+  24    Set Variable [ $i; Value:$i + 1 ]
+        DisableStepCollapsed state=False
+        Name: $i
+  25    End Loop
+        DisableStepCollapsed state=False
+  26    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+  27 // Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

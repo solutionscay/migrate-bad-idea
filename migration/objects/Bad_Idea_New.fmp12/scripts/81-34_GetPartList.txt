@@ -1,0 +1,22 @@
+# script 81: 34 GetPartList
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=81]
+# steps: 6 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Set Field [ ProductEntry::gFilterDescription; "" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=23 name=gFilterDescription
+   4    Set Field [ ProductEntry::gFilterProduct; "" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=22 name=gFilterProduct
+   5    Set Field [ ProductEntry::gFilterSheet; "" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=30 name=gFilterSheet
+   6    Show All Records
+        DisableStepCollapsed state=False

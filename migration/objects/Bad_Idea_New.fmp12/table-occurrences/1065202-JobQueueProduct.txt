@@ -1,0 +1,20 @@
+# table occurrence 1065202: JobQueueProduct
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065202]
+# base table: Bad_Idea_New.fmp12/tables/149-Product.txt
+
+Table id=1065202 color=#003DCC baseTableId=149 baseTable=Product name=JobQueueProduct
+
+relationships: 1
+
+Relationship id=161
+  LeftTable cascadeCreate=False cascadeDelete=False name=JobQueueProduct to=1065202 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=JobQueueProduct id=6 name=ProductID
+      RightField
+        Field table=JobQueue id=7 name=ProductID

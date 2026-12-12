@@ -1,0 +1,48 @@
+# layout 111: JobQueue
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=111]
+# objects: 12
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=111 name=JobQueue
+  Table id=1065153 name=JobQueue
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=25,0,47,58
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::JobID#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=25,58,47,178
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::ProductID#7
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=25,178,47,298
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::JobStatusID#11
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=25,298,47,418
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::CutSheetID#17
+  Object type=Field key=51 LabelKey=0 flags=8320 bounds=25,418,47,538
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::cCutSheetFileID#38
+  Object type=Field key=8 LabelKey=0 flags=8320 bounds=25,538,47,658
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::LaserStatus#27
+  Object type=Field key=9 LabelKey=0 flags=12416 bounds=25,658,47,778
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobQueue::gFilterStatus#21
+  Object type=Field key=10 LabelKey=0 flags=12416 bounds=25,778,47,898
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobQueue::gFilterJobID#22
+  Object type=Field key=11 LabelKey=0 flags=12416 bounds=25,898,47,1018
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobQueue::gFilterProductID#23
+  Object type=Field key=16 LabelKey=0 flags=8320 bounds=25,658,47,778
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::cMinProcessID#29
+  Object type=Field key=32 LabelKey=0 flags=8320 bounds=25,778,47,1001
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::cMinProcessSequenceStatus#31
+  Object type=Field key=17 LabelKey=0 flags=8320 bounds=25,1001,47,1186
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobQueue::cMinProcessSequence#30

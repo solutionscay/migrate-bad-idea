@@ -1,0 +1,11 @@
+# value list 25: vlBrakeProfile
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=25]
+
+ValueList id=25 name=vlBrakeProfile
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=BrakeProfiles id=6 name=BrakeProfileID
+  SecondaryField show=False sort=False
+    Field table=BrakeProfiles id=9 name=Description
+  ShowRelated value=False

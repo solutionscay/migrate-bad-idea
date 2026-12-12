@@ -1,0 +1,78 @@
+# layout 110: QueueJob
+# file: Bad Idea New.fmp12
+# folder: Table Views / QueueJob
+# source: LayoutCatalog/Layout[@id=110]
+# objects: 22
+# theme: Cool
+# folder group: id=138 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=110 name=QueueJob
+  Table id=1065164 name=QueueJob
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,0,39,44
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::JobID#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,44,39,107
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::ProductID#7
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,107,39,146
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::QuantityOrdered#8
+  Object type=Field key=7 LabelKey=0 flags=12416 bounds=21,146,39,213
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::Customer#9
+  Object type=Field key=8 LabelKey=0 flags=8320 bounds=21,146,39,297
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::Description#10
+  Object type=Field key=9 LabelKey=0 flags=8320 bounds=21,297,39,375
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::JobStatusID#11
+  Object type=Field key=10 LabelKey=0 flags=8320 bounds=21,375,39,438
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::DueDate#12
+  Object type=Field key=11 LabelKey=0 flags=8320 bounds=21,438,39,499
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::StartDate#25
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=21,499,39,519
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::Priority#13
+  Object type=Field key=13 LabelKey=0 flags=8320 bounds=21,519,39,539
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::ShippingID#14
+  Object type=Field key=14 LabelKey=0 flags=12416 bounds=21,606,39,787
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::CutSheetID#17
+  Object type=Field key=18 LabelKey=0 flags=8320 bounds=21,539,39,609
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cMinProcessID#29
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=21,609,39,686
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cMinProcessSequence#30
+  Object type=Field key=15 LabelKey=0 flags=12416 bounds=21,934,39,1011
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::LaserStatus#27
+  Object type=Field key=16 LabelKey=0 flags=8320 bounds=21,686,39,717
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cSheetsNeededForJob#18
+  Object type=Field key=17 LabelKey=0 flags=12416 bounds=21,1042,39,1172
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::cSheetsWithThisPart#19
+  Object type=Field key=76 LabelKey=0 flags=8320 bounds=21,717,39,796
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cLaserTimePerSheet#34
+  Object type=Field key=83 LabelKey=0 flags=12416 bounds=21,1251,39,1346
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: QueueJob::LaserLockout#35
+  Object type=Field key=106 LabelKey=0 flags=12416 bounds=21,1346,39,1419
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::LaserID#36
+  Object type=Field key=174 LabelKey=0 flags=8320 bounds=21,796,39,865
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cMinProcessSequenceStatus#31
+  Object type=Field key=187 LabelKey=0 flags=8320 bounds=21,865,39,925
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueJob::cTotalLaserTime#47
+  Object type=Field key=198 LabelKey=0 flags=8320 bounds=21,925,39,987
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: QueueJob::gFilterShowCompleted#51

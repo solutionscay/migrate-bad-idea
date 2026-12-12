@@ -1,0 +1,6 @@
+# auth file 1: OutboundAuthorization
+# file: Bad Idea New.fmp12
+# folder: Outbound
+# source: AuthFileCatalog/OutboundAuthorization[@id=1]
+
+OutboundAuthorization id=1 date="1/26/2024 10:10:01 AM" user=Admin filenames="Content Management"

@@ -1,0 +1,25 @@
+# table occurrence 1065211: CutSheetFilesForSheets
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065211]
+# base table: Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+
+Table id=1065211 color=#787878 baseTableId=182 baseTable=CutSheetFilesForSheets name=CutSheetFilesForSheets
+
+relationships: 1
+
+Relationship id=164
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserQueueJob to=1065174 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetFilesForSheets to=1065211 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJob id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForSheets id=10 name=CutSheetID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJob id=36 name=LaserID
+      RightField
+        Field table=CutSheetFilesForSheets id=6 name=LaserID

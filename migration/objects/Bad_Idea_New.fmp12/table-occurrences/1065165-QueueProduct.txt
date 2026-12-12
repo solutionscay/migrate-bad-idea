@@ -1,0 +1,80 @@
+# table occurrence 1065165: QueueProduct
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065165]
+# base table: Bad_Idea_New.fmp12/tables/149-Product.txt
+
+Table id=1065165 color=#003DCC baseTableId=149 baseTable=Product name=QueueProduct
+
+relationships: 6
+
+Relationship id=104
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueSubJobTask to=1065163 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueSubJobTask id=6 name=ProductID
+      RightField
+        Field table=QueueProduct id=6 name=ProductID
+
+Relationship id=125
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BrakeQueueProfiles to=1065182 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=42 name=BrakeProfileID
+      RightField
+        Field table=BrakeQueueProfiles id=6 name=BrakeProfileID
+
+Relationship id=127
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BlastQueueProfile to=1065184 base=Bad_Idea_New.fmp12/tables/159-BlastProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=43 name=BlastProfileID
+      RightField
+        Field table=BlastQueueProfile id=6 name=BlastProfileID
+
+Relationship id=129
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=FinishingQueueContainers to=1065185 base=Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=6 name=ProductID
+      RightField
+        Field table=FinishingQueueContainers id=6 name=ProductID
+
+Relationship id=138
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfilesForProduct to=1065186 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=6 name=ProductID
+      RightField
+        Field table=WeldQueueProfilesForProduct id=6 name=ProductID
+
+Relationship id=139
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=TapToolingQueueForProduct to=1065193 base=Bad_Idea_New.fmp12/tables/161-TapToolingProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=6 name=ProductID
+      RightField
+        Field table=TapToolingQueueForProduct id=6 name=ProductID

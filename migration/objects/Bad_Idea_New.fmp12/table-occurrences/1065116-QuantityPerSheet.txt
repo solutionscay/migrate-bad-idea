@@ -1,0 +1,37 @@
+# table occurrence 1065116: QuantityPerSheet
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065116]
+# base table: Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+
+Table id=1065116 color=#FF2712 baseTableId=150 baseTable=ProductOnSheet name=QuantityPerSheet
+
+relationships: 2
+
+Relationship id=41
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QuantityPerSheet to=1065116 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=7 name=ProductID
+      RightField
+        Field table=QuantityPerSheet id=7 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=17 name=CutSheetID
+      RightField
+        Field table=QuantityPerSheet id=6 name=CutSheetID
+
+Relationship id=102
+  LeftTable cascadeCreate=False cascadeDelete=False name=QuantityPerSheet to=1065116 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductQuantity to=1065162 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QuantityPerSheet id=7 name=ProductID
+      RightField
+        Field table=ProductQuantity id=6 name=ProductID

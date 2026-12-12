@@ -1,0 +1,247 @@
+# table 152: SubJob
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=152]
+# fields: 25
+# records: 31
+
+Field id=6 dataType=Text fieldType=Normal name=JobID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Number fieldType=Normal name=PartQuantity
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Number fieldType=Normal name=SheetQuantity
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name=gFilterReady
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Ready
+  Validation type=Always
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=15 dataType=Text fieldType=Normal name=gFilterInProgressStatus
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=LaserSubJobQueue (inactive):
+      | "In Progress"
+  Validation type=Always
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Normal name=PartsShipped
+  AutoEnter allowEditing=True calculation=True
+    Calculation table=SubJob:
+      | 0
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+    StrictValidation value=True
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Calculated name=cMinProcessSequenceStatus
+  Calculation table=QueueSubJob:
+    | ExecuteSQL ( "
+    | select S.StatusID from ProcessStatus s where s.sequence = (select min(T.ProcessSequence) minSeq
+    | from LaserQueueSubJobTask T, ProcessID P 
+    | where T.JobID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused') and T.ProcessID = P.ProcessID
+    | group by T.JobID)
+    | "; ","; "|"; JobID )
+    refs: fn:ExecuteSQL, QueueSubJob::JobID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name=gFilterProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=gFilterJobID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Text fieldType=Normal name=gFilterStatus
+  AutoEnter allowEditing=True
+  Validation valuelist=False type=Always
+    (inactive) ValueList id=20 name=vlStatus
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Normal name=gCurrentProcess
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=OnlyDuringDataEntry
+    ValueList id=32 name=vlProcessID
+  Storage indexLanguage=English global=True maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJob name=""
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Calculated name=cProcessID
+  Calculation table=QueueSubJob:
+    | ExecuteSQL ( "
+    | select T.ProcessID 
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused')
+    | "; ","; "|"; JobID; ProductID )
+    refs: fn:ExecuteSQL, QueueSubJob::JobID#6, QueueSubJob::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJob name=""
+  DisplayNames enable=False
+
+Field id=9 dataType=Text fieldType=Calculated name=cProcessStatusID
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID 
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused')
+    | "; ","; "|"; JobID; ProductID )
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJob name=""
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Calculated name=cProcessIDSequence
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.ProcessSequence
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused')
+    | "; ","; "|"; JobID; ProductID )
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJob name=""
+  DisplayNames enable=False
+
+Field id=25 dataType=Date fieldType=Calculated name=cBrakeDate
+  Calculation table=LaserSubJobQueue:
+    | Substitute (  ExecuteSQL ( "
+    | select T.ScheduleDate
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Brake'
+    | "; ","; "|"; JobID; ProductID ); "-" ; "+" )
+    refs: fn:Substitute, fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Text fieldType=Calculated name=cBrakeStatus
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Brake'
+    | "; ","; "|"; JobID; ProductID )
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Date fieldType=Calculated name=cWeldDate
+  Calculation table=LaserSubJobQueue:
+    | Substitute (  ExecuteSQL ( "
+    | select T.ScheduleDate
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Weld'
+    | "; ","; "|"; JobID; ProductID ); "-" ; "+" )
+    refs: fn:Substitute, fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Text fieldType=Calculated name=cWeldStatus
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Weld'
+    | "; ","; "|"; JobID; ProductID)
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Date fieldType=Calculated name=cBlastDate
+  Calculation table=LaserSubJobQueue:
+    | Substitute (  ExecuteSQL ( "
+    | select T.ScheduleDate
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Blast'
+    | "; ","; "|"; JobID; ProductID ); "-" ; "+" )
+    refs: fn:Substitute, fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Calculated name=cBlastStatus
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Blast'
+    | "; ","; "|"; JobID; ProductID)
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Date fieldType=Calculated name=cTapDate
+  Calculation table=LaserSubJobQueue:
+    | Substitute (  ExecuteSQL ( "
+    | select T.ScheduleDate
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Tap'
+    | "; ","; "|"; JobID; ProductID ); "-" ; "+" )
+    refs: fn:Substitute, fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Text fieldType=Calculated name=cTapStatus
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Tap'
+    | "; ","; "|"; JobID; ProductID)
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Date fieldType=Calculated name=cFinishingDate
+  Calculation table=LaserSubJobQueue:
+    | Substitute (  ExecuteSQL ( "
+    | select T.ScheduleDate
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Finishing'
+    | "; ","; "|"; JobID; ProductID ); "-" ; "+" )
+    refs: fn:Substitute, fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Calculated name=cFinishingStatus
+  Calculation table=LaserSubJobQueue:
+    | ExecuteSQL ( "
+    | select T.TaskStatusID
+    | from QueueSubJobTask T
+    | where T.JobID = ? and T.ProductID = ? and T.ProcessID = 'Finishing'
+    | "; ","; "|"; JobID; ProductID)
+    refs: fn:ExecuteSQL, LaserSubJobQueue::JobID#6, LaserSubJobQueue::ProductID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

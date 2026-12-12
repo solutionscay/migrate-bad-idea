@@ -1,0 +1,28 @@
+# custom menu 25: Mode
+# file: Bad Idea New.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=25]
+
+CustomMenu id=25 name=Mode
+  Options previewMode=False findMode=False browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Mode"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Command name="Layout Mode" id=49156
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=76 modifier=4
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=False overrideShortcut=False overrideName=False specifyScript=True
+      Command name="Browse Mode" id=49155
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Shortcut key=66 modifier=4

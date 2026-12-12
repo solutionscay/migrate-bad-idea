@@ -1,0 +1,15 @@
+# relationship 47: CutSheetOnJob = ProductsOnCutSheetOnJob
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=47]
+
+Relationship id=47
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetOnJob to=1065110 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductsOnCutSheetOnJob to=1065115 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetOnJob id=6 name=CutSheetID
+      RightField
+        Field table=ProductsOnCutSheetOnJob id=6 name=CutSheetID

@@ -1,0 +1,32 @@
+# table occurrence 1065144: WeldProfileSpecs
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065144]
+# base table: Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+
+Table id=1065144 color=#787878 baseTableId=163 baseTable=WeldProfileSpecs name=WeldProfileSpecs
+
+relationships: 2
+
+Relationship id=73
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldProfileSpecs to=1065144 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=Welder to=1065143 base=Bad_Idea_New.fmp12/tables/168-Welder.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldProfileSpecs id=7 name=WelderID
+      RightField
+        Field table=Welder id=6 name=WelderID
+
+Relationship id=86
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfileSpecs to=1065144 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldProfileSpecs id=6 name=WeldProfileID

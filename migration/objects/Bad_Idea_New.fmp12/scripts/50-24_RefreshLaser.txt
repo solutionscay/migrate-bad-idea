@@ -1,0 +1,15 @@
+# script 50: 24 RefreshLaser
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=50]
+# steps: 3 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    If [ Job::LaserID  ≠  CutSheetFilesForJobs::LaserID ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: Job::LaserID#36, CutSheetFilesForJobs::LaserID#6
+   2    Set Field [ Job::LaserID; "" ]
+        DisableStepCollapsed state=False
+        Field table=Job id=36 name=LaserID
+   3    End If
+        DisableStepCollapsed state=False

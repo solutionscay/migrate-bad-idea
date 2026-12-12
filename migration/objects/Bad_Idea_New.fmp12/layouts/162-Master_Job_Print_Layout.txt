@@ -1,0 +1,166 @@
+# layout 162: Master Job Print Layout
+# file: Bad Idea New.fmp12
+# source: LayoutCatalog/Layout[@id=162]
+# objects: 49
+# theme: Minimalist
+
+Layout width=631 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=162 name="Master Job Print Layout"
+  Table id=1065153 name=JobQueue
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  ScriptTriggers
+    Trigger event=OnLayoutEnter id=101 triggerFlags=1(browse)
+      Script id=75 name=PrintDetailSheet
+      TriggerText: "PrintDetailSheet"
+  Object type=GroupButton key=342 LabelKey=0 bounds=420,14,572,602
+    GroupButtonObj numOfObjs=6
+      Object type=Rect key=246 LabelKey=0 bounds=421,14,572,602
+      Object type=Text key=253 LabelKey=0 bounds=437,67,452,231
+        Text flags=2: "Product ID"
+      Object type=Text key=254 LabelKey=0 bounds=437,242,452,381
+        Text flags=2: "Product Description"
+      Object type=Text key=255 LabelKey=0 bounds=437,504,452,570
+        Text flags=2: Shipped
+      Object type=Portal key=247 LabelKey=0 name=portalSubJobQueue bounds=453,26,565,592
+        PortalObj portalFlags=25 numOfRows=5 initialRow=1
+          TableAliasKey: SubJobQueue
+          FieldList
+            Field table=SubJobQueue id=7 name=ProductID
+            Field table=SubJobQueue id=10 name=PartQuantity
+            Field table=SubJobProduct id=7 name=Description
+            Field table=SubJobQueue id=16 name=PartsShipped
+          SortList BlanksLast=False Maintain=True value=True
+            Sort type=Ascending
+              PrimaryField
+                Field table=SubJob id=7 name=ProductID
+          Object type=Field key=248 LabelKey=0 flags=8 bounds=455,66,475,240
+            FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobQueue::ProductID#7
+          Object type=Field key=249 LabelKey=0 flags=8 bounds=455,34,475,62
+            FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobQueue::PartQuantity#10
+          Object type=Field key=250 LabelKey=0 flags=8 bounds=455,240,475,504
+            FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobProduct::Description#7
+          Object type=Field key=260 LabelKey=0 flags=8 bounds=455,504,475,570
+            FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobQueue::PartsShipped#16
+      Object type=Text key=251 LabelKey=0 bounds=420,19,437,107
+        Text flags=2: "Items on Order"
+  Object type=Text key=328 LabelKey=0 flags=2 bounds=7,9,31,607
+    Text flags=10 tableViewVisibility=0: "<<JobQueue::ProductID>>: <<JobQueueProduct::Description>>"
+      FieldList quickFind=True
+        Field table=JobQueue id=7 name=ProductID
+        Field table=JobQueueProduct id=7 name=Description
+  Object type=Rect key=268 LabelKey=0 bounds=34,14,318,602
+  Object type=Text key=252 LabelKey=0 bounds=436,34,451,62
+    Text flags=2: Qty
+  Object type=GroupButton key=343 LabelKey=0 bounds=319,14,419,602
+    GroupButtonObj numOfObjs=20
+      Object type=Rect key=210 LabelKey=0 bounds=320,14,419,602
+      Object type=Field key=7 LabelKey=8 bounds=393,143,414,177
+        FieldObj numOfReps=1 flags=1048612 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::QuantityOrdered#8
+      Object type=Text key=8 LabelKey=0 bounds=396,71,413,138
+        Text flags=2: Quantity
+      Object type=Field key=211 LabelKey=212 flags=8 bounds=328,143,348,222
+        FieldObj numOfReps=1 flags=1048612 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::JobID#6
+      Object type=Text key=212 LabelKey=0 bounds=331,105,346,138
+        Text flags=2: "Job ID"
+      Object type=Text key=213 LabelKey=0 bounds=374,106,389,138
+        Text flags=2: Status
+      Object type=Field key=214 LabelKey=0 flags=8 bounds=371,143,392,260
+        FieldObj numOfReps=1 flags=525360 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::JobStatusID#11
+          ValueList: vlJobEntryQueueStatus#35
+      Object type=Field key=215 LabelKey=0 bounds=393,269,414,358
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::DueDate#12
+          Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      Object type=Text key=216 LabelKey=0 bounds=396,204,416,266
+        Text flags=2: "Due Date"
+      Object type=Field key=217 LabelKey=0 flags=8 bounds=393,447,414,536
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::StartDate#25
+          Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      Object type=Field key=218 LabelKey=0 bounds=371,326,392,380
+        FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::Priority#13
+          ValueList: vlPriority#8
+      Object type=Field key=219 LabelKey=220 bounds=328,297,348,536
+        FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::Customer#9
+      Object type=Text key=220 LabelKey=0 bounds=331,238,346,292
+        Text flags=2: Customer
+      Object type=Field key=221 LabelKey=222 bounds=371,447,392,536
+        FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::ShippingID#14
+          ValueList: vlShipping#31
+      Object type=Text key=222 LabelKey=0 bounds=374,388,391,444
+        Text flags=2: ShippingID
+      Object type=Field key=223 LabelKey=224 bounds=349,143,370,536
+        FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobQueue::Description#10
+      Object type=Text key=224 LabelKey=0 bounds=351,63,368,138
+        Text flags=2: "Job Description"
+      Object type=Text key=225 LabelKey=0 bounds=396,377,413,444
+        Text flags=2: "Start Date"
+      Object type=Text key=226 LabelKey=0 bounds=374,271,391,321
+        Text flags=2: Priority
+      Object type=Text key=227 LabelKey=0 bounds=319,21,336,89
+        Text flags=2: "Job Detail"
+  Object type=GroupButton key=341 LabelKey=0 bounds=573,14,754,602
+    GroupButtonObj numOfObjs=7
+      Object type=Rect key=256 LabelKey=0 bounds=573,14,754,602
+      Object type=Text key=278 LabelKey=0 bounds=576,21,593,87
+        Text flags=2: "Task Detail"
+      Object type=Portal key=152 LabelKey=0 name=portalSubJobTask bounds=610,26,750,592
+        PortalObj portalFlags=153 numOfRows=6 initialRow=1
+          TableAliasKey: SubJobTask
+          FieldList
+            Field table=SubJobTask id=6 name=ProductID
+            Field table=SubJobTask id=8 name=ProcessID
+            Field table=SubJobTask id=9 name=TaskStatusID
+            Field table=SubJobTask id=25 name=ScheduleDate
+          SortList BlanksLast=False Maintain=True value=True
+            Sort type=Ascending
+              PrimaryField
+                Field table=SubJobTask id=6 name=ProductID
+            Sort type=Ascending
+              PrimaryField
+                Field table=SubJobTask id=12 name=ProcessSequence
+            Sort type=Ascending
+              PrimaryField
+                Field table=SubJobTask id=13 name=StatusSequence
+          FilterCalc enable=True
+            Calculation:
+              | SubJobTask::ProductID = JobQueue::ProductID
+              | and
+              | SubJobTask::ProcessID  ≠ "Completed"
+              refs: SubJobTask::ProductID#6, JobQueue::ProductID#7, fn:and, SubJobTask::ProcessID#8
+          Object type=Field key=153 LabelKey=0 bounds=612,31,632,292
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobTask::ProductID#6
+          Object type=Field key=155 LabelKey=0 bounds=612,301,632,381
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobTask::ProcessID#8
+          Object type=Field key=156 LabelKey=0 bounds=612,396,632,476
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobTask::TaskStatusID#9
+          Object type=Field key=337 LabelKey=0 flags=8 bounds=612,490,632,570
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+              Field: SubJobTask::ScheduleDate#25
+      Object type=Text key=334 LabelKey=0 bounds=595,34,610,198
+        Text flags=2: "Product ID"
+      Object type=Text key=335 LabelKey=0 bounds=595,301,611,381
+        Text flags=2: Task
+      Object type=Text key=336 LabelKey=0 bounds=595,388,611,468
+        Text flags=2: "Task Status"
+      Object type=Text key=338 LabelKey=0 bounds=595,475,611,555
+        Text flags=2: "Schedule Date"
+  Object type=Text key=344 LabelKey=0 bounds=34,22,51,90
+    Text flags=2: "Job Detail"
+  Object type=Field key=346 LabelKey=0 flags=8 bounds=54,22,314,593
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: JobQueueProduct::image#24

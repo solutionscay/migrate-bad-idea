@@ -1,0 +1,15 @@
+# relationship 90: SubJobQueue = JobQueue
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=90]
+
+Relationship id=90
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobQueue to=1065152 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=6 name=JobID
+      RightField
+        Field table=JobQueue id=6 name=JobID

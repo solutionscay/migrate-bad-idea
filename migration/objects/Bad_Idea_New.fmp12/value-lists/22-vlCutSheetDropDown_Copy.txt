@@ -1,0 +1,12 @@
+# value list 22: vlCutSheetDropDown Copy
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=22]
+
+ValueList id=22 name="vlCutSheetDropDown Copy"
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=QuantityOnPartEntry id=6 name=CutSheetID
+  SecondaryField show=False sort=False
+    Field table=CutSheetOnPartEntry id=8 name=Description
+  ShowRelated value=True
+    Table id=1065127 name=ProductEntry

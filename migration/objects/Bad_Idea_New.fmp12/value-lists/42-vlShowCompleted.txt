@@ -1,0 +1,8 @@
+# value list 42: vlShowCompleted
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=42]
+
+ValueList id=42 name=vlShowCompleted
+  Source value=Custom
+  CustomValues
+    Text: Task Complete

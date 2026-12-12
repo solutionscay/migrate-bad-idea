@@ -1,0 +1,33 @@
+# layout 127: CutSheetFilesforSheetsForSchedule
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=127]
+# objects: 7
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=127 name=CutSheetFilesforSheetsForSchedule
+  Table id=1065218 name=CutSheetFilesForSheetsForSchedule
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=25,0,47,81
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::LaserID#6
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=25,81,47,293
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::CutSheetID#10
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=25,293,47,569
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::CutSheetFileID#7
+  Object type=Field key=27 LabelKey=0 flags=8320 bounds=25,569,47,689
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::cLaserSum#14
+  Object type=Field key=28 LabelKey=0 flags=8320 bounds=25,689,47,809
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::cLaserSumTime#16
+  Object type=Field key=29 LabelKey=0 flags=8320 bounds=25,809,47,929
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::cLaserAverage#17
+  Object type=Field key=30 LabelKey=0 flags=8320 bounds=25,929,47,1100
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: CutSheetFilesForSheetsForSchedule::cLaserAverageTime#18

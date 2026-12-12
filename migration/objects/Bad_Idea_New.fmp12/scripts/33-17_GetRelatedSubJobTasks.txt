@@ -1,0 +1,27 @@
+# script 33: 17 GetRelatedSubJobTasks
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=33]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Field [ SubJobQueue::gFilterProductID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=SubJobQueue id=11 name=gFilterProductID
+   3    Refresh Portal [ Object Name: "portalSubJobTask"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   4    Refresh Portal [ Object Name: "portalSubJobProduct"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   5    If [ Get ( ScriptParameter ) = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:ScriptParameter
+   6    Refresh Portal [ Object Name: "SubJobQueue"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   7    Go to Field [  ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+   8    End If
+        DisableStepCollapsed state=False

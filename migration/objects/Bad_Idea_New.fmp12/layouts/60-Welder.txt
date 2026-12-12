@@ -1,0 +1,17 @@
+# layout 60: Welder
+# file: Bad Idea New.fmp12
+# folder: Profiles / Weld
+# source: LayoutCatalog/Layout[@id=60]
+# objects: 2
+# theme: Apex Blue
+# folder group: id=67 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=60 name=Welder
+  Table id=1065143 name=Welder
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,57,142,127
+    Text: WelderID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Welder::WelderID#6

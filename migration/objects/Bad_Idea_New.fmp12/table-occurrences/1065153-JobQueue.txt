@@ -1,0 +1,73 @@
+# table occurrence 1065153: JobQueue
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065153]
+# base table: Bad_Idea_New.fmp12/tables/148-Job.txt
+
+Table id=1065153 color=#F3EB00 baseTableId=148 baseTable=Job name=JobQueue
+
+relationships: 5
+
+Relationship id=90
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobQueue to=1065152 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=6 name=JobID
+      RightField
+        Field table=JobQueue id=6 name=JobID
+
+Relationship id=91
+  LeftTable cascadeCreate=False cascadeDelete=False name=StatusQueue to=1065154 base=Bad_Idea_New.fmp12/tables/154-OrderStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=StatusQueue id=7 name=StatusID
+      RightField
+        Field table=JobQueue id=11 name=JobStatusID
+
+Relationship id=92
+  LeftTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ShippingJobQueue to=1065156 base=Bad_Idea_New.fmp12/tables/174-Shipping.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=JobQueue id=14 name=ShippingID
+      RightField
+        Field table=ShippingJobQueue id=6 name=ShippingID
+
+Relationship id=161
+  LeftTable cascadeCreate=False cascadeDelete=False name=JobQueueProduct to=1065202 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=JobQueueProduct id=6 name=ProductID
+      RightField
+        Field table=JobQueue id=7 name=ProductID
+
+Relationship id=168
+  LeftTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetFilesForTasks to=1065214 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=JobQueue id=36 name=LaserID
+      RightField
+        Field table=CutSheetFilesForTasks id=6 name=LaserID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=JobQueue id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForTasks id=10 name=CutSheetID

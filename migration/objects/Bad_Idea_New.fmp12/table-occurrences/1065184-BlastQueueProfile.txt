@@ -1,0 +1,20 @@
+# table occurrence 1065184: BlastQueueProfile
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065184]
+# base table: Bad_Idea_New.fmp12/tables/159-BlastProfile.txt
+
+Table id=1065184 color=#003C52 baseTableId=159 baseTable=BlastProfile name=BlastQueueProfile
+
+relationships: 1
+
+Relationship id=127
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BlastQueueProfile to=1065184 base=Bad_Idea_New.fmp12/tables/159-BlastProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=43 name=BlastProfileID
+      RightField
+        Field table=BlastQueueProfile id=6 name=BlastProfileID

@@ -1,0 +1,42 @@
+# layout 34: Quantity
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=34]
+# objects: 10
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=34 name=Quantity
+  Table id=1065116 name=QuantityPerSheet
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=25,0,47,250
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QuantityPerSheet::CutSheetID#6
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=25,250,47,370
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QuantityPerSheet::ProductID#7
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=25,370,47,490
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QuantityPerSheet::Quantity#8
+  Object type=Field key=67 LabelKey=0 flags=8320 bounds=25,490,47,610
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkLaser#41
+  Object type=Field key=68 LabelKey=0 flags=8320 bounds=25,610,47,730
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkBrake#36
+  Object type=Field key=69 LabelKey=0 flags=8320 bounds=25,730,47,850
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkWeld#37
+  Object type=Field key=70 LabelKey=0 flags=8320 bounds=25,850,47,970
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkBlast#38
+  Object type=Field key=71 LabelKey=0 flags=8320 bounds=25,970,47,1090
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkTap#39
+  Object type=Field key=72 LabelKey=0 flags=8320 bounds=25,1090,47,1210
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkFinishing#40
+  Object type=Field key=79 LabelKey=0 flags=8320 bounds=25,1210,47,1295
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductQuantity::chkSubProcesses#32

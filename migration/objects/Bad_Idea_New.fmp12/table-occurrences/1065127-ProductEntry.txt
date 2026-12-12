@@ -1,0 +1,80 @@
+# table occurrence 1065127: ProductEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065127]
+# base table: Bad_Idea_New.fmp12/tables/149-Product.txt
+
+Table id=1065127 color=#003DCC baseTableId=149 baseTable=Product name=ProductEntry
+
+relationships: 6
+
+Relationship id=58
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=QuantityOnPartEntry to=1065128 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=6 name=ProductID
+      RightField
+        Field table=QuantityOnPartEntry id=7 name=ProductID
+
+Relationship id=65
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=6 name=ProductID
+      RightField
+        Field table=WeldProfilesForProduct id=6 name=ProductID
+
+Relationship id=68
+  LeftTable cascadeCreate=True cascadeDelete=True name=TapToolingForProduct to=1065135 base=Bad_Idea_New.fmp12/tables/161-TapToolingProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TapToolingForProduct id=6 name=ProductID
+      RightField
+        Field table=ProductEntry id=6 name=ProductID
+
+Relationship id=70
+  LeftTable cascadeCreate=True cascadeDelete=False name=FinishingContainers to=1065136 base=Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=FinishingContainers id=6 name=ProductID
+      RightField
+        Field table=ProductEntry id=6 name=ProductID
+
+Relationship id=116
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BrakeProfiles to=1065142 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=42 name=BrakeProfileID
+      RightField
+        Field table=BrakeProfiles id=6 name=BrakeProfileID
+
+Relationship id=118
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BlastProfile to=1065133 base=Bad_Idea_New.fmp12/tables/159-BlastProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=43 name=BlastProfileID
+      RightField
+        Field table=BlastProfile id=6 name=BlastProfileID

@@ -1,0 +1,38 @@
+# layout 154: TaskTimes
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=154]
+# objects: 9
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=154 name=TaskTimes
+  Table id=1065233 name=TaskTimes
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=48,14,66,127
+    Text: cTimeElapsedTime
+  Object type=Field key=2 LabelKey=1 bounds=44,138,66,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: TaskTimes::cTimeElapsedTime#29
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,0,39,54
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::JobID#25
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,54,39,118
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::ProcessID#26
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,118,39,184
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::ProductID#27
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,184,39,330
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::timeStart#6
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,330,39,476
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::timeStop#7
+  Object type=Field key=9 LabelKey=0 flags=8320 bounds=21,476,39,505
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::Quantity#28
+  Object type=Field key=8 LabelKey=0 flags=8320 bounds=21,505,39,559
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: TaskTimes::cTimeElapsed#10

@@ -1,0 +1,64 @@
+# layout 126: LaserTaskTimes
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=126]
+# objects: 18
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=126 name=LaserTaskTimes
+  Table id=1065222 name=LaserTaskTimes
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=3 LabelKey=0 bounds=48,0,66,129
+    Text: cTimeElapsedAverage
+  Object type=Field key=4 LabelKey=3 bounds=44,138,66,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cTimeElapsedAverage#20
+  Object type=Text key=5 LabelKey=0 bounds=74,0,92,174
+    Text: cTimeElapsedAverageNumber
+  Object type=Field key=6 LabelKey=5 bounds=70,138,92,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cTimeElapsedAverageNumber#21
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,0,39,40
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::JobID#8
+  Object type=Field key=80 LabelKey=0 flags=8320 bounds=21,40,39,109
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJob::ProductID#7
+  Object type=Field key=117 LabelKey=0 flags=8320 bounds=21,109,39,170
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cLaserID#19
+  Object type=Field key=115 LabelKey=0 flags=8320 bounds=21,170,39,324
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cCutSheetID#17
+  Object type=Field key=116 LabelKey=0 flags=8320 bounds=21,324,39,533
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cCutSheetFileID#18
+  Object type=Field key=51 LabelKey=0 flags=12416 bounds=21,533,39,589
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJob::LaserID#36
+  Object type=Field key=54 LabelKey=0 flags=12416 bounds=21,589,39,747
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJob::CutSheetID#17
+  Object type=Field key=55 LabelKey=0 flags=12416 bounds=21,747,39,975
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJob::cCutSheetFileID#38
+  Object type=Field key=96 LabelKey=0 flags=8320 bounds=21,533,39,604
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cSheetQuantity#16
+  Object type=Field key=28 LabelKey=0 flags=8320 bounds=21,604,39,699
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cTotalTime#11
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,699,39,825
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::timeStart#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,825,39,951
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::timeStop#7
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,951,39,1038
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cTimeElapsed#10
+  Object type=Field key=91 LabelKey=0 flags=8320 bounds=21,1038,39,1165
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserTaskTimes::cTimeElapsedNumber#14

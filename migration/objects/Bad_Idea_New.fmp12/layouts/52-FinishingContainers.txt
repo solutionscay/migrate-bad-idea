@@ -1,0 +1,22 @@
+# layout 52: FinishingContainers
+# file: Bad Idea New.fmp12
+# folder: Profiles / Finishing
+# source: LayoutCatalog/Layout[@id=52]
+# objects: 4
+# theme: Apex Blue
+# folder group: id=71 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=True quickFind=True includeInMenu=True id=52 name=FinishingContainers
+  Table id=1065136 name=FinishingContainers
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,53,142,127
+    Text: ProductID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: FinishingContainers::ProductID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,54,178,127
+    Text: Container
+  Object type=Field key=4 LabelKey=3 bounds=150,138,275,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: FinishingContainers::Container#7

@@ -1,0 +1,22 @@
+# script 71: UpdateEditTimeWorksheet
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=71]
+# steps: 4 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1 // Set Field [ TaskTimes::ProcessID; QueueSubJobTask::ProcessID ]
+        DisableStepCollapsed state=False
+        refs: QueueSubJobTask::ProcessID#8
+        Field table=TaskTimes id=26 name=ProcessID
+   2    Commit Records/Requests
+        [ No dialog ]
+        NoInteract state=True
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   3    Refresh Portal [  ]
+        DisableStepCollapsed state=False
+   4    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

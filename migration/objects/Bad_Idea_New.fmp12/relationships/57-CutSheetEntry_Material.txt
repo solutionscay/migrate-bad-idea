@@ -1,0 +1,15 @@
+# relationship 57: CutSheetEntry = Material
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=57]
+
+Relationship id=57
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetEntry to=1065125 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=Material to=1065121 base=Bad_Idea_New.fmp12/tables/156-Material.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetEntry id=9 name=MaterialID
+      RightField
+        Field table=Material id=6 name=MaterialID

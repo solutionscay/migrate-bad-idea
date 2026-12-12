@@ -1,0 +1,37 @@
+# script 32: 16 Remove Subjobs
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=32]
+# steps: 8 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Variable [ $JobID; Value:Job::JobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::JobID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $JobID
+   2    Go to Layout [ “SubJob” (SubJob) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=80 name=SubJob
+   3    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   4    Set Field [ SubJob::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=6 name=JobID
+   5    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Delete All Records
+        NoInteract state=False
+        DisableStepCollapsed state=False
+   7    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+   8    #
+        DisableStepCollapsed state=False
+        Restore state=False

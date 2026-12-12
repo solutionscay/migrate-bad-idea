@@ -1,0 +1,10 @@
+# script 11: 3 ModifyBrakeID
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=11]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Refresh Portal [ Object Name: "BrakeContainerPortal"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   2    Refresh Portal [ Object Name: "BrakeProfilePortal"; Repetition: 1 ]
+        DisableStepCollapsed state=False

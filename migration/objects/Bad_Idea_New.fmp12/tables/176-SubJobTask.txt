@@ -1,0 +1,139 @@
+# table 176: SubJobTask
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=176]
+# fields: 16
+# records: 151
+
+Field id=6 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=JobID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Normal name=ProcessID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    ValueList id=32 name=vlProcessID
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJobTask name=""
+  DisplayNames enable=False
+
+Field id=12 dataType=Number fieldType=Normal name=ProcessSequence
+  AutoEnter allowEditing=True lookup=True
+    Lookup
+      Table id=1065161 name=SubJobTask
+      Field table=ProcessID id=7 name=Sequence
+      NoMatchCopyOption value=DoNotCopy
+      CopyEmptyContent value=False
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Text fieldType=Normal name=TaskStatusID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    ValueList id=33 name=vlProcessStatus
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=SubJobTask name=""
+  DisplayNames enable=False
+
+Field id=13 dataType=Number fieldType=Normal name=StatusSequence
+  AutoEnter allowEditing=True lookup=True
+    Lookup
+      Table id=1065161 name=SubJobTask
+      Field table=ProcessStatus id=7 name=Sequence
+      NoMatchCopyOption value=DoNotCopy
+      CopyEmptyContent value=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=gFilterProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Date fieldType=Normal name=ScheduleDate
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Date fieldType=Normal name=gFilterScheduleDate
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Number fieldType=Summary name=cWorkdayMinutesSum
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=34 name=cEstimatedTime
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=QueueSubJobTask (inactive):
+      | Sum ( QueueSubJobTask::cEstimatedTime)
+      refs: fn:Sum, QueueSubJobTask::cEstimatedTime#34
+  DisplayNames enable=False
+
+Field id=38 dataType=Time fieldType=Summary name=cWorkdayMinutesSumAsTime
+  SummaryInfo restartForEachSortedGroup=False summarizeRepetition=Together operation=Total
+    SummaryField
+      Field id=37 name=cEstimatedTimeAsTime
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=QueueSubJobTask (inactive):
+      | Sum ( QueueSubJobTask::cEstimatedTime)
+      refs: fn:Sum, QueueSubJobTask::cEstimatedTime#34
+  DisplayNames enable=False
+
+Field id=31 dataType=Time fieldType=Calculated name=cActualTime
+  Calculation table=QueueSubJobTask:
+    | Sum(TaskTimes::cTimeElapsed)
+    refs: fn:Sum, TaskTimes::cTimeElapsed#10
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=33 dataType=Time fieldType=Calculated name=cAverage
+  Calculation table=QueueSubJobTask:
+    | If ((ProcessID="Laser" or ProcessID="Completed") ;
+    | "";
+    | Evaluate("QueueProduct::cAvg" & ProcessID))
+    refs: fn:If, QueueSubJobTask::ProcessID#8, fn:or, fn:Evaluate
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Number fieldType=Calculated name=cEstimatedTime
+  Calculation table=QueueSubJobTask:
+    | If (IsEmpty(cAverage); ""; cAverage * QueueSubJob::PartQuantity)
+    refs: fn:If, fn:IsEmpty, QueueSubJobTask::cAverage#33, QueueSubJob::PartQuantity#10
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Time fieldType=Calculated name=cEstimatedTimeAsTime
+  Calculation table=QueueSubJobTask:
+    | If (IsEmpty(cAverage); ""; cAverage * QueueSubJob::PartQuantity)
+    refs: fn:If, fn:IsEmpty, QueueSubJobTask::cAverage#33, QueueSubJob::PartQuantity#10
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Date fieldType=Calculated name=cTotalTimeSQL
+  Calculation table=QueueSubJobTaskForSchedule:
+    | Time (0;0;ExecuteSQL ( "
+    | select sum(T.cEstimatedTime)
+    | from QueueSubJobTask T
+    | where T.ProcessID = ? and t.ScheduleDate = ?
+    | "; ","; "|"; ProcessID; ScheduleDate))
+    refs: fn:Time, fn:ExecuteSQL, QueueSubJobTaskForSchedule::ProcessID#8, QueueSubJobTaskForSchedule::ScheduleDate#25
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

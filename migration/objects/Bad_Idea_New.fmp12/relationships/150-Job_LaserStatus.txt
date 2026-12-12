@@ -1,0 +1,15 @@
+# relationship 150: Job = LaserStatus
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=150]
+
+Relationship id=150
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserStatus to=1065203 base=Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=27 name=LaserStatus
+      RightField
+        Field table=LaserStatus id=6 name=StatusID

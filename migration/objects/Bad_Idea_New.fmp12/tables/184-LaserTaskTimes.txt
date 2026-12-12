@@ -1,0 +1,97 @@
+# table 184: LaserTaskTimes
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=184]
+# fields: 12
+# records: 13
+
+Field id=8 dataType=Text fieldType=Normal name=JobID
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=LaserTaskTimes (inactive):
+      | GetAsTime ( timeStop - timeStart )
+      refs: fn:GetAsTime, LaserTaskTimes::timeStop#7, LaserTaskTimes::timeStart#6
+  Validation valuelist=True type=OnlyDuringDataEntry
+    NotEmpty value=True
+    ValueList id=40 name=vlJob
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=LaserTaskTimes name=""
+  DisplayNames enable=False
+
+Field id=6 dataType=TimeStamp fieldType=Normal name=timeStart
+  AutoEnter allowEditing=True value=CreationTimeStamp
+  Validation type=OnlyDuringDataEntry
+    NotEmpty value=True
+    StrictValidation value=True
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=TimeStamp fieldType=Normal name=timeStop
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Number fieldType=Calculated name=cSheetQuantity
+  Calculation table=LaserTaskTimes:
+    | LaserQueueJob::cSheetsNeededForJob
+    refs: LaserQueueJob::cSheetsNeededForJob#18
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Number fieldType=Calculated name=cTotalTime
+  Calculation table=LaserTaskTimes:
+    | Sum (cTimeElapsed)
+    refs: fn:Sum, LaserTaskTimes::cTimeElapsed#10
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Number fieldType=Calculated name=cLaserID
+  Calculation table=LaserTaskTimes:
+    | LaserQueueJob::LaserID
+    refs: LaserQueueJob::LaserID#36
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Calculated name=cCutSheetID
+  Calculation table=LaserTaskTimes:
+    | LaserQueueJob::CutSheetID
+    refs: LaserQueueJob::CutSheetID#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Text fieldType=Calculated name=cCutSheetFileID
+  Calculation table=LaserTaskTimes:
+    | CutSheetFilesForSheets::CutSheetFileID
+    refs: CutSheetFilesForSheets::CutSheetFileID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Time fieldType=Calculated name=cTimeElapsed
+  Calculation table=LaserTaskTimes:
+    | If ( IsEmpty ( timeStop ); 0;  timeStop - timeStart )
+    refs: fn:If, fn:IsEmpty, LaserTaskTimes::timeStop#7, LaserTaskTimes::timeStart#6
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Number fieldType=Calculated name=cTimeElapsedNumber
+  Calculation table=LaserTaskTimes:
+    | GetAsNumber ( cTimeElapsed )
+    refs: fn:GetAsNumber, LaserTaskTimes::cTimeElapsed#10
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Time fieldType=Calculated name=cTimeElapsedAverage
+  Calculation table=LaserTaskTimes:
+    | If ( IsEmpty ( cTimeElapsed); 0;  cTimeElapsed / cSheetQuantity )
+    refs: fn:If, fn:IsEmpty, LaserTaskTimes::cTimeElapsed#10, LaserTaskTimes::cSheetQuantity#16
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Number fieldType=Calculated name=cTimeElapsedAverageNumber
+  Calculation table=LaserTaskTimes:
+    | GetAsNumber ( cTimeElapsedAverage )
+    refs: fn:GetAsNumber, LaserTaskTimes::cTimeElapsedAverage#20
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

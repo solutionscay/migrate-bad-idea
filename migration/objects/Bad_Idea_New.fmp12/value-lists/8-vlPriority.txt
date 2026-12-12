@@ -1,0 +1,11 @@
+# value list 8: vlPriority
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=8]
+
+ValueList id=8 name=vlPriority
+  Source value=Custom
+  CustomValues
+    Text
+      | 1
+      | 2
+      | 3

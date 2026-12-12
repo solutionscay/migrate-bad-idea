@@ -1,0 +1,36 @@
+# script 40: 20 GetLaserQueue
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=40]
+# steps: 10 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   4 // Set Field [ LaserQueueJob::gFilterStatus; "In Queue" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=21 name=gFilterStatus
+   5    Set Field [ LaserQueueJob::gFilterJobID; "" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=22 name=gFilterJobID
+   6    Set Field [ LaserQueueJob::gFilterProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=23 name=gFilterProductID
+   7    Set Field [ LaserQueueJob::gFilterShowCompleted; "" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=51 name=gFilterShowCompleted
+   8    Set Field [ LaserQueueJob::cMinProcessSequence; 1 ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=30 name=cMinProcessSequence
+   9    Set Field [ LaserSubJobQueue::ProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=LaserSubJobQueue id=7 name=ProductID
+  10    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

@@ -1,0 +1,8 @@
+# script 52: 26 ChangeTaskStartDate
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=52]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Refresh Portal [ Object Name: "LaserQueueJobSchedule"; Repetition: 1 ]
+        DisableStepCollapsed state=False

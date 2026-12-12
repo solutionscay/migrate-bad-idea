@@ -1,0 +1,18 @@
+# layout 38: JobStatus
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=38]
+# objects: 2
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=38 name=JobStatus
+  Table id=1065119 name=JobStatus
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,0,39,79
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobStatus::StatusID#7
+  Object type=Field key=15 LabelKey=0 flags=8320 bounds=21,79,39,151
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobStatus::Sequence#8

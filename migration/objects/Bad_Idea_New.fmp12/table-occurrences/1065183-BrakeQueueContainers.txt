@@ -1,0 +1,20 @@
+# table occurrence 1065183: BrakeQueueContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065183]
+# base table: Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt
+
+Table id=1065183 color=#7A7500 baseTableId=158 baseTable=BrakeContainers name=BrakeQueueContainers
+
+relationships: 1
+
+Relationship id=126
+  LeftTable cascadeCreate=False cascadeDelete=False name=BrakeQueueProfiles to=1065182 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BrakeQueueContainers to=1065183 base=Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=BrakeQueueProfiles id=6 name=BrakeProfileID
+      RightField
+        Field table=BrakeQueueContainers id=6 name=BrakeProfileID

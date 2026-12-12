@@ -1,0 +1,61 @@
+# table occurrence 1065161: SubJobTask
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065161]
+# base table: Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+
+Table id=1065161 color=#00BAFB baseTableId=176 baseTable=SubJobTask name=SubJobTask
+
+relationships: 4
+
+Relationship id=99
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobQueue to=1065152 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=SubJobTask to=1065161 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=7 name=ProductID
+      RightField
+        Field table=SubJobTask id=6 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=6 name=JobID
+      RightField
+        Field table=SubJobTask id=7 name=JobID
+
+Relationship id=100
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobTask to=1065161 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProcessID to=1065158 base=Bad_Idea_New.fmp12/tables/175-ProcessID.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobTask id=8 name=ProcessID
+      RightField
+        Field table=ProcessID id=6 name=ProcessID
+
+Relationship id=141
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobTask to=1065161 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProcessStatus to=1065194 base=Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobTask id=9 name=TaskStatusID
+      RightField
+        Field table=ProcessStatus id=6 name=StatusID
+
+Relationship id=175
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobTaskProduct to=1065221 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=SubJobTask to=1065161 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobTaskProduct id=6 name=ProductID
+      RightField
+        Field table=SubJobTask id=6 name=ProductID

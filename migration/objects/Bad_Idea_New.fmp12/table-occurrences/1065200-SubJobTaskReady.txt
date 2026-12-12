@@ -1,0 +1,30 @@
+# table occurrence 1065200: SubJobTaskReady
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065200]
+# base table: Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+
+Table id=1065200 color=#00BAFB baseTableId=176 baseTable=SubJobTask name=SubJobTaskReady
+
+relationships: 1
+
+Relationship id=158
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobQueue to=1065152 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=SubJobTaskReady to=1065200 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=14 name=gFilterReady
+      RightField
+        Field table=SubJobTaskReady id=9 name=TaskStatusID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=7 name=ProductID
+      RightField
+        Field table=SubJobTaskReady id=6 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobQueue id=6 name=JobID
+      RightField
+        Field table=SubJobTaskReady id=7 name=JobID

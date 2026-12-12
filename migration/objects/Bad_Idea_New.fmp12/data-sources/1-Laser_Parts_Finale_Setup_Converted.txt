@@ -1,0 +1,5 @@
+# data source 1: Laser Parts Finale Setup Converted
+# file: Bad Idea New.fmp12
+# source: ExternalDataSourcesCatalog/FileReference[@id=1]
+
+FileReference id=1 pathList="file:Laser Parts Finale Setup Converted" name="Laser Parts Finale Setup Converted"

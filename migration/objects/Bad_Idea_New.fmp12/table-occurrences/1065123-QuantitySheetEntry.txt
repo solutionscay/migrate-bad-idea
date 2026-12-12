@@ -1,0 +1,44 @@
+# table occurrence 1065123: QuantitySheetEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065123]
+# base table: Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+
+Table id=1065123 color=#FF2712 baseTableId=150 baseTable=ProductOnSheet name=QuantitySheetEntry
+
+relationships: 3
+
+Relationship id=53
+  LeftTable cascadeCreate=False cascadeDelete=False name=QuantitySheetEntry to=1065123 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductsOnSheetEntry to=1065124 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QuantitySheetEntry id=7 name=ProductID
+      RightField
+        Field table=ProductsOnSheetEntry id=6 name=ProductID
+
+Relationship id=56
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetEntry to=1065125 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=QuantitySheetEntry to=1065123 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetEntry id=6 name=CutSheetID
+      RightField
+        Field table=QuantitySheetEntry id=6 name=CutSheetID
+
+Relationship id=166
+  LeftTable cascadeCreate=False cascadeDelete=False name=QuantitySheetEntry to=1065123 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=CutSheetFilesForSheetEntry to=1065212 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QuantitySheetEntry id=6 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForSheetEntry id=10 name=CutSheetID

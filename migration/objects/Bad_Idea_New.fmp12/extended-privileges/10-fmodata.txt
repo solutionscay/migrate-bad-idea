@@ -1,0 +1,5 @@
+# extended privilege 10: fmodata
+# file: Bad Idea New.fmp12
+# source: ExtendedPrivilegeCatalog/ExtendedPrivilege[@id=10]
+
+ExtendedPrivilege id=10 comment="Access via OData" name=fmodata

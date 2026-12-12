@@ -1,0 +1,25 @@
+# script 39: 19 GetProcessQueueRecords
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=39]
+# steps: 6 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   4    Set Field [ QueueJob::JobStatusID; "In Progress" ]
+        DisableStepCollapsed state=False
+        Field table=QueueJob id=11 name=JobStatusID
+   5    Set Field [ QueueSubJobTask::ProcessID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJobTask id=8 name=ProcessID
+   6    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

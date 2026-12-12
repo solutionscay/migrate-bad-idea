@@ -1,0 +1,21 @@
+# script 36: 4 GetRelatedWeldQueueContainers
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=36]
+# steps: 6 (3 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ QueueProduct::gFilterWeldProfileID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueProduct id=12 name=gFilterWeldProfileID
+   2    Refresh Portal [ Object Name: "WeldQueueContainers"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   3    Refresh Portal [ Object Name: "WeldQueueProfileSpecs"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   4 // Set Field [ BrakeProfiles::gBrakeFilterProfileID; "" ]
+        DisableStepCollapsed state=False
+        Field table=BrakeProfiles id=10 name=gBrakeFilterProfileID
+   5 // Refresh Portal [ Object Name: "BrakeProfilePortal" ]
+        DisableStepCollapsed state=False
+   6 // Refresh Portal [ Object Name: "BrakeContainerPortal" ]
+        DisableStepCollapsed state=False

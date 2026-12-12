@@ -1,0 +1,63 @@
+# layout 144: QueueSubJobTaskForSchedule
+# file: Bad Idea New.fmp12
+# folder: Table Views / QueueJob
+# source: LayoutCatalog/Layout[@id=144]
+# objects: 17
+# theme: Cool
+# folder group: id=138 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=144 name=QueueSubJobTaskForSchedule
+  Table id=1065227 name=QueueSubJobTaskForSchedule
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,0,39,45
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::JobID#7
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,45,39,107
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::ProductID#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,107,39,173
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::ProcessID#8
+  Object type=Field key=6 LabelKey=0 flags=12416 bounds=21,173,39,213
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::ProcessSequence#12
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,173,39,254
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::TaskStatusID#9
+  Object type=Field key=8 LabelKey=0 flags=12416 bounds=21,294,39,333
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::StatusSequence#13
+  Object type=Field key=9 LabelKey=0 flags=12416 bounds=21,333,39,453
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::gFilterProductID#10
+  Object type=Field key=11 LabelKey=0 flags=8320 bounds=21,254,39,339
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::ScheduleDate#25
+  Object type=Field key=70 LabelKey=0 flags=8320 bounds=21,339,39,459
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJob::PartQuantity#10
+  Object type=Field key=13 LabelKey=0 flags=12416 bounds=21,658,39,778
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::gFilterScheduleDate#27
+  Object type=Field key=50 LabelKey=0 flags=8320 bounds=21,459,39,540
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cActualTime#31
+  Object type=Field key=51 LabelKey=0 flags=8320 bounds=21,540,39,605
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cAverage#33
+  Object type=Field key=52 LabelKey=0 flags=8320 bounds=21,605,39,705
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cEstimatedTime#34
+  Object type=Field key=143 LabelKey=0 flags=8320 bounds=21,705,39,825
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cEstimatedTimeAsTime#37
+  Object type=Field key=127 LabelKey=0 flags=8320 bounds=21,825,39,960
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cWorkdayMinutesSum#29
+  Object type=Field key=159 LabelKey=0 flags=8320 bounds=21,960,39,1080
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cWorkdayMinutesSumAsTime#38
+  Object type=Field key=150 LabelKey=0 flags=8320 bounds=21,1080,39,1200
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cTotalTimeSQL#36

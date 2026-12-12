@@ -1,0 +1,28 @@
+# layout 48: BrakeContainers
+# file: Bad Idea New.fmp12
+# folder: Profiles / Brake
+# source: LayoutCatalog/Layout[@id=48]
+# objects: 6
+# theme: Apex Blue
+# folder group: id=65 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=48 name=BrakeContainers
+  Table id=1065132 name=BrakeContainers
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,20,142,127
+    Text: BrakeProfileID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: BrakeContainers::BrakeProfileID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,12,178,127
+    Text: BrakeContainer
+  Object type=Field key=4 LabelKey=3 bounds=150,138,275,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: BrakeContainers::BrakeContainer#7
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=25,195,47,278
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: BrakeContainers::Step#10
+  Object type=Field key=17 LabelKey=0 flags=8320 bounds=25,278,47,524
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: BrakeContainers::Description#11

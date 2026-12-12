@@ -1,0 +1,6 @@
+# auth file 2: InboundAuthorization
+# file: Bad Idea New.fmp12
+# folder: Inbound
+# source: AuthFileCatalog/InboundAuthorization[@id=2]
+
+InboundAuthorization id=2 date="1/26/2024 10:10:01 AM" user=Admin filenames="Content Management"

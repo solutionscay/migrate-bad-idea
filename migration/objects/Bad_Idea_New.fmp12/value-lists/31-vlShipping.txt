@@ -1,0 +1,11 @@
+# value list 31: vlShipping
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=31]
+
+ValueList id=31 name=vlShipping
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=ShippingJob id=6 name=ShippingID
+  SecondaryField show=False sort=False
+    Field table=ShippingJob id=8 name=Description
+  ShowRelated value=False

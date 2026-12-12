@@ -1,0 +1,10 @@
+# script 23: 11 PopulateBrakeProfileIDContainer
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=23]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ BrakeContainers::BrakeProfileID; BrakeProfiles::gBrakeFilterProfileID ]
+        DisableStepCollapsed state=False
+        refs: BrakeProfiles::gBrakeFilterProfileID#10
+        Field table=BrakeContainers id=6 name=BrakeProfileID

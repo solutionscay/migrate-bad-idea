@@ -1,0 +1,282 @@
+# table 148: Job
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=148]
+# fields: 34
+# records: 11
+
+Field id=6 dataType=Text fieldType=Normal name=JobID
+  AutoEnter allowEditing=True
+    Serial increment=1 nextValue=1018 generate=OnCreation
+  Validation type=Always
+    StrictDataType value=Numeric
+    NotEmpty value=True
+    Unique value=True
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Number fieldType=Normal name=QuantityOrdered
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    StrictDataType value=Numeric
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=9 dataType=Text fieldType=Normal name=Customer
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=Description
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=11 dataType=Text fieldType=Normal name=JobStatusID
+  AutoEnter allowEditing=True value=ConstantData constant=True lookup=False
+    ConstantData: Entry
+    (inactive) Lookup
+      Table id=1065107 name=Job
+      Field table=JobStatus id=7 name=StatusID
+      NoMatchCopyOption value=DoNotCopy
+      CopyEmptyContent value=False
+  Validation valuelist=True type=Always
+    ValueList id=20 name=vlStatus
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Job name=""
+  DisplayNames enable=False
+
+Field id=12 dataType=Date fieldType=Normal name=DueDate
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=25 dataType=Date fieldType=Normal name=StartDate
+  AutoEnter allowEditing=True value=CreationDate
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=13 dataType=Number fieldType=Normal name=Priority
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Text fieldType=Normal name=ShippingID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Normal name=CutSheetID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=LaserStatus
+  AutoEnter allowEditing=True value=ConstantData constant=True lookup=True
+    ConstantData: Ready
+    Lookup
+      Table id=1065107 name=Job
+      Field table=LaserStatus id=6 name=StatusID
+      NoMatchCopyOption value=DoNotCopy
+      CopyEmptyContent value=False
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Text fieldType=Normal name=LaserID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    ValueList id=38 name=vlLaserAll
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Job name=""
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Normal name=LaserLockout
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Date fieldType=Normal name=LaserScheduleDate
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name=gFilterProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Normal name=gFilterJobID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=21 dataType=Text fieldType=Normal name=gFilterStatus
+  AutoEnter allowEditing=True
+  Validation valuelist=False type=Always
+    (inactive) ValueList id=20 name=vlStatus
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Job name=""
+  DisplayNames enable=False
+
+Field id=51 dataType=Text fieldType=Normal name=gFilterShowCompleted
+  AutoEnter allowEditing=True
+  Validation valuelist=False type=Always
+    (inactive) ValueList id=42 name=vlShowCompleted
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Job name=""
+  DisplayNames enable=False
+
+Field id=42 dataType=Date fieldType=Normal name=gFilterLaserJobDate
+  AutoEnter allowEditing=True
+  Validation type=Always
+    StrictDataType value=FourDigitYear
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=45 dataType=Text fieldType=Normal name=gSelectedLaser
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    ValueList id=38 name=vlLaserAll
+    StrictValidation value=True
+  Storage indexLanguage=English global=True maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Job name=""
+  DisplayNames enable=False
+
+Field id=47 dataType=Time fieldType=Calculated name=cTotalLaserTime
+  Calculation table=LaserQueueJob:
+    | Sum ( LaserTaskTimes::cTimeElapsed)
+    refs: fn:Sum, LaserTaskTimes::cTimeElapsed#10
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=34 dataType=Number fieldType=Calculated name=cLaserTimePerSheet
+  Calculation table=LaserQueueJob:
+    | CutSheetFilesForSheets::cLaserAverage
+    refs: CutSheetFilesForSheets::cLaserAverage#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=48 dataType=Time fieldType=Calculated name=cLaserTimePerSheetInTime
+  Calculation table=LaserQueueJob:
+    | CutSheetFilesForSheets::cLaserAverageTime
+    refs: CutSheetFilesForSheets::cLaserAverageTime#18
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Text fieldType=Calculated name=cCutSheetFileID
+  Calculation table=LaserQueueJob:
+    | CutSheetFilesForSheets::CutSheetFileID
+    refs: CutSheetFilesForSheets::CutSheetFileID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=31 dataType=Text fieldType=Calculated name=cMinProcessSequenceStatus
+  Calculation table=LaserQueueJob:
+    | ExecuteSQL ( "
+    | select S.StatusID from ProcessStatus s where s.sequence = (select min(T.ProcessSequence) minSeq
+    | from LaserQueueSubJobTask T, ProcessID P 
+    | where T.JobID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused') and T.ProcessID = P.ProcessID
+    | group by T.JobID)
+    | "; ","; "|"; JobID )
+    refs: fn:ExecuteSQL, LaserQueueJob::JobID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Calculated name=cMinProcessSequence
+  Calculation table=LaserQueueJob:
+    | ExecuteSQL ( "
+    | select min(T.ProcessSequence) minSeq
+    | from LaserQueueSubJobTask T, ProcessID P 
+    | where T.JobID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused') and T.ProcessID = P.ProcessID
+    | group by T.JobID
+    | "; ","; "|"; JobID )
+    refs: fn:ExecuteSQL, LaserQueueJob::JobID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Text fieldType=Calculated name=cMinProcessID
+  Calculation table=LaserQueueJob:
+    | ExecuteSQL ( "
+    | select PR.ProcessID from ProcessID PR where PR.Sequence = (select min(T.ProcessSequence) minSeq
+    | from LaserQueueSubJobTask T, ProcessID P 
+    | where T.JobID = ? and T.TaskStatusID IN ('Ready', 'In Work', 'Paused') and T.ProcessID = P.ProcessID
+    | group by T.JobID)
+    | "; ","; "|"; JobID )
+    refs: fn:ExecuteSQL, LaserQueueJob::JobID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Number fieldType=Calculated name=cSheetsWithThisPart
+  Calculation table=Job:
+    | If ( IsEmpty ( Count ( ProductOnSheet::CutSheetID ) ) ; 0 ; Count ( ProductOnSheet::CutSheetID ) )
+    refs: fn:If, fn:IsEmpty, fn:Count, ProductOnSheet::CutSheetID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Calculated name=cSheetsNeededForJob
+  Calculation table=Job:
+    | Ceiling(QuantityOrdered / QuantityPerSheet::Quantity)
+    refs: fn:Ceiling, Job::QuantityOrdered#8, QuantityPerSheet::Quantity#8
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=Number fieldType=Calculated name=cWorkdayMinutesSum
+  Calculation table=LaserQueueJobSchedule:
+    | Sum ( LaserQueueJobSchedule::cTotalEstimatedJobTimeNumber)
+    refs: fn:Sum, LaserQueueJobSchedule::cTotalEstimatedJobTimeNumber#50
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Time fieldType=Calculated name=cTotalEstimatedJobTime
+  Calculation table=LaserQueueJobSchedule:
+    | cSheetsNeededForJob * cLaserTimePerSheet
+    refs: LaserQueueJobSchedule::cSheetsNeededForJob#18, LaserQueueJobSchedule::cLaserTimePerSheet#34
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=50 dataType=Number fieldType=Calculated name=cTotalEstimatedJobTimeNumber
+  Calculation table=LaserQueueJobSchedule:
+    | cSheetsNeededForJob * cLaserTimePerSheet
+    refs: LaserQueueJobSchedule::cSheetsNeededForJob#18, LaserQueueJobSchedule::cLaserTimePerSheet#34
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=52 dataType=Time fieldType=Calculated name=cTotalTimeSQL
+  Calculation table=LaserQueueJobSchedule:
+    | Time(0;0;ExecuteSQL ( "
+    | select sum(T.cTotalEstimatedJobTimeNumber)
+    | from Job T 
+    | where T.LaserID = ? and T.LaserScheduleDate = ?
+    | "; ","; "|"; LaserID; gFilterLaserJobDate))
+    refs: fn:Time, fn:ExecuteSQL, LaserQueueJobSchedule::LaserID#36, LaserQueueJobSchedule::gFilterLaserJobDate#42
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

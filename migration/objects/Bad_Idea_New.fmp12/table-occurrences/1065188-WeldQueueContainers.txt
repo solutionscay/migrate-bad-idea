@@ -1,0 +1,20 @@
+# table occurrence 1065188: WeldQueueContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065188]
+# base table: Bad_Idea_New.fmp12/tables/165-WeldContainers.txt
+
+Table id=1065188 color=#787878 baseTableId=165 baseTable=WeldContainers name=WeldQueueContainers
+
+relationships: 1
+
+Relationship id=133
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfiles to=1065190 base=Bad_Idea_New.fmp12/tables/160-WeldProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=WeldQueueContainers to=1065188 base=Bad_Idea_New.fmp12/tables/165-WeldContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldQueueProfiles id=7 name=WeldProfileID
+      RightField
+        Field table=WeldQueueContainers id=6 name=WeldProfileID

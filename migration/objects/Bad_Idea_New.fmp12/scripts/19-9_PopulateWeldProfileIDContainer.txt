@@ -1,0 +1,10 @@
+# script 19: 9 PopulateWeldProfileIDContainer
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=19]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ WeldContainers::WeldProfileID; ProductEntry::gFilterWeldProfileID ]
+        DisableStepCollapsed state=False
+        refs: ProductEntry::gFilterWeldProfileID#12
+        Field table=WeldContainers id=6 name=WeldProfileID

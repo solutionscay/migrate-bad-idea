@@ -1,0 +1,44 @@
+# table occurrence 1065134: WeldProfilesForProduct
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065134]
+# base table: Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+
+Table id=1065134 color=#787878 baseTableId=171 baseTable=WeldProfilesForProduct name=WeldProfilesForProduct
+
+relationships: 3
+
+Relationship id=65
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=6 name=ProductID
+      RightField
+        Field table=WeldProfilesForProduct id=6 name=ProductID
+
+Relationship id=75
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfiles to=1065137 base=Bad_Idea_New.fmp12/tables/160-WeldProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldProfiles id=7 name=WeldProfileID
+
+Relationship id=86
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfileSpecs to=1065144 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldProfileSpecs id=6 name=WeldProfileID

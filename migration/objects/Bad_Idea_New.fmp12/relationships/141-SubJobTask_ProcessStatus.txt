@@ -1,0 +1,15 @@
+# relationship 141: SubJobTask = ProcessStatus
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=141]
+
+Relationship id=141
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJobTask to=1065161 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProcessStatus to=1065194 base=Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJobTask id=9 name=TaskStatusID
+      RightField
+        Field table=ProcessStatus id=6 name=StatusID

@@ -1,0 +1,32 @@
+# table occurrence 1065227: QueueSubJobTaskForSchedule
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065227]
+# base table: Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+
+Table id=1065227 color=#00BAFB baseTableId=176 baseTable=SubJobTask name=QueueSubJobTaskForSchedule
+
+relationships: 2
+
+Relationship id=183
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueSubJobTask to=1065163 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueSubJobTaskForSchedule to=1065227 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueSubJobTask id=27 name=gFilterScheduleDate
+      RightField
+        Field table=QueueSubJobTaskForSchedule id=25 name=ScheduleDate
+
+Relationship id=184
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueSubJobTaskForSchedule to=1065227 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueJobForSchedule to=1065228 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueSubJobTaskForSchedule id=7 name=JobID
+      RightField
+        Field table=QueueJobForSchedule id=6 name=JobID

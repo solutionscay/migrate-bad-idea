@@ -1,0 +1,20 @@
+# table occurrence 1065136: FinishingContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065136]
+# base table: Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt
+
+Table id=1065136 color=#340047 baseTableId=162 baseTable=FinishingContainers name=FinishingContainers
+
+relationships: 1
+
+Relationship id=70
+  LeftTable cascadeCreate=True cascadeDelete=False name=FinishingContainers to=1065136 base=Bad_Idea_New.fmp12/tables/162-FinishingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=FinishingContainers id=6 name=ProductID
+      RightField
+        Field table=ProductEntry id=6 name=ProductID

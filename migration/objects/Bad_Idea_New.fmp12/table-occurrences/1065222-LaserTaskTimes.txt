@@ -1,0 +1,20 @@
+# table occurrence 1065222: LaserTaskTimes
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065222]
+# base table: Bad_Idea_New.fmp12/tables/184-LaserTaskTimes.txt
+
+Table id=1065222 color=#787878 baseTableId=184 baseTable=LaserTaskTimes name=LaserTaskTimes
+
+relationships: 1
+
+Relationship id=176
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserQueueJob to=1065174 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserTaskTimes to=1065222 base=Bad_Idea_New.fmp12/tables/184-LaserTaskTimes.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJob id=6 name=JobID
+      RightField
+        Field table=LaserTaskTimes id=8 name=JobID

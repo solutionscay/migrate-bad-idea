@@ -1,0 +1,15 @@
+# relationship 125: QueueProduct = BrakeQueueProfiles
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=125]
+
+Relationship id=125
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BrakeQueueProfiles to=1065182 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=42 name=BrakeProfileID
+      RightField
+        Field table=BrakeQueueProfiles id=6 name=BrakeProfileID

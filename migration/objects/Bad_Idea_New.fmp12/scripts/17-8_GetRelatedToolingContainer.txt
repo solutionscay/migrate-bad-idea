@@ -1,0 +1,12 @@
+# script 17: 8 GetRelatedToolingContainer
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=17]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ TapToolingDetail::gFilterTapToolingID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=TapToolingDetail id=9 name=gFilterTapToolingID
+   2    Refresh Portal [ Object Name: "TapToolingContainers"; Repetition: 1 ]
+        DisableStepCollapsed state=False

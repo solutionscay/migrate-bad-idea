@@ -1,0 +1,70 @@
+# table 182: CutSheetFilesForSheets
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=182]
+# fields: 7
+# records: 6
+
+Field id=6 dataType=Text fieldType=Normal name=LaserID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    NotEmpty value=True
+    ValueList id=38 name=vlLaserAll
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=CutSheetFilesForSheets name=""
+  DisplayNames enable=False
+
+Field id=10 dataType=Text fieldType=Normal name=CutSheetID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=Always
+    NotEmpty value=True
+    ValueList id=24 name=vlCutSheetDropDownJobAll
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=CutSheetFilesForSheets name=""
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=CutSheetFileID
+  AutoEnter allowEditing=True
+  Validation type=Always
+    NotEmpty value=True
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=14 dataType=Number fieldType=Calculated name=cLaserSum
+  Calculation table=CutSheetFilesForSheets:
+    | ExecuteSQL ( "
+    | select sum(L.ctimeElapsedNumber) from LaserTaskTimes L
+    | where L.cCutSheetID = ? and L.cCutSheetFileID = ?
+    | "; ","; "|"; CutSheetID; CutSheetFileID )
+    refs: fn:ExecuteSQL, CutSheetFilesForSheets::CutSheetID#10, CutSheetFilesForSheets::CutSheetFileID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=16 dataType=Time fieldType=Calculated name=cLaserSumTime
+  Calculation table=CutSheetFilesForSheets:
+    | Time ( 0; 0; cLaserSum)
+    refs: fn:Time, CutSheetFilesForSheets::cLaserSum#14
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Number fieldType=Calculated name=cLaserAverage
+  Calculation table=CutSheetFilesForSheets:
+    | ExecuteSQL ( "
+    | select avg(L.ctimeElapsedNumber) from LaserTaskTimes L
+    | where L.cCutSheetID = ? and L.cCutSheetFileID = ?
+    | "; ","; "|"; CutSheetID; CutSheetFileID )
+    refs: fn:ExecuteSQL, CutSheetFilesForSheets::CutSheetID#10, CutSheetFilesForSheets::CutSheetFileID#7
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Time fieldType=Calculated name=cLaserAverageTime
+  Calculation table=CutSheetFilesForSheets:
+    | Time ( 0; 0; cLaserAverage)
+    refs: fn:Time, CutSheetFilesForSheets::cLaserAverage#17
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

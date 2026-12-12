@@ -1,0 +1,21 @@
+# file 0: options
+# file: Bad Idea New.fmp12
+# source: Options
+# host: (omitted)
+# ddr: FileMaker 26.1.2 12/9/2026
+
+Options
+  Encryption type=0
+  OnOpen
+    MinimumAllowedVersion name=12.0 id=1208
+    Account name=Admin
+    Layout id=75 name="Master Job Queue"
+    AllowKeychainAccessToSavePassword state=True
+    RequireIOSPasscode state=False
+    ShowSignInFields state=False
+    HideAllToolbars state=False
+  WindowTriggers
+    OnFirstWindowOpen
+      Script id=30 name=ScreenSetup
+  DefaultCustomMenuSet
+    CustomMenuSet id=1 name="[Standard FileMaker Menus]"

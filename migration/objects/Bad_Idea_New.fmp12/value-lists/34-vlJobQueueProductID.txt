@@ -1,0 +1,12 @@
+# value list 34: vlJobQueueProductID
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=34]
+
+ValueList id=34 name=vlJobQueueProductID
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=SubJobProduct id=6 name=ProductID
+  SecondaryField show=False sort=False
+    Field table=SubJobProduct id=7 name=Description
+  ShowRelated value=True
+    Table id=1065153 name=JobQueue

@@ -1,0 +1,234 @@
+# table 149: Product
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=149]
+# fields: 27
+# records: 169
+
+Field id=6 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation valuelist=False type=OnlyDuringDataEntry
+    Unique value=True
+    (inactive) ValueList id=17 name="" ref=missing
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Product name=""
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=Description
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=35 dataType=Text fieldType=Normal name=Customer
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=20 dataType=Number fieldType=Normal name=UnitPrice
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Number fieldType=Normal name=UnitCost
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=24 dataType=Binary fieldType=Normal name=image
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+
+Field id=18 dataType=Number fieldType=Normal name=TapTime
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=17 dataType=Text fieldType=Normal name=FinishingStatus
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=19 dataType=Text fieldType=Normal name=FinishingNotes
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=42 dataType=Text fieldType=Normal name=BrakeProfileID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=30 dataType=Text fieldType=Normal name=gFilterSheet
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=12 dataType=Text fieldType=Normal name=gFilterWeldProfileID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=22 dataType=Text fieldType=Normal name=gFilterProduct
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=23 dataType=Text fieldType=Normal name=gFilterDescription
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+
+Field id=32 dataType=Text fieldType=Normal name=chkSubProcesses
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=41 dataType=Text fieldType=Calculated name=chkLaser
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Laser")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=36 dataType=Text fieldType=Calculated name=chkBrake
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Brake")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=37 dataType=Text fieldType=Calculated name=chkWeld
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Weld")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=38 dataType=Text fieldType=Calculated name=chkBlast
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Blast")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=39 dataType=Text fieldType=Calculated name=chkTap
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Tap")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=40 dataType=Text fieldType=Calculated name=chkFinishing
+  Calculation table=JobProduct:
+    | FilterValues ( chkSubProcesses; "Finishing")
+    refs: fn:FilterValues, JobProduct::chkSubProcesses#32
+  Storage storeCalculationResults=True autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=43 dataType=Text fieldType=Normal name=BlastProfileID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=44 dataType=Time fieldType=Calculated name=cAvgBrake
+  Calculation table=QueueProduct:
+    | Round(
+    | (ExecuteSQL ( "select sum(cTimeElapsed) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Brake"; ProductID))
+    | /
+    | (ExecuteSQL ( "select sum(Quantity) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Brake"; ProductID))
+    | ;0)
+    refs: fn:Round, fn:ExecuteSQL, QueueProduct::ProductID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=46 dataType=Time fieldType=Calculated name=cAvgWeld
+  Calculation table=QueueProduct:
+    | Round(
+    | (ExecuteSQL ( "select sum(cTimeElapsed) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Weld"; ProductID))
+    | /
+    | (ExecuteSQL ( "select sum(Quantity) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Weld"; ProductID))
+    | ;0)
+    refs: fn:Round, fn:ExecuteSQL, QueueProduct::ProductID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=47 dataType=Time fieldType=Calculated name=cAvgBlast
+  Calculation table=QueueProduct:
+    | Round(
+    | (ExecuteSQL ( "select sum(cTimeElapsed) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Blast"; ProductID))
+    | /
+    | (ExecuteSQL ( "select sum(Quantity) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Blast"; ProductID))
+    | ;0)
+    refs: fn:Round, fn:ExecuteSQL, QueueProduct::ProductID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=48 dataType=Time fieldType=Calculated name=cAvgTap
+  Calculation table=QueueProduct:
+    | Round(
+    | (ExecuteSQL ( "select sum(cTimeElapsed) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Tap"; ProductID))
+    | /
+    | (ExecuteSQL ( "select sum(Quantity) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Tap"; ProductID))
+    | ;0)
+    refs: fn:Round, fn:ExecuteSQL, QueueProduct::ProductID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=49 dataType=Time fieldType=Calculated name=cAvgFinishing
+  Calculation table=QueueProduct:
+    | Round(
+    | (ExecuteSQL ( "select sum(cTimeElapsed) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Finishing"; ProductID))
+    | /
+    | (ExecuteSQL ( "select sum(Quantity) 
+    | from TaskTimes 
+    | where ProcessID = ? and ProductID = ?
+    | "; ","; "|"; "Finishing"; ProductID))
+    | ;0)
+    refs: fn:Round, fn:ExecuteSQL, QueueProduct::ProductID#6
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

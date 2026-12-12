@@ -1,0 +1,352 @@
+# layout 44: CutSheet Entry
+# file: Bad Idea New.fmp12
+# source: LayoutCatalog/Layout[@id=44]
+# objects: 63
+# theme: Cool
+
+Layout width=1900 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=44 name="CutSheet Entry"
+  Table id=1065125 name=CutSheetEntry
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  ScriptTriggers
+    Trigger event=OnLayoutEnter id=101 triggerFlags=1(browse)
+      Script id=80 name="34 GetCutSheetList"
+      TriggerText: "34 GetCutSheetList"
+  Object type=Rect key=215 LabelKey=0 bounds=743,17,958,605
+  Object type=Text key=216 LabelKey=0 bounds=748,495,774,595
+    Text: "Laser Detail"
+  Object type=Rect key=213 LabelKey=0 bounds=388,17,726,605
+  Object type=Text key=214 LabelKey=0 bounds=393,507,419,595
+    Text: "Part Detail"
+  Object type=Rect key=209 LabelKey=0 bounds=230,624,958,1885
+  Object type=Text key=210 LabelKey=0 bounds=235,1746,261,1881
+    Text: "Cut Sheet Detail"
+  Object type=Button key=57 LabelKey=0 flags=8 bounds=6,53,45,181
+    Text flags=2: "Master Job Queue"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Master Job Queue” (JobQueue) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=75 name="Master Job Queue"
+  Object type=Button key=58 LabelKey=0 flags=8 bounds=6,206,45,334
+    Text flags=2: "Job Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Job Entry” (Job) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=33 name="Job Entry"
+  Object type=ButtonBar key=59 LabelKey=0 flags=8 bounds=6,445,45,907
+    ButtonBarObj segmentKey=0
+      Object type=Button key=60 LabelKey=0 bounds=7,446,44,523
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Laser Scheduling” (LaserQueueJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=117 name="Laser Scheduling"
+        LabelCalc
+          Calculation:
+            | "Laser"
+      Object type=Button key=61 LabelKey=0 bounds=7,523,44,599
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Brake Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=128 name="Brake Scheduling"
+        LabelCalc
+          Calculation:
+            | "Brake"
+      Object type=Button key=62 LabelKey=0 bounds=7,599,44,676
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Weld Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=158 name="Weld Scheduling"
+        LabelCalc
+          Calculation:
+            | "Weld"
+      Object type=Button key=63 LabelKey=0 bounds=7,676,44,753
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Blast Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=159 name="Blast Scheduling"
+        LabelCalc
+          Calculation:
+            | "Blast"
+      Object type=Button key=64 LabelKey=0 bounds=7,753,44,829
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Tap Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=161 name="Tap Scheduling"
+        LabelCalc
+          Calculation:
+            | "Tap"
+      Object type=Button key=65 LabelKey=0 bounds=7,829,44,906
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=160 name="Finishing Scheduling"
+        LabelCalc
+          Calculation:
+            | "Finishing"
+  Object type=Text key=66 LabelKey=0 bounds=16,359,35,438
+    Text style="• Navigation Part Text": Scheduling
+  Object type=ButtonBar key=67 LabelKey=0 flags=8 bounds=6,1009,45,1471
+    ButtonBarObj segmentKey=0
+      Object type=Button key=68 LabelKey=0 bounds=7,1010,44,1087
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Laser Queue” (LaserQueueJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=87 name="Laser Queue"
+        LabelCalc
+          Calculation:
+            | "Laser"
+      Object type=Button key=69 LabelKey=0 bounds=7,1087,44,1163
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Brake Queue” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=133 name="Brake Queue"
+        LabelCalc
+          Calculation:
+            | "Brake"
+      Object type=Button key=70 LabelKey=0 bounds=7,1163,44,1240
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Weld Queue” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=146 name="Weld Queue"
+        LabelCalc
+          Calculation:
+            | "Weld"
+      Object type=Button key=71 LabelKey=0 bounds=7,1240,44,1317
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Blast Queue” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=155 name="Blast Queue"
+        LabelCalc
+          Calculation:
+            | "Blast"
+      Object type=Button key=72 LabelKey=0 bounds=7,1317,44,1394
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Tap Queue” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=156 name="Tap Queue"
+        LabelCalc
+          Calculation:
+            | "Tap"
+      Object type=Button key=73 LabelKey=0 bounds=7,1394,44,1470
+        Text flags=2
+        ButtonObj buttonFlags=2 iconSize=10 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=160 name="Finishing Scheduling"
+        LabelCalc
+          Calculation:
+            | "Finishing"
+  Object type=Text key=74 LabelKey=0 bounds=16,923,34,1002
+    Text flags=2 style="• Navigation Part Text": Queues
+  Object type=Button key=76 LabelKey=0 flags=8 bounds=6,1589,44,1717
+    Text flags=2: "Cut Sheet Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “CutSheet Entry” (CutSheetEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=44 name="CutSheet Entry"
+  Object type=Button key=79 LabelKey=0 flags=8 bounds=6,1724,44,1852
+    Text flags=2: "Part Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Parts Entry” (ProductEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Parts Entry"
+  Object type=Graphic key=89 LabelKey=0 bounds=85,1767,167,1887
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Bad Idea Logo.png"
+  Object type=GroupButton key=217 LabelKey=0 bounds=66,10,194,1156
+    GroupButtonObj numOfObjs=11
+      Object type=Field key=83 LabelKey=0 flags=8 bounds=116,445,139,645
+        ScriptTriggers
+          Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+            Script id=10 name=FilterCutSheet
+            TriggerText: "FilterCutSheet"
+        FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: CutSheetEntry::gFilterCutSheetID#13
+      Object type=Field key=84 LabelKey=0 flags=8 bounds=144,445,167,645
+        ScriptTriggers
+          Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+            Script id=10 name=FilterCutSheet
+            TriggerText: "FilterCutSheet"
+        FieldObj numOfReps=1 flags=2096 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: CutSheetEntry::gFilterDescription#14
+          ValueList: vlProductID#6
+      Object type=Text key=85 LabelKey=0 bounds=119,352,137,435
+        Text style="• Header Text": "Cut Sheet ID"
+      Object type=Text key=86 LabelKey=0 bounds=147,363,165,437
+        Text style="• Header Text": Description
+      Object type=Text key=87 LabelKey=0 bounds=68,10,187,382
+        Text flags=2 style="• Header Text"
+          | Cut Sheet
+          | Entry
+      Object type=Button key=90 LabelKey=0 flags=8 bounds=88,581,111,645
+        Text flags=2: Reset
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=1 name="Perform Script"
+            StepText: Perform Script [ “34 GetCutSheetList” ]
+            DisableStepCollapsed state=False
+            CurrentScript value=Pause
+            Script id=80 name="34 GetCutSheetList"
+      Object type=Portal key=94 LabelKey=0 bounds=88,660,194,1156
+        PortalObj portalFlags=21 numOfRows=4 initialRow=1
+          TableAliasKey: CutSheetEntry
+          FieldList
+            Field table=CutSheetEntry id=6 name=CutSheetID
+            Field table=CutSheetEntry id=8 name=Description
+          Object type=Field key=167 LabelKey=0 flags=8 bounds=91,670,114,902
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: CutSheetEntry::CutSheetID#6
+          Object type=Field key=168 LabelKey=0 flags=8 bounds=91,902,114,1134
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: CutSheetEntry::Description#8
+      Object type=Text key=166 LabelKey=0 bounds=174,365,192,434
+        Text style="• Header Text": "Product ID"
+      Object type=GroupButton key=171 LabelKey=0 flags=8 bounds=66,670,85,760
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; CutSheetEntry::CutSheetID ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=CutSheetEntry id=6 name=CutSheetID
+          Object type=Text key=172 LabelKey=0 bounds=66,670,85,760
+            Text flags=2 style="• Header Text": "Cut Sheet ID"
+      Object type=GroupButton key=173 LabelKey=0 flags=8 bounds=66,902,85,1078
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; CutSheetEntry::Description ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=CutSheetEntry id=8 name=Description
+          Object type=Text key=174 LabelKey=0 bounds=66,902,85,1078
+            Text flags=2 style="• Header Text": Description
+      Object type=Field key=175 LabelKey=0 flags=8 bounds=170,446,193,645
+        ScriptTriggers
+          Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+            Script id=10 name=FilterCutSheet
+            TriggerText: "FilterCutSheet"
+        FieldObj numOfReps=1 flags=527392 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+          Field: CutSheetEntry::gFilterProduct#18
+          ValueList: vlProductID#6
+  Object type=Field key=191 LabelKey=0 flags=8 bounds=263,635,947,1874
+    FieldObj numOfReps=1 flags=1048630 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: CutSheetEntry::Image#12
+  Object type=Rect key=177 LabelKey=0 bounds=230,17,372,605
+  Object type=Text key=180 LabelKey=0 bounds=235,460,261,595
+    Text: "Cut Sheet Detail"
+  Object type=Field key=13 LabelKey=14 bounds=315,152,338,572
+    FieldObj numOfReps=1 flags=525344 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: CutSheetEntry::MaterialID#9
+      ValueList: vlMaterial#21
+  Object type=Text key=14 LabelKey=0 bounds=319,73,338,144
+    Text: "Material ID"
+  Object type=Field key=15 LabelKey=16 bounds=340,152,363,572
+    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Material::Description#7
+  Object type=Text key=16 LabelKey=0 bounds=344,70,363,144
+    Text: Description
+  Object type=Portal key=25 LabelKey=0 bounds=429,152,701,572
+    PortalObj portalFlags=21 numOfRows=10 initialRow=1
+      TableAliasKey: QuantitySheetEntry
+      FieldList
+        Field table=QuantitySheetEntry id=7 name=ProductID
+        Field table=QuantitySheetEntry id=8 name=Quantity
+        Field table=ProductsOnSheetEntry id=7 name=Description
+      Object type=Field key=27 LabelKey=0 bounds=432,195,455,337
+        FieldObj numOfReps=1 flags=1704992 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: QuantitySheetEntry::ProductID#7
+          ValueList: vlProductID#6
+          PlaceholderText findMode=True
+            Calculation:
+              | "Add Product To Cut Sheet"
+      Object type=Field key=28 LabelKey=0 bounds=432,157,455,190
+        FieldObj numOfReps=1 flags=131104 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QuantitySheetEntry::Quantity#8
+          PlaceholderText findMode=True
+            Calculation:
+              | "Qty"
+      Object type=Field key=30 LabelKey=0 bounds=432,342,455,546
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: ProductsOnSheetEntry::Description#7
+  Object type=Text key=37 LabelKey=0 bounds=436,44,454,144
+    Text: "Parts On Sheet"
+  Object type=Portal key=52 LabelKey=0 bounds=781,152,843,572
+    PortalObj portalFlags=148 numOfRows=2 initialRow=1
+      TableAliasKey: CutSheetFilesForSheetEntry
+      FieldList
+        Field table=CutSheetFilesForSheetEntry id=6 name=LaserID
+        Field table=CutSheetFilesForSheetEntry id=7 name=CutSheetFileID
+      FilterCalc enable=True
+        Calculation:
+          | CutSheetFilesForSheetEntry::CutSheetID = CutSheetEntry::CutSheetID
+          refs: CutSheetFilesForSheetEntry::CutSheetID#10, CutSheetEntry::CutSheetID#6
+      Object type=Field key=53 LabelKey=0 bounds=786,157,809,308
+        FieldObj numOfReps=1 flags=1048608 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: CutSheetFilesForSheetEntry::LaserID#6
+          ValueList: vlLaserAll#38
+      Object type=Field key=54 LabelKey=0 bounds=786,315,809,567
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: CutSheetFilesForSheetEntry::CutSheetFileID#7
+  Object type=Text key=55 LabelKey=0 bounds=790,105,808,144
+    Text: Laser
+  Object type=Field key=187 LabelKey=188 bounds=263,152,287,572
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=50 name="24 RefreshLaser"
+        TriggerText: "24 RefreshLaser"
+    FieldObj numOfReps=1 flags=34 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: CutSheetEntry::CutSheetID#6
+      ValueList: vlCutSheetDropDownJobforJob#30
+  Object type=Text key=188 LabelKey=0 flags=8 bounds=267,27,285,144
+    Text flags=2: "Cut Sheet Variant"
+  Object type=Field key=197 LabelKey=198 bounds=289,152,313,572
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=50 name="24 RefreshLaser"
+        TriggerText: "24 RefreshLaser"
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: CutSheetEntry::Description#8
+      ValueList: vlCutSheetDropDownJobforJob#30
+  Object type=Text key=198 LabelKey=0 flags=8 bounds=293,71,311,144
+    Text flags=2: Description

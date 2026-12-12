@@ -1,0 +1,15 @@
+# relationship 135: TapToolingQueueDetail = TapToolingQueueContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=135]
+
+Relationship id=135
+  LeftTable cascadeCreate=False cascadeDelete=False name=TapToolingQueueDetail to=1065191 base=Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=TapToolingQueueContainers to=1065192 base=Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TapToolingQueueDetail id=6 name=TapToolingID
+      RightField
+        Field table=TapToolingQueueContainers id=6 name=TapToolingID

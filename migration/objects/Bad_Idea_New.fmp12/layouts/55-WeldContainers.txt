@@ -1,0 +1,22 @@
+# layout 55: WeldContainers
+# file: Bad Idea New.fmp12
+# folder: Profiles / Weld
+# source: LayoutCatalog/Layout[@id=55]
+# objects: 4
+# theme: Apex Blue
+# folder group: id=67 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=55 name=WeldContainers
+  Table id=1065139 name=WeldContainers
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,26,142,127
+    Text: WeldProfileID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldContainers::WeldProfileID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,79,178,127
+    Text: Image
+  Object type=Field key=4 LabelKey=3 bounds=150,138,275,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: WeldContainers::Image#7

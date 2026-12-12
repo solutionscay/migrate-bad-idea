@@ -1,0 +1,12 @@
+# value list 30: vlCutSheetDropDownJobforJob
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=30]
+
+ValueList id=30 name=vlCutSheetDropDownJobforJob
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=CutSheetReference id=6 name=CutSheetID
+  SecondaryField show=False sort=False
+    Field table=CutSheetReference id=8 name=Description
+  ShowRelated value=True
+    Table id=1065107 name=Job

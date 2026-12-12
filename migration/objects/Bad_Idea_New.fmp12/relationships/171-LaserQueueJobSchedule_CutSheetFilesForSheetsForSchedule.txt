@@ -1,0 +1,25 @@
+# relationship 171: LaserQueueJobSchedule = CutSheetFilesForSheetsForSchedule
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=171]
+
+Relationship id=171
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserQueueJobSchedule to=1065217 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetFilesForSheetsForSchedule to=1065218 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJobSchedule id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForSheetsForSchedule id=10 name=CutSheetID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJobSchedule id=36 name=LaserID
+      RightField
+        Field table=CutSheetFilesForSheetsForSchedule id=6 name=LaserID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJobSchedule id=38 name=cCutSheetFileID
+      RightField
+        Field table=CutSheetFilesForSheetsForSchedule id=7 name=CutSheetFileID

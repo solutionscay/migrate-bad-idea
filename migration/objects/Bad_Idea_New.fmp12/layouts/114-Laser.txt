@@ -1,0 +1,20 @@
+# layout 114: Laser
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=114]
+# objects: 3
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=114 name=Laser
+  Table id=1065210 name=Laser
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=48,64,66,127
+    Text: JobInWork
+  Object type=Field key=2 LabelKey=1 bounds=44,138,66,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Laser::JobInWork#7
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,0,39,75
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Laser::LaserID#6

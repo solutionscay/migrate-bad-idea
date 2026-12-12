@@ -1,0 +1,14 @@
+# value list 39: vlLaserAvailable
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=39]
+
+ValueList id=39 name=vlLaserAvailable
+  Source value=Field
+  CustomValues
+    Text
+      | Ventis 1
+      | Ventis 2
+  PrimaryField show=True sort=True
+    Field table=CutSheetFilesForJobs id=6 name=LaserID
+  ShowRelated value=True
+    Table id=1065107 name=Job

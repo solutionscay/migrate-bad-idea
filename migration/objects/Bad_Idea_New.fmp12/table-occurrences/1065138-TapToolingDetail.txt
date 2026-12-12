@@ -1,0 +1,32 @@
+# table occurrence 1065138: TapToolingDetail
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065138]
+# base table: Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt
+
+Table id=1065138 color=#787878 baseTableId=164 baseTable=TapToolingDetail name=TapToolingDetail
+
+relationships: 2
+
+Relationship id=69
+  LeftTable cascadeCreate=False cascadeDelete=False name=TapToolingForProduct to=1065135 base=Bad_Idea_New.fmp12/tables/161-TapToolingProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=True name=TapToolingDetail to=1065138 base=Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TapToolingForProduct id=7 name=TapToolingID
+      RightField
+        Field table=TapToolingDetail id=6 name=TapToolingID
+
+Relationship id=80
+  LeftTable cascadeCreate=False cascadeDelete=False name=TapToolingDetail to=1065138 base=Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=TapToolingContainers to=1065147 base=Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TapToolingDetail id=6 name=TapToolingID
+      RightField
+        Field table=TapToolingContainers id=6 name=TapToolingID

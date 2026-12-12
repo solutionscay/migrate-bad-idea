@@ -1,0 +1,60 @@
+# script 9: FilterParts
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=9]
+# steps: 15 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $FilterByDescription; Value:ProductEntry::gFilterDescription ]
+        DisableStepCollapsed state=False
+        Value
+          refs: ProductEntry::gFilterDescription#23
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByDescription
+   3    Set Variable [ $FilterByProductID; Value:ProductEntry::gFilterProduct ]
+        DisableStepCollapsed state=False
+        Value
+          refs: ProductEntry::gFilterProduct#22
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByProductID
+   4    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   5    If [ $FilterByDescription = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Set Field [ ProductEntry::Description;  "*" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=7 name=Description
+   7    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Set Field [ ProductEntry::Description; "*" & $FilterByDescription & "*" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=7 name=Description
+   9    End If
+        DisableStepCollapsed state=False
+  10    If [ $FilterByProductID = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  11    Set Field [ ProductEntry::ProductID;  "*" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=6 name=ProductID
+  12    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Set Field [ ProductEntry::ProductID; "*" & $FilterByProductID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=6 name=ProductID
+  14    End If
+        DisableStepCollapsed state=False
+  15    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

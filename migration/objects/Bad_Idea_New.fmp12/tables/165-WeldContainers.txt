@@ -1,0 +1,18 @@
+# table 165: WeldContainers
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=165]
+# fields: 2
+# records: 6
+
+Field id=6 dataType=Text fieldType=Normal name=WeldProfileID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Binary fieldType=Normal name=Image
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+

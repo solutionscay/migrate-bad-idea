@@ -1,0 +1,5 @@
+# data source 2: Content Management
+# file: Bad Idea New.fmp12
+# source: ExternalDataSourcesCatalog/FileReference[@id=2]
+
+FileReference id=2 pathList="file:Content Management" name="Content Management"

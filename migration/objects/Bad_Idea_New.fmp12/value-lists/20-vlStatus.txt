@@ -1,0 +1,9 @@
+# value list 20: vlStatus
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=20]
+
+ValueList id=20 name=vlStatus
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=JobStatus id=7 name=StatusID
+  ShowRelated value=False

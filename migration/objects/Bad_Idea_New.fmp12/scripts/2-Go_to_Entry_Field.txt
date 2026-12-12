@@ -1,0 +1,14 @@
+# script 2: Go to Entry Field
+# file: Bad Idea New.fmp12
+# folder: Content Management
+# source: ScriptCatalog/Script[@id=2]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+
+   1    Go to Object [ Object Name: Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        ObjectName
+          refs: fn:Get, fn:ScriptParameter
+   2    Select All
+        DisableStepCollapsed state=False

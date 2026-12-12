@@ -1,0 +1,32 @@
+# table occurrence 1065142: BrakeProfiles
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065142]
+# base table: Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+
+Table id=1065142 color=#471400 baseTableId=167 baseTable=BrakeProfiles name=BrakeProfiles
+
+relationships: 2
+
+Relationship id=116
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductEntry to=1065127 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=BrakeProfiles to=1065142 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductEntry id=42 name=BrakeProfileID
+      RightField
+        Field table=BrakeProfiles id=6 name=BrakeProfileID
+
+Relationship id=117
+  LeftTable cascadeCreate=False cascadeDelete=False name=BrakeProfiles to=1065142 base=Bad_Idea_New.fmp12/tables/167-BrakeProfiles.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=BrakeContainers to=1065132 base=Bad_Idea_New.fmp12/tables/158-BrakeContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=BrakeProfiles id=6 name=BrakeProfileID
+      RightField
+        Field table=BrakeContainers id=6 name=BrakeProfileID

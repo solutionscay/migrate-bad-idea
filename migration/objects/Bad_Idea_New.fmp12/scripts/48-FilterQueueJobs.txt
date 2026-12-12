@@ -1,0 +1,110 @@
+# script 48: FilterQueueJobs
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=48]
+# steps: 29 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $FilterByStatus; Value:QueueSubJob::gFilterStatus ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::gFilterStatus#20
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByStatus
+   3    Set Variable [ $FilterByJobID; Value:QueueSubJob::gFilterJobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::gFilterJobID#19
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByJobID
+   4    Set Variable [ $FilterByProductID; Value:QueueSubJob::gFilterProductID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::gFilterProductID#11
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByProductID
+   5    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    If [ IsEmpty ( QueueJob::gFilterShowCompleted ) ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:IsEmpty, QueueJob::gFilterShowCompleted#51
+   7 // Set Field [ QueueSubJob::cProcessID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJob id=8 name=cProcessID
+   8    Set Field [ QueueSubJob::cProcessIDSequence; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJob id=23 name=cProcessIDSequence
+   9    If [ $FilterByStatus = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Set Field [ QueueJob::JobStatusID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueJob id=11 name=JobStatusID
+  11    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Set Field [ QueueJob::JobStatusID; "==" & "\"" & $FilterByStatus  & "\"" ]
+        DisableStepCollapsed state=False
+        Field table=QueueJob id=11 name=JobStatusID
+  13    End If
+        DisableStepCollapsed state=False
+  14    If [ $FilterByJobID = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  15    Set Field [ QueueSubJobTask::JobID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=7 name=JobID
+  16    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  17    Set Field [ QueueSubJobTask::JobID; "*" & $FilterByJobID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=7 name=JobID
+  18    End If
+        DisableStepCollapsed state=False
+  19    If [ $FilterByProductID = "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  20    Set Field [ QueueSubJobTask::ProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=6 name=ProductID
+  21    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  22    Set Field [ QueueSubJobTask::ProductID; "*" &  $FilterByProductID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=6 name=ProductID
+  23    End If
+        DisableStepCollapsed state=False
+  24    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  25    Set Field [ QueueSubJobTask::ProcessSequence; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJobTask id=12 name=ProcessSequence
+  26    Set Field [ QueueSubJobTask::StatusSequence; 5 ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=13 name=StatusSequence
+  27    End If
+        DisableStepCollapsed state=False
+  28    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  29    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

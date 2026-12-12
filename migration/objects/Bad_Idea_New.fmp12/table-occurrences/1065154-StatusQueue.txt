@@ -1,0 +1,20 @@
+# table occurrence 1065154: StatusQueue
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065154]
+# base table: Bad_Idea_New.fmp12/tables/154-OrderStatus.txt
+
+Table id=1065154 color=#FE936A baseTableId=154 baseTable=OrderStatus name=StatusQueue
+
+relationships: 1
+
+Relationship id=91
+  LeftTable cascadeCreate=False cascadeDelete=False name=StatusQueue to=1065154 base=Bad_Idea_New.fmp12/tables/154-OrderStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobQueue to=1065153 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=StatusQueue id=7 name=StatusID
+      RightField
+        Field table=JobQueue id=11 name=JobStatusID

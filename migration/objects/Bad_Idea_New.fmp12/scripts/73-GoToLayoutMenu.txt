@@ -1,0 +1,11 @@
+# script 73: GoToLayoutMenu
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=73]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Go to Layout [ Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=LayoutNameByCalc
+        Layout
+          refs: fn:Get, fn:ScriptParameter

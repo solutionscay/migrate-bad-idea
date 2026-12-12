@@ -1,0 +1,15 @@
+# value list 41: vlMasterQueueStatusLaser
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=41]
+
+ValueList id=41 name=vlMasterQueueStatusLaser
+  Source value=Custom
+  CustomValues
+    Text
+      | Canceled
+      | In Queue
+      | In Progress
+      | On Hold
+      | Pending
+  PrimaryField show=True sort=True
+    Field table=JobStatus id=7 name=StatusID

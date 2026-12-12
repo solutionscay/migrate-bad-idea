@@ -1,0 +1,58 @@
+# layout 53: WeldProfiles
+# file: Bad Idea New.fmp12
+# folder: Profiles / Weld
+# source: LayoutCatalog/Layout[@id=53]
+# objects: 13
+# theme: Apex Blue
+# folder group: id=67 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=53 name=WeldProfiles
+  Table id=1065137 name=WeldProfiles
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=3 LabelKey=0 bounds=156,23,179,127
+    Text: "Welder Profile"
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,291
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldProfiles::WeldProfileID#7
+  Object type=Text key=13 LabelKey=0 bounds=157,302,179,387
+    Text: Description
+  Object type=Field key=14 LabelKey=13 bounds=151,398,183,651
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: WeldProfiles::Description#8
+  Object type=Portal key=15 LabelKey=0 bounds=20,87,102,519
+    PortalObj portalFlags=21 numOfRows=2 initialRow=1
+      TableAliasKey: WeldProfiles
+      FieldList
+        Field table=WeldProfiles id=7 name=WeldProfileID
+        Field table=WeldProfiles id=8 name=Description
+      Object type=Field key=16 LabelKey=0 bounds=25,92,57,287
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfiles::WeldProfileID#7
+      Object type=Field key=17 LabelKey=0 bounds=25,291,57,485
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfiles::Description#8
+  Object type=Portal key=18 LabelKey=0 bounds=218,141,340,651
+    PortalObj portalFlags=21 numOfRows=3 initialRow=1
+      TableAliasKey: WeldProfileSpecs
+      FieldList
+        Field table=WeldProfileSpecs id=7 name=WelderID
+        Field table=WeldProfileSpecs id=15 name=Amperage
+        Field table=WeldProfileSpecs id=16 name=Wire
+        Field table=WeldProfileSpecs id=17 name=Gas
+      Object type=Field key=19 LabelKey=0 bounds=223,146,255,261
+        FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfileSpecs::WelderID#7
+          ValueList: vlWelderID#27
+      Object type=Field key=20 LabelKey=0 bounds=223,265,255,380
+        FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfileSpecs::Amperage#15
+      Object type=Field key=21 LabelKey=0 bounds=223,384,255,498
+        FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfileSpecs::Wire#16
+      Object type=Field key=22 LabelKey=0 bounds=223,502,255,617
+        FieldObj numOfReps=1 flags=48 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: WeldProfileSpecs::Gas#17
+  Object type=Field key=31 LabelKey=0 flags=8320 bounds=25,159,47,279
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: WeldContainers::Image#7

@@ -1,0 +1,25 @@
+# relationship 188: TaskTimes = QueueSubJobTask
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=188]
+
+Relationship id=188
+  LeftTable cascadeCreate=True cascadeDelete=True name=TaskTimes to=1065233 base=Bad_Idea_New.fmp12/tables/185-TaskTimes.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueSubJobTask to=1065163 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TaskTimes id=25 name=JobID
+      RightField
+        Field table=QueueSubJobTask id=7 name=JobID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TaskTimes id=27 name=ProductID
+      RightField
+        Field table=QueueSubJobTask id=6 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TaskTimes id=26 name=ProcessID
+      RightField
+        Field table=QueueSubJobTask id=8 name=ProcessID

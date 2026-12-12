@@ -1,0 +1,18 @@
+# table 172: TapToolingContainers
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=172]
+# fields: 2
+# records: 4
+
+Field id=6 dataType=Text fieldType=Normal name=TapToolingID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Binary fieldType=Normal name=Image
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+

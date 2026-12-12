@@ -1,0 +1,27 @@
+# layout 54: TapToolingDetail
+# file: Bad Idea New.fmp12
+# folder: Profiles / Tap
+# source: LayoutCatalog/Layout[@id=54]
+# objects: 6
+# theme: Apex Blue
+# folder group: id=69 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=54 name=TapToolingDetail
+  Table id=1065138 name=TapToolingDetail
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,29,142,127
+    Text: TapToolingID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: TapToolingDetail::TapToolingID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,42,178,127
+    Text: Description
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: TapToolingDetail::Description#7
+  Object type=Text key=5 LabelKey=0 bounds=192,81,214,127
+    Text: Notes
+  Object type=Field key=6 LabelKey=5 bounds=186,138,218,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: TapToolingDetail::Notes#8

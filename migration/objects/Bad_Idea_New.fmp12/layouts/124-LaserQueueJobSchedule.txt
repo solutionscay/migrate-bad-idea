@@ -1,0 +1,68 @@
+# layout 124: LaserQueueJobSchedule
+# file: Bad Idea New.fmp12
+# folder: Table Views / LaserQueue
+# source: LayoutCatalog/Layout[@id=124]
+# objects: 19
+# theme: Apex Blue
+# folder group: id=106 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=124 name=LaserQueueJobSchedule
+  Table id=1065217 name=LaserQueueJobSchedule
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=230,11,252,127
+    Text: gSelectedLaser
+  Object type=Field key=2 LabelKey=1 bounds=224,138,256,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: LaserQueueJobSchedule::gSelectedLaser#45
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=25,0,47,89
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::JobID#6
+  Object type=Field key=8 LabelKey=0 flags=12416 bounds=25,89,47,209
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::Description#10
+  Object type=Field key=9 LabelKey=0 flags=8320 bounds=25,89,47,209
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::JobStatusID#11
+  Object type=Field key=10 LabelKey=0 flags=12416 bounds=25,329,47,449
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::DueDate#12
+  Object type=Field key=11 LabelKey=0 flags=12416 bounds=25,449,47,521
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::Priority#13
+  Object type=Field key=35 LabelKey=0 flags=8320 bounds=25,209,47,292
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::LaserID#36
+  Object type=Field key=143 LabelKey=0 flags=8320 bounds=25,292,47,412
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::LaserStatus#27
+  Object type=Field key=81 LabelKey=0 flags=12416 bounds=25,724,47,871
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cTotalLaserTime#47
+  Object type=Field key=90 LabelKey=0 flags=8320 bounds=25,412,47,591
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cLaserTimePerSheet#34
+  Object type=Field key=67 LabelKey=0 flags=8320 bounds=25,591,47,732
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cSheetsNeededForJob#18
+  Object type=Field key=12 LabelKey=0 flags=8320 bounds=25,732,47,928
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cTotalEstimatedJobTime#43
+  Object type=Field key=156 LabelKey=0 flags=8320 bounds=25,928,47,1190
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cTotalEstimatedJobTimeNumber#50
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=25,1190,47,1310
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::LaserScheduleDate#41
+  Object type=Field key=44 LabelKey=0 flags=8320 bounds=25,1430,47,1578
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cWorkdayMinutesSum#44
+  Object type=Field key=118 LabelKey=0 flags=12416 bounds=25,2037,47,2157
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cMinProcessSequenceStatus#31
+  Object type=Field key=119 LabelKey=0 flags=12416 bounds=25,2157,47,2277
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueJobSchedule::cMinProcessSequence#30
+  Object type=Field key=179 LabelKey=0 flags=8320 bounds=25,1578,47,1698
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: LaserQueueJobSchedule::gFilterLaserJobDate#42

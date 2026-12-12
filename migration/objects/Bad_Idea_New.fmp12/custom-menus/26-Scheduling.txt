@@ -1,0 +1,110 @@
+# custom menu 26: Scheduling
+# file: Bad Idea New.fmp12
+# source: CustomMenuCatalog/CustomMenu[@id=26]
+
+CustomMenu id=26 name=Scheduling
+  Options previewMode=True findMode=True browseMode=True winPlatform=True macPlatform=True overrideName=True
+  Title
+    Calculation:
+      | "Scheduling"
+  Conditions
+    Install
+      Calculation:
+        | 1
+  MenuItemList
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Laser Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Laser Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Laser Schedule"
+        Script id=73 name=GoToLayoutMenu
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Brake Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Brake Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Brake Schedule"
+        Script id=73 name=GoToLayoutMenu
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Weld Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Weld Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Weld Schedule"
+        Script id=73 name=GoToLayoutMenu
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Blast Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Blast Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Blast Schedule"
+        Script id=73 name=GoToLayoutMenu
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Tap Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Tap Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Tap Schedule"
+        Script id=73 name=GoToLayoutMenu
+    MenuItem isSeparatorItem=False isSubMenuItem=False overrideAction=True overrideShortcut=False overrideName=True specifyScript=True
+      Command id=0
+      Name
+        Calculation:
+          | "Finishing Schedule"
+      Conditions
+        Install
+          Calculation:
+            | 1
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “GoToLayoutMenu”; Parameter: "Finishing Schedule" ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Calculation:
+          | "Finishing Schedule"
+        Script id=73 name=GoToLayoutMenu

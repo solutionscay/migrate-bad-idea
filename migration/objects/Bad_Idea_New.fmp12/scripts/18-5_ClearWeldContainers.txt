@@ -1,0 +1,13 @@
+# script 18: 5 ClearWeldContainers
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=18]
+# steps: 3 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ ProductEntry::gFilterWeldProfileID; "" ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=12 name=gFilterWeldProfileID
+   2    Refresh Portal [ Object Name: "WeldContainers" ]
+        DisableStepCollapsed state=False
+   3    Refresh Portal [ Object Name: "WeldProfileSpecs" ]
+        DisableStepCollapsed state=False

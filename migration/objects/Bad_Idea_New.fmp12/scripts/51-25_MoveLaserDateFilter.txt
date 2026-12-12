@@ -1,0 +1,12 @@
+# script 51: 25 MoveLaserDateFilter
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=51]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ LaserQueueJob::gFilterLaserJobDate; LaserQueueJob::gFilterLaserJobDate + Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: LaserQueueJob::gFilterLaserJobDate#42, fn:Get, fn:ScriptParameter
+        Field table=LaserQueueJob id=42 name=gFilterLaserJobDate
+   2    Refresh Object [ Object Name: "LaserQueueJobSchedule"; Repetition: 1 ]
+        DisableStepCollapsed state=False

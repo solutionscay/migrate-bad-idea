@@ -1,0 +1,11 @@
+# value list 28: vlBlastProfiles
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=28]
+
+ValueList id=28 name=vlBlastProfiles
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=BlastProfile id=6 name=BlastProfileID
+  SecondaryField show=False sort=False
+    Field table=BlastProfile id=7 name=Description
+  ShowRelated value=False

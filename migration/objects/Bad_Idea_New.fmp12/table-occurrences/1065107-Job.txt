@@ -1,0 +1,126 @@
+# table occurrence 1065107: Job
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065107]
+# base table: Bad_Idea_New.fmp12/tables/148-Job.txt
+
+Table id=1065107 color=#F3EB00 baseTableId=148 baseTable=Job name=Job
+
+relationships: 9
+
+Relationship id=41
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QuantityPerSheet to=1065116 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=7 name=ProductID
+      RightField
+        Field table=QuantityPerSheet id=7 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=17 name=CutSheetID
+      RightField
+        Field table=QuantityPerSheet id=6 name=CutSheetID
+
+Relationship id=44
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobProduct to=1065108 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=7 name=ProductID
+      RightField
+        Field table=JobProduct id=6 name=ProductID
+
+Relationship id=46
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetOnJob to=1065110 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetOnJob id=6 name=CutSheetID
+
+Relationship id=48
+  LeftTable cascadeCreate=False cascadeDelete=False name=SubJob to=1065117 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=SubJob id=6 name=JobID
+      RightField
+        Field table=Job id=6 name=JobID
+
+Relationship id=50
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=JobStatus to=1065119 base=Bad_Idea_New.fmp12/tables/154-OrderStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=11 name=JobStatusID
+      RightField
+        Field table=JobStatus id=7 name=StatusID
+
+Relationship id=111
+  LeftTable cascadeCreate=False cascadeDelete=False name=ShippingJob to=1065172 base=Bad_Idea_New.fmp12/tables/174-Shipping.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ShippingJob id=6 name=ShippingID
+      RightField
+        Field table=Job id=14 name=ShippingID
+
+Relationship id=150
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserStatus to=1065203 base=Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=27 name=LaserStatus
+      RightField
+        Field table=LaserStatus id=6 name=StatusID
+
+Relationship id=167
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetFilesForJobs to=1065213 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForJobs id=10 name=CutSheetID
+
+Relationship id=173
+  LeftTable cascadeCreate=False cascadeDelete=False name=Job to=1065107 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetFilesForJobEntry to=1065220 base=Bad_Idea_New.fmp12/tables/182-CutSheetFilesForSheets.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=36 name=LaserID
+      RightField
+        Field table=CutSheetFilesForJobEntry id=6 name=LaserID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=Job id=17 name=CutSheetID
+      RightField
+        Field table=CutSheetFilesForJobEntry id=10 name=CutSheetID

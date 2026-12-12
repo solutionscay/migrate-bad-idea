@@ -1,0 +1,116 @@
+# script 43: 23 MoveToNextProcess
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=43]
+# steps: 22 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    Set Variable [ $ProcessID; Value:QueueSubJobTask::ProcessID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJobTask::ProcessID#8
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProcessID
+   4    Set Variable [ $ProductID; Value:QueueSubJobTask::ProductID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJobTask::ProductID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProductID
+   5    Set Variable [ $JobID; Value:QueueSubJobTask::JobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJobTask::JobID#7
+        Repetition
+          Calculation:
+            | 1
+        Name: $JobID
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    Go to Layout [ “QueueSubJobTask” (QueueSubJobTask) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=108 name=QueueSubJobTask
+   8    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   9    Set Field [ QueueSubJobTask::JobID; "==" & $JobID ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=7 name=JobID
+  10    Set Field [ QueueSubJobTask::ProductID; "==" & $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=6 name=ProductID
+  11    Set Field [ QueueSubJobTask::StatusSequence; " < " & 4 ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=13 name=StatusSequence
+  12    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        Query
+          RequestRow operation=Include
+            Criteria
+              Field tableId=1065161 table=SubJobTask id=7 name=JobID
+              Text: 2
+  13    Sort Records [ Keep records in sorted order; Specified Sort Order: QueueSubJobTask::JobID; ascending
+        QueueSubJobTask::ProductID; ascending
+        QueueSubJobTask::ProcessSequence; ascending
+        QueueSubJobTask::StatusSequence; ascending ]
+        [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Ascending
+            PrimaryField
+              Field table=QueueSubJobTask id=7 name=JobID
+          Sort type=Ascending
+            PrimaryField
+              Field table=QueueSubJobTask id=6 name=ProductID
+          Sort type=Ascending
+            PrimaryField
+              Field table=QueueSubJobTask id=12 name=ProcessSequence
+          Sort type=Ascending
+            PrimaryField
+              Field table=QueueSubJobTask id=13 name=StatusSequence
+  14    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  15    Set Field [ QueueSubJobTask::TaskStatusID; "Completed" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=9 name=TaskStatusID
+  16    Go to Record/Request/Page
+        [ Next ]
+        NoInteract state=False
+        Exit state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+  17    Set Field [ QueueSubJobTask::TaskStatusID; "Ready" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=9 name=TaskStatusID
+  18 // Pause/Resume Script [ Indefinitely ]
+        DisableStepCollapsed state=False
+        PauseTime value=Indefinitely
+  19    If [ QueueSubJobTask::ProcessID = "Completed" and QueueJob::cMinProcessID = "Completed" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: QueueSubJobTask::ProcessID#8, fn:and, QueueJob::cMinProcessID#29
+  20    Set Field [ QueueJob::JobStatusID; "Completed" ]
+        DisableStepCollapsed state=False
+        Field table=QueueJob id=11 name=JobStatusID
+  21    End If
+        DisableStepCollapsed state=False
+  22    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout

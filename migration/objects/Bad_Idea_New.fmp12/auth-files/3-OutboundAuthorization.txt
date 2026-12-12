@@ -1,0 +1,6 @@
+# auth file 3: OutboundAuthorization
+# file: Bad Idea New.fmp12
+# folder: Outbound
+# source: AuthFileCatalog/OutboundAuthorization[@id=3]
+
+OutboundAuthorization id=3 date="1/29/2024 10:50:57 AM" user=Admin filenames="Laser Parts Finale Setup Converted"

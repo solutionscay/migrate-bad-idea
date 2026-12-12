@@ -1,0 +1,20 @@
+# table occurrence 1065147: TapToolingContainers
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065147]
+# base table: Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt
+
+Table id=1065147 color=#787878 baseTableId=172 baseTable=TapToolingContainers name=TapToolingContainers
+
+relationships: 1
+
+Relationship id=80
+  LeftTable cascadeCreate=False cascadeDelete=False name=TapToolingDetail to=1065138 base=Bad_Idea_New.fmp12/tables/164-TapToolingDetail.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=TapToolingContainers to=1065147 base=Bad_Idea_New.fmp12/tables/172-TapToolingContainers.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=TapToolingDetail id=6 name=TapToolingID
+      RightField
+        Field table=TapToolingContainers id=6 name=TapToolingID

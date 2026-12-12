@@ -1,0 +1,16 @@
+# value list 32: vlProcessID
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=32]
+
+ValueList id=32 name=vlProcessID
+  Source value=Field
+  CustomValues
+    Text
+      | Brake
+      | Weld
+      | Blast
+      | Tap
+      | Finishing
+  PrimaryField show=True sort=True
+    Field table=ProcessID id=6 name=ProcessID
+  ShowRelated value=False

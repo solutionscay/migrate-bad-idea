@@ -1,0 +1,33 @@
+# layout 96: SubJobQueue
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=96]
+# objects: 7
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=96 name=SubJobQueue
+  Table id=1065152 name=SubJobQueue
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,0,39,59
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobQueue::JobID#6
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,59,39,128
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobQueue::ProductID#7
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,128,39,195
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobQueue::cProcessID#8
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,195,39,276
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobQueue::cProcessStatusID#9
+  Object type=Field key=49 LabelKey=0 flags=8320 bounds=21,276,39,331
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: SubJobQueue::gFilterReady#14
+  Object type=Field key=54 LabelKey=0 flags=8320 bounds=21,331,39,400
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::ProcessID#8
+  Object type=Field key=55 LabelKey=0 flags=8320 bounds=21,400,39,465
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJobTaskReady::TaskStatusID#9

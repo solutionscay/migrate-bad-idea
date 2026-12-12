@@ -1,0 +1,7 @@
+# custom menu set 2: BadIdeaMenuSet
+# file: Bad Idea New.fmp12
+# source: CustomMenuSetCatalog/CustomMenuSet[@id=2]
+
+CustomMenuSet id=2 name=BadIdeaMenuSet
+  CustomMenuList
+    CustomMenu id=26 name=Scheduling

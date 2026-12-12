@@ -1,0 +1,96 @@
+# layout 29: Job
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=29]
+# objects: 31
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=29 name=Job
+  Table id=1065107 name=Job
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,81,142,127
+    Text: JobID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::JobID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,53,178,127
+    Text: ProductID
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::ProductID#7
+  Object type=Text key=5 LabelKey=0 bounds=192,10,214,127
+    Text: QuantityOrdered
+  Object type=Field key=6 LabelKey=5 bounds=186,138,218,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::QuantityOrdered#8
+  Object type=Text key=7 LabelKey=0 bounds=228,54,250,127
+    Text: Customer
+  Object type=Field key=8 LabelKey=7 bounds=222,138,254,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Customer#9
+  Object type=Text key=9 LabelKey=0 bounds=264,42,286,127
+    Text: Description
+  Object type=Field key=10 LabelKey=9 bounds=258,138,290,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Description#10
+  Object type=Text key=11 LabelKey=0 bounds=300,39,322,127
+    Text: JobStatusID
+  Object type=Field key=12 LabelKey=11 bounds=294,138,326,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::JobStatusID#11
+  Object type=Text key=13 LabelKey=0 bounds=336,59,358,127
+    Text: DueDate
+  Object type=Field key=14 LabelKey=13 bounds=330,138,362,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::DueDate#12
+  Object type=Text key=15 LabelKey=0 bounds=372,73,394,127
+    Text: Priority
+  Object type=Field key=16 LabelKey=15 bounds=366,138,398,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Priority#13
+  Object type=Text key=17 LabelKey=0 bounds=408,45,430,127
+    Text: ShippingID
+  Object type=Field key=18 LabelKey=17 bounds=402,138,434,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: Job::ShippingID#14
+  Object type=Field key=233 LabelKey=0 flags=8320 bounds=25,291,47,357
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::LaserID#36
+  Object type=Field key=40 LabelKey=0 flags=8320 bounds=25,357,47,590
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::CutSheetID#17
+  Object type=Field key=258 LabelKey=0 flags=8320 bounds=25,792,47,1068
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::cCutSheetFileID#38
+  Object type=Field key=186 LabelKey=0 flags=8320 bounds=25,1154,47,1242
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::StartDate#25
+  Object type=Field key=127 LabelKey=0 flags=12416 bounds=25,1482,47,1511
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: Job::cSheetsWithThisPart#19
+  Object type=Field key=128 LabelKey=0 flags=8320 bounds=25,1393,47,1522
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::cSheetsNeededForJob#18
+  Object type=Field key=135 LabelKey=0 flags=12416 bounds=25,1640,47,1714
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QuantityPerSheet::Quantity#8
+  Object type=Field key=199 LabelKey=0 flags=8320 bounds=25,1522,47,1584
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::LaserStatus#27
+  Object type=Field key=215 LabelKey=0 flags=8320 bounds=25,1584,47,1642
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::cMinProcessID#29
+  Object type=Field key=216 LabelKey=0 flags=12416 bounds=25,1834,47,1879
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: Job::cMinProcessSequence#30
+  Object type=Field key=322 LabelKey=0 flags=8320 bounds=25,1642,47,1762
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::LaserScheduleDate#41
+  Object type=Field key=273 LabelKey=0 flags=8320 bounds=25,1762,47,1914
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: Job::cLaserTimePerSheet#34
+  Object type=Field key=353 LabelKey=0 flags=8320 bounds=25,1914,47,2034
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: Job::gFilterLaserJobDate#42

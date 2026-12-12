@@ -1,0 +1,18 @@
+# script 66: refreshWindow
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=66]
+# steps: 3 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Commit Records/Requests
+        [ No dialog ]
+        NoInteract state=True
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+   2    Refresh Portal [  ]
+        DisableStepCollapsed state=False
+   3    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

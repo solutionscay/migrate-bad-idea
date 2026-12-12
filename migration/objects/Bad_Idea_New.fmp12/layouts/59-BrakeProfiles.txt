@@ -1,0 +1,38 @@
+# layout 59: BrakeProfiles
+# file: Bad Idea New.fmp12
+# folder: Profiles / Brake
+# source: LayoutCatalog/Layout[@id=59]
+# objects: 5
+# theme: Cool
+# folder group: id=65 groupCollapsed=False includeInMenu=True
+
+Layout width=339 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=59 name=BrakeProfiles
+  Table id=1065142 name=BrakeProfiles
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=1 LabelKey=0 flags=1073741824 bounds=26,28,49,311
+    FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: BrakeProfiles::BrakeProfileID#6
+      PlaceholderText findMode=True
+        Calculation:
+          | "Brake Profile ID"
+  Object type=Field key=2 LabelKey=0 flags=-1073741824 bounds=52,28,154,311
+    FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: BrakeProfiles::Description#9
+      PlaceholderText findMode=True
+        Calculation:
+          | "Description"
+  Object type=Button key=5 LabelKey=0 flags=-536870912 bounds=167,121,189,217
+    Text flags=2: Done
+    ButtonObj buttonFlags=0 iconSize=16 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “15 CloseNewBrakeProfile” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=29 name="15 CloseNewBrakeProfile"
+  Object type=Field key=57 LabelKey=0 flags=8320 bounds=22,281,41,401
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: BrakeProfiles::BrakeCost#8
+  Object type=Field key=58 LabelKey=0 flags=8320 bounds=22,401,41,520
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: BrakeProfiles::gBrakeFilterProfileID#10

@@ -1,0 +1,13 @@
+# script 26: 13 ClearBrakeContainer
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=26]
+# steps: 3 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ BrakeProfiles::gBrakeFilterProfileID; "" ]
+        DisableStepCollapsed state=False
+        Field table=BrakeProfiles id=10 name=gBrakeFilterProfileID
+   2    Refresh Portal [ Object Name: "BrakeProfilePortal"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   3    Refresh Portal [ Object Name: "BrakeContainerPortal"; Repetition: 1 ]
+        DisableStepCollapsed state=False

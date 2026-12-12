@@ -1,0 +1,33 @@
+# script 80: 34 GetCutSheetList
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=80]
+# steps: 9 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Perform Script [ “ScreenSetup” ]
+        DisableStepCollapsed state=False
+        Script id=30 name=ScreenSetup
+   3    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   4    Set Field [ CutSheetEntry::gFilterProduct; "" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=18 name=gFilterProduct
+   5    Set Field [ CutSheetEntry::gFilterDescription; "" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=14 name=gFilterDescription
+   6    Set Field [ CutSheetEntry::gFilterCutSheetID; "" ]
+        DisableStepCollapsed state=False
+        Field table=CutSheetEntry id=13 name=gFilterCutSheetID
+   7    Show All Records
+        DisableStepCollapsed state=False
+   8    Sort Records by Field [ Ascending; JobQueue::JobID ]
+        DisableStepCollapsed state=False
+        SortRecordsByField value=SortAscending
+        Field table=JobQueue id=6 name=JobID
+   9    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

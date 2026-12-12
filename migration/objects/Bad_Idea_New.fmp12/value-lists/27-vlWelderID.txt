@@ -1,0 +1,9 @@
+# value list 27: vlWelderID
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=27]
+
+ValueList id=27 name=vlWelderID
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=Welder id=6 name=WelderID
+  ShowRelated value=False

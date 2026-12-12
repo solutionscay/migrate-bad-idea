@@ -1,0 +1,41 @@
+# script 42: 22 GetQueue
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=42]
+# steps: 11 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Perform Script [ “ScreenSetup” ]
+        DisableStepCollapsed state=False
+        Script id=30 name=ScreenSetup
+   3    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   4    Set Field [ JobQueue::gFilterProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=JobQueue id=23 name=gFilterProductID
+   5    Set Field [ JobQueue::gFilterJobID; "" ]
+        DisableStepCollapsed state=False
+        Field table=JobQueue id=22 name=gFilterJobID
+   6    Set Field [ JobQueue::gFilterStatus; "" ]
+        DisableStepCollapsed state=False
+        Field table=JobQueue id=21 name=gFilterStatus
+   7    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   8    Set Field [ StatusQueue::Sequence; "1..3" ]
+        DisableStepCollapsed state=False
+        Field table=StatusQueue id=8 name=Sequence
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Sort Records by Field [ Ascending; JobQueue::JobID ]
+        DisableStepCollapsed state=False
+        SortRecordsByField value=SortAscending
+        Field table=JobQueue id=6 name=JobID
+  11    Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

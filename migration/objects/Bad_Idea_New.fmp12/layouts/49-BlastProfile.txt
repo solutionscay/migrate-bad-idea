@@ -1,0 +1,35 @@
+# layout 49: BlastProfile
+# file: Bad Idea New.fmp12
+# folder: Profiles / Blast
+# source: LayoutCatalog/Layout[@id=49]
+# objects: 4
+# theme: Cool
+# folder group: id=73 groupCollapsed=False includeInMenu=True
+
+Layout width=311 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=49 name=BlastProfile
+  Table id=1065133 name=BlastProfile
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=9 LabelKey=0 flags=1073741824 bounds=10,12,33,295
+    FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: BlastProfile::BlastProfileID#6
+      PlaceholderText findMode=True
+        Calculation:
+          | "Brake Profile ID"
+  Object type=Field key=10 LabelKey=0 flags=-1073741824 bounds=36,12,138,295
+    FieldObj numOfReps=1 flags=1179696 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: BlastProfile::Description#7
+      PlaceholderText findMode=True
+        Calculation:
+          | "Description"
+  Object type=Button key=11 LabelKey=0 flags=-536870912 bounds=151,105,173,201
+    Text flags=2: Done
+    ButtonObj buttonFlags=0 iconSize=16 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “15 CloseNewBrakeProfile” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=29 name="15 CloseNewBrakeProfile"
+  Object type=Field key=19 LabelKey=0 flags=8320 bounds=22,336,41,456
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: BlastProfile::gFilterBlastProfiles#10

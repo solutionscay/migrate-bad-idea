@@ -1,0 +1,127 @@
+# layout 108: QueueSubJobTask
+# file: Bad Idea New.fmp12
+# folder: Table Views / QueueJob
+# source: LayoutCatalog/Layout[@id=108]
+# objects: 43
+# theme: Cool
+# folder group: id=138 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=108 name=QueueSubJobTask
+  Table id=1065163 name=QueueSubJobTask
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=48,44,66,127
+    Text: ScheduleDate
+  Object type=Field key=2 LabelKey=1 bounds=44,138,66,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#20 ref=missing
+  Object type=Text key=3 LabelKey=0 bounds=74,37,92,127
+    Text: cAvgLaserTime
+  Object type=Field key=4 LabelKey=3 bounds=70,138,92,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#21 ref=missing
+  Object type=Text key=5 LabelKey=0 bounds=100,0,118,127
+    Text: cEstimatedLaserTime
+  Object type=Field key=6 LabelKey=5 bounds=96,138,118,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#23 ref=missing
+  Object type=Text key=7 LabelKey=0 bounds=126,0,144,127
+    Text: cEstimatedBrakeTime
+  Object type=Field key=8 LabelKey=7 bounds=122,138,144,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#24 ref=missing
+  Object type=Text key=9 LabelKey=0 bounds=152,12,170,127
+    Text: BrakeScheduleDate
+  Object type=Field key=10 LabelKey=9 bounds=148,138,170,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::ScheduleDate#25
+  Object type=Text key=11 LabelKey=0 bounds=178,23,196,127
+    Text: cActualBrakeTime
+  Object type=Field key=12 LabelKey=11 bounds=174,138,196,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#26 ref=missing
+  Object type=Text key=13 LabelKey=0 bounds=204,10,222,127
+    Text: gFilterScheduleDate
+  Object type=Field key=14 LabelKey=13 bounds=200,138,222,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: QueueSubJobTask::gFilterScheduleDate#27
+  Object type=Text key=15 LabelKey=0 bounds=230,0,248,127
+    Text: cWorkdayMinutesSum
+  Object type=Field key=16 LabelKey=15 bounds=226,138,248,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: QueueSubJobTask::cWorkdayMinutesSum#29
+  Object type=Text key=17 LabelKey=0 bounds=256,44,274,127
+    Text: cAverageTime
+  Object type=Field key=18 LabelKey=17 bounds=252,138,274,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#30 ref=missing
+  Object type=Text key=19 LabelKey=0 bounds=282,55,300,127
+    Text: cActualTime
+  Object type=Field key=20 LabelKey=19 bounds=278,138,300,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::cActualTime#31
+  Object type=Text key=21 LabelKey=0 bounds=308,32,326,127
+    Text: cEstimatedTime
+  Object type=Field key=22 LabelKey=21 bounds=304,138,326,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#32 ref=missing
+  Object type=Text key=23 LabelKey=0 bounds=334,72,352,127
+    Text: cAverage
+  Object type=Field key=24 LabelKey=23 bounds=330,138,352,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::cAverage#33
+  Object type=Text key=25 LabelKey=0 bounds=360,32,378,127
+    Text: cEstimatedTime
+  Object type=Field key=26 LabelKey=25 bounds=356,138,378,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::cEstimatedTime#34
+  Object type=Text key=27 LabelKey=0 bounds=386,62,404,127
+    Text: cTimeSum
+  Object type=Field key=28 LabelKey=27 bounds=382,138,404,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::#35 ref=missing
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,0,39,47
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::JobID#7
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,47,39,117
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::ProductID#6
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,117,39,189
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::ProcessID#8
+  Object type=Field key=6 LabelKey=0 flags=12416 bounds=21,189,39,266
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::ProcessSequence#12
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,189,39,278
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::TaskStatusID#9
+  Object type=Field key=8 LabelKey=0 flags=12416 bounds=21,355,39,427
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::StatusSequence#13
+  Object type=Field key=25 LabelKey=0 flags=12416 bounds=21,427,39,506
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::JobStatusID#11
+  Object type=Field key=114 LabelKey=0 flags=12416 bounds=21,506,39,581
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::cSheetsNeededForJob#18
+  Object type=Field key=90 LabelKey=0 flags=12416 bounds=21,655,39,816
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueJob::cLaserTimePerSheet#34
+  Object type=Field key=529 LabelKey=0 flags=8320 bounds=21,604,39,724
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=0 pictFormat=5
+      Field: QueueSubJobTask::cWorkdayMinutesSumAsTime#38
+  Object type=Field key=426 LabelKey=0 flags=12416 bounds=21,1403,39,1551
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: QueueSubJobTaskForSchedule::cWorkdayMinutesSum#29
+  Object type=Field key=101 LabelKey=0 flags=8320 bounds=21,724,39,778
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJob::PartQuantity#10
+  Object type=Field key=343 LabelKey=0 flags=12416 bounds=21,1900,39,1978
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: QueueProduct::cAvgBrake#44
+  Object type=Field key=506 LabelKey=0 flags=8320 bounds=21,1001,39,1153
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::cEstimatedTimeAsTime#37
+  Object type=Field key=501 LabelKey=0 flags=8320 bounds=21,1153,39,1256
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: QueueSubJobTask::cTotalTimeSQL#36

@@ -1,0 +1,15 @@
+# relationship 86: WeldProfilesForProduct = WeldProfileSpecs
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=86]
+
+Relationship id=86
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldProfilesForProduct to=1065134 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=WeldProfileSpecs to=1065144 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldProfileSpecs id=6 name=WeldProfileID

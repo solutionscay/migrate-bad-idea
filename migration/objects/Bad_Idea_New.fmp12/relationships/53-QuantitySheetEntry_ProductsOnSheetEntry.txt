@@ -1,0 +1,15 @@
+# relationship 53: QuantitySheetEntry = ProductsOnSheetEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=53]
+
+Relationship id=53
+  LeftTable cascadeCreate=False cascadeDelete=False name=QuantitySheetEntry to=1065123 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductsOnSheetEntry to=1065124 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QuantitySheetEntry id=7 name=ProductID
+      RightField
+        Field table=ProductsOnSheetEntry id=6 name=ProductID

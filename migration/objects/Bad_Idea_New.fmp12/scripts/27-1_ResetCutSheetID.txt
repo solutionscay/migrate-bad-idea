@@ -1,0 +1,29 @@
+# script 27: 1 ResetCutSheetID
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=27]
+# steps: 7 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ Job::CutSheetID; "" ]
+        DisableStepCollapsed state=False
+        Field table=Job id=17 name=CutSheetID
+   2    Set Field [ Job::QuantityOrdered; 1 ]
+        DisableStepCollapsed state=False
+        Field table=Job id=8 name=QuantityOrdered
+   3    If [ Job::cSheetsWithThisPart = 1 ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: Job::cSheetsWithThisPart#19
+   4    Set Field [ Job::CutSheetID; ProductOnSheet::CutSheetID ]
+        DisableStepCollapsed state=False
+        refs: ProductOnSheet::CutSheetID#6
+        Field table=Job id=17 name=CutSheetID
+   5    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   6    Go to Field [ Job::CutSheetID ]
+        SelectAll state=False
+        DisableStepCollapsed state=False
+        Field table=Job id=17 name=CutSheetID
+   7    End If
+        DisableStepCollapsed state=False

@@ -1,0 +1,15 @@
+# relationship 156: LaserSubJobQueue = LaserProcessID
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=156]
+
+Relationship id=156
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserProcessID to=1065207 base=Bad_Idea_New.fmp12/tables/175-ProcessID.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserSubJobQueue id=8 name=cProcessID
+      RightField
+        Field table=LaserProcessID id=6 name=ProcessID

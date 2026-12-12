@@ -1,0 +1,44 @@
+# table occurrence 1065186: WeldQueueProfilesForProduct
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065186]
+# base table: Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+
+Table id=1065186 color=#787878 baseTableId=171 baseTable=WeldProfilesForProduct name=WeldQueueProfilesForProduct
+
+relationships: 3
+
+Relationship id=130
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfilesForProduct to=1065186 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfileSpecs to=1065187 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldQueueProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldQueueProfileSpecs id=6 name=WeldProfileID
+
+Relationship id=131
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfilesForProduct to=1065186 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfiles to=1065190 base=Bad_Idea_New.fmp12/tables/160-WeldProfile.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldQueueProfilesForProduct id=7 name=WeldProfileID
+      RightField
+        Field table=WeldQueueProfiles id=7 name=WeldProfileID
+
+Relationship id=138
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueProduct to=1065165 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfilesForProduct to=1065186 base=Bad_Idea_New.fmp12/tables/171-WeldProfilesForProduct.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueProduct id=6 name=ProductID
+      RightField
+        Field table=WeldQueueProfilesForProduct id=6 name=ProductID

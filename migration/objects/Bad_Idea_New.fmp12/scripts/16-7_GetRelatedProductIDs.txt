@@ -1,0 +1,18 @@
+# script 16: 7 GetRelatedProductIDs
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=16]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ ProductEntry::gFilterSheet; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=ProductEntry id=30 name=gFilterSheet
+   2    Refresh Portal [ Object Name: "ProductsOnCutSheetOnPartEntry"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+   3    Set Field [ CutSheetOnPartEntry::gFilterCutSheetID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=CutSheetOnPartEntry id=13 name=gFilterCutSheetID
+   4    Refresh Portal [ Object Name: "CutSheetOnPartEntry"; Repetition: 1 ]
+        DisableStepCollapsed state=False

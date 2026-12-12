@@ -1,0 +1,78 @@
+# table occurrence 1065176: LaserSubJobQueue
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065176]
+# base table: Bad_Idea_New.fmp12/tables/152-SubJob.txt
+
+Table id=1065176 color=#AE00F0 baseTableId=152 baseTable=SubJob name=LaserSubJobQueue
+
+relationships: 5
+
+Relationship id=114
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserQueueJob to=1065174 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJob id=6 name=JobID
+      RightField
+        Field table=LaserSubJobQueue id=6 name=JobID
+
+Relationship id=152
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserQueueSubJobTask to=1065201 base=Bad_Idea_New.fmp12/tables/176-SubJobTask.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserSubJobQueue id=6 name=JobID
+      RightField
+        Field table=LaserQueueSubJobTask id=7 name=JobID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserSubJobQueue id=7 name=ProductID
+      RightField
+        Field table=LaserQueueSubJobTask id=6 name=ProductID
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserSubJobQueue id=14 name=gFilterReady
+      RightField
+        Field table=LaserQueueSubJobTask id=9 name=TaskStatusID
+
+Relationship id=156
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserProcessID to=1065207 base=Bad_Idea_New.fmp12/tables/175-ProcessID.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserSubJobQueue id=8 name=cProcessID
+      RightField
+        Field table=LaserProcessID id=6 name=ProcessID
+
+Relationship id=157
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserProcessStatus to=1065208 base=Bad_Idea_New.fmp12/tables/177-ProcessStatus.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserProcessStatus id=6 name=StatusID
+      RightField
+        Field table=LaserSubJobQueue id=9 name=cProcessStatusID
+
+Relationship id=162
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserProduct to=1065177 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserSubJobQueue to=1065176 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserProduct id=6 name=ProductID
+      RightField
+        Field table=LaserSubJobQueue id=7 name=ProductID

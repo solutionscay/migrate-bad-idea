@@ -1,0 +1,20 @@
+# table occurrence 1065140: MaterialOnPartEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065140]
+# base table: Bad_Idea_New.fmp12/tables/156-Material.txt
+
+Table id=1065140 color=#787878 baseTableId=156 baseTable=Material name=MaterialOnPartEntry
+
+relationships: 1
+
+Relationship id=71
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetOnPartEntry to=1065130 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=MaterialOnPartEntry to=1065140 base=Bad_Idea_New.fmp12/tables/156-Material.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetOnPartEntry id=9 name=MaterialID
+      RightField
+        Field table=MaterialOnPartEntry id=6 name=MaterialID

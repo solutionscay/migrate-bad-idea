@@ -1,0 +1,82 @@
+# script 31: FIlterJobQueue
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=31]
+# steps: 21 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   2    Set Variable [ $FilterByStatus; Value:Job::gFilterStatus ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::gFilterStatus#21
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByStatus
+   3    Set Variable [ $FilterByJobID; Value:Job::gFilterJobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::gFilterJobID#22
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByJobID
+   4    Set Variable [ $FilterByProductID; Value:Job::gFilterProductID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::gFilterProductID#23
+        Repetition
+          Calculation:
+            | 1
+        Name: $FilterByProductID
+   5    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   6    #
+        DisableStepCollapsed state=False
+        Restore state=False
+   7    If [ $FilterByStatus  ≠  "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   8    Set Field [ StatusQueue::StatusID; "==" & "\"" & $FilterByStatus  & "\"" ]
+        DisableStepCollapsed state=False
+        Field table=StatusQueue id=7 name=StatusID
+   9    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Set Field [ StatusQueue::StatusID; "*" ]
+        DisableStepCollapsed state=False
+        Field table=StatusQueue id=7 name=StatusID
+  11    End If
+        DisableStepCollapsed state=False
+  12    If [ $FilterByJobID  ≠  "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  13    Set Field [ JobQueue::JobID; "*" & $FilterByJobID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=JobQueue id=6 name=JobID
+  14    End If
+        DisableStepCollapsed state=False
+  15    If [ $FilterByProductID  ≠  "" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Set Field [ SubJobQueue::ProductID; "*" &  $FilterByProductID & "*" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobQueue id=7 name=ProductID
+  17    Else [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  18    Set Field [ JobQueue::ProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=JobQueue id=7 name=ProductID
+  19    Set Field [ SubJobQueue::ProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobQueue id=7 name=ProductID
+  20    End If
+        DisableStepCollapsed state=False
+  21    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

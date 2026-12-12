@@ -1,0 +1,12 @@
+# script 67: 25 MoveQueueDateFilter
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=67]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ QueueSubJobTask::gFilterScheduleDate; QueueSubJobTask::gFilterScheduleDate + Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: QueueSubJobTask::gFilterScheduleDate#27, fn:Get, fn:ScriptParameter
+        Field table=QueueSubJobTask id=27 name=gFilterScheduleDate
+   2    Refresh Object [ Object Name: "QueueSubJobTask"; Repetition: 1 ]
+        DisableStepCollapsed state=False

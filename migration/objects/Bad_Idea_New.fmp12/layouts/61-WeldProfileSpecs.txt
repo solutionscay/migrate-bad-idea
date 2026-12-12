@@ -1,0 +1,27 @@
+# layout 61: WeldProfileSpecs
+# file: Bad Idea New.fmp12
+# folder: Profiles / Weld
+# source: LayoutCatalog/Layout[@id=61]
+# objects: 5
+# theme: Cool
+# folder group: id=67 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=61 name=WeldProfileSpecs
+  Table id=1065144 name=WeldProfileSpecs
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=15 LabelKey=0 flags=8320 bounds=21,0,39,120
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: WeldProfileSpecs::WeldProfileID#6
+  Object type=Field key=16 LabelKey=0 flags=8320 bounds=21,120,39,240
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: WeldProfileSpecs::WelderID#7
+  Object type=Field key=26 LabelKey=0 flags=8320 bounds=21,240,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: WeldProfileSpecs::Amperage#15
+  Object type=Field key=27 LabelKey=0 flags=8320 bounds=21,360,39,480
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: WeldProfileSpecs::Wire#16
+  Object type=Field key=28 LabelKey=0 flags=8320 bounds=21,480,39,600
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: WeldProfileSpecs::Gas#17

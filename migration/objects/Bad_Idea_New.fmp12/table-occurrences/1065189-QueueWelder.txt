@@ -1,0 +1,20 @@
+# table occurrence 1065189: QueueWelder
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065189]
+# base table: Bad_Idea_New.fmp12/tables/168-Welder.txt
+
+Table id=1065189 color=#787878 baseTableId=168 baseTable=Welder name=QueueWelder
+
+relationships: 1
+
+Relationship id=132
+  LeftTable cascadeCreate=False cascadeDelete=False name=WeldQueueProfileSpecs to=1065187 base=Bad_Idea_New.fmp12/tables/163-WeldProfileSpecs.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueWelder to=1065189 base=Bad_Idea_New.fmp12/tables/168-Welder.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=WeldQueueProfileSpecs id=7 name=WelderID
+      RightField
+        Field table=QueueWelder id=6 name=WelderID

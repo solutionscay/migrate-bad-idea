@@ -1,0 +1,18 @@
+# table 162: FinishingContainers
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=162]
+# fields: 2
+# records: 3
+
+Field id=6 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Binary fieldType=Normal name=Container
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage maxRepetition=1
+  DisplayNames enable=False
+

@@ -1,0 +1,25 @@
+# script 53: 27 SelectRecordInLaserSchedule
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=53]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+   2    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+   3    Exit Loop If [ LaserQueueJob::JobID = Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: LaserQueueJob::JobID#6, fn:Get, fn:ScriptParameter
+   4    Go to Record/Request/Page
+        [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+   5    End Loop
+        DisableStepCollapsed state=False

@@ -1,0 +1,20 @@
+# script 74: Show All On Screen
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=74]
+# steps: 3 (0 disabled)
+# options: includeInMenu=True SiriShortcutVisible=False runFullAccess=False
+
+   1    Show/Hide Menubar
+        [ Show ]
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   2    Show/Hide Toolbars
+        [ Include Edit Record Toolbar; Lock; Show ]
+        IncludeEditRecordToolbar state=True
+        Lock state=True
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   3    Allow Formatting Bar [ On ]
+        Set state=True
+        DisableStepCollapsed state=False

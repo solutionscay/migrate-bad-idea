@@ -1,0 +1,111 @@
+# layout 30: Product
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=30]
+# objects: 38
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=30 name=Product
+  Table id=1065108 name=JobProduct
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Text key=1 LabelKey=0 bounds=120,53,142,127
+    Text: ProductID
+  Object type=Field key=2 LabelKey=1 bounds=114,138,146,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::ProductID#6
+  Object type=Text key=3 LabelKey=0 bounds=156,42,178,127
+    Text: Description
+  Object type=Field key=4 LabelKey=3 bounds=150,138,182,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::Description#7
+  Object type=Text key=13 LabelKey=0 bounds=336,0,358,143
+    Text: gFilterWeldProfileID
+  Object type=Field key=14 LabelKey=13 bounds=330,138,362,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobProduct::gFilterWeldProfileID#12
+  Object type=Text key=23 LabelKey=0 bounds=516,15,538,127
+    Text: FinishingStatus
+  Object type=Field key=24 LabelKey=23 bounds=510,138,542,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::FinishingStatus#17
+  Object type=Text key=25 LabelKey=0 bounds=552,60,574,127
+    Text: TapTime
+  Object type=Field key=26 LabelKey=25 bounds=546,138,578,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::TapTime#18
+  Object type=Text key=27 LabelKey=0 bounds=588,20,610,127
+    Text: FinishingNotes
+  Object type=Field key=28 LabelKey=27 bounds=582,138,614,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::FinishingNotes#19
+  Object type=Text key=29 LabelKey=0 bounds=624,56,646,127
+    Text: chkBrake
+  Object type=Field key=30 LabelKey=29 bounds=618,138,650,217
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkBrake#36
+  Object type=Text key=31 LabelKey=0 bounds=660,64,682,127
+    Text: chkWeld
+  Object type=Field key=32 LabelKey=31 bounds=654,138,686,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkWeld#37
+  Object type=Text key=33 LabelKey=0 bounds=696,65,718,127
+    Text: chkBlast
+  Object type=Field key=34 LabelKey=33 bounds=690,138,722,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkBlast#38
+  Object type=Text key=35 LabelKey=0 bounds=732,73,754,127
+    Text: chkTap
+  Object type=Field key=36 LabelKey=35 bounds=726,138,758,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkTap#39
+  Object type=Text key=37 LabelKey=0 bounds=768,37,790,127
+    Text: chkFinishing
+  Object type=Field key=38 LabelKey=37 bounds=762,138,794,391
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkFinishing#40
+  Object type=Text key=41 LabelKey=0 bounds=804,51,826,127
+    Text: cAvgWeld
+  Object type=Field key=42 LabelKey=41 bounds=798,138,830,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::cAvgWeld#46
+  Object type=Text key=43 LabelKey=0 bounds=840,52,862,127
+    Text: cAvgBlast
+  Object type=Field key=44 LabelKey=43 bounds=834,138,866,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::cAvgBlast#47
+  Object type=Text key=45 LabelKey=0 bounds=876,60,898,127
+    Text: cAvgTap
+  Object type=Field key=46 LabelKey=45 bounds=870,138,902,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::cAvgTap#48
+  Object type=Text key=47 LabelKey=0 bounds=912,24,934,127
+    Text: cAvgFinishing
+  Object type=Field key=48 LabelKey=47 bounds=906,138,938,259
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::cAvgFinishing#49
+  Object type=Field key=150 LabelKey=0 flags=8320 bounds=25,350,47,470
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobProduct::BrakeProfileID#42
+  Object type=Field key=151 LabelKey=0 flags=8320 bounds=25,470,47,590
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobProduct::BlastProfileID#43
+  Object type=Field key=133 LabelKey=0 flags=12416 bounds=25,980,47,1061
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: JobProduct::chkLaser#41
+  Object type=Field key=78 LabelKey=0 flags=8320 bounds=25,590,47,682
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobProduct::chkSubProcesses#32
+  Object type=Field key=174 LabelKey=0 flags=12416 bounds=25,1582,47,1702
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobProduct::gFilterSheet#30
+  Object type=Field key=175 LabelKey=0 flags=12416 bounds=25,1702,47,1822
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobProduct::gFilterProduct#22
+  Object type=Field key=176 LabelKey=0 flags=12416 bounds=25,1822,47,1942
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: JobProduct::gFilterDescription#23
+  Object type=Field key=185 LabelKey=0 flags=8320 bounds=25,682,47,785
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobProduct::cAvgBrake#44

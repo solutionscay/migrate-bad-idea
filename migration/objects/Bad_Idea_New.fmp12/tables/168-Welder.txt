@@ -1,0 +1,12 @@
+# table 168: Welder
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=168]
+# fields: 1
+# records: 2
+
+Field id=6 dataType=Text fieldType=Normal name=WelderID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

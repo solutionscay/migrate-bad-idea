@@ -1,0 +1,23 @@
+# script 30: ScreenSetup
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=30]
+# steps: 4 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Show/Hide Menubar
+        [ Show ]
+        Lock state=False
+        DisableStepCollapsed state=False
+        ShowHide value=Show
+   2    Show/Hide Toolbars
+        [ Include Edit Record Toolbar; Lock; Hide ]
+        IncludeEditRecordToolbar state=True
+        Lock state=True
+        DisableStepCollapsed state=False
+        ShowHide value=Hide
+   3    Allow Formatting Bar [ Off ]
+        Set state=False
+        DisableStepCollapsed state=False
+   4    Perform Script [ “29 GetLaserQueue” ]
+        DisableStepCollapsed state=False
+        Script id=60 name="29 GetLaserQueue"

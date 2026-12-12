@@ -1,0 +1,345 @@
+# script 8: 2 Copy SubJobs
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=8]
+# steps: 94 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Variable [ $CutSheetID; Value:Job::CutSheetID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::CutSheetID#17
+        Repetition
+          Calculation:
+            | 1
+        Name: $CutSheetID
+   2    Set Variable [ $JobID; Value:Job::JobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::JobID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $JobID
+   3    Set Variable [ $QuantitySheets; Value:Job::cSheetsNeededForJob ]
+        DisableStepCollapsed state=False
+        Value
+          refs: Job::cSheetsNeededForJob#18
+        Repetition
+          Calculation:
+            | 1
+        Name: $QuantitySheets
+   4    Set Field [ Job::JobStatusID; "In Queue" ]
+        DisableStepCollapsed state=False
+        Field table=Job id=11 name=JobStatusID
+   5    Set Field [ Job::LaserStatus; "Ready" ]
+        DisableStepCollapsed state=False
+        Field table=Job id=27 name=LaserStatus
+   6    Go to Layout [ “Quantity” (QuantityPerSheet) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=34 name=Quantity
+   7    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   8    Set Field [ QuantityPerSheet::CutSheetID; $CutSheetID ]
+        DisableStepCollapsed state=False
+        Field table=QuantityPerSheet id=6 name=CutSheetID
+   9    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  10    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  11    Loop [ Flush: Always ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  12    Set Variable [ $ProductID; Value:QuantityPerSheet::ProductID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QuantityPerSheet::ProductID#7
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProductID
+  13    Set Variable [ $Quantity; Value:$QuantitySheets * QuantityPerSheet::Quantity ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QuantityPerSheet::Quantity#8
+        Repetition
+          Calculation:
+            | 1
+        Name: $Quantity
+  14    Go to Layout [ “SubJob” (SubJob) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=80 name=SubJob
+  15    New Record/Request
+        DisableStepCollapsed state=False
+  16    Set Field [ SubJob::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=7 name=ProductID
+  17    Set Field [ SubJob::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=6 name=JobID
+  18 // Set Field [ SubJob::cProcessID; "Laser" ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=8 name=cProcessID
+  19    Set Field [ SubJob::PartQuantity; $Quantity ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=10 name=PartQuantity
+  20    Set Field [ SubJob::SheetQuantity; $QuantitySheets ]
+        DisableStepCollapsed state=False
+        Field table=SubJob id=12 name=SheetQuantity
+  21    Commit Records/Requests
+        [ No dialog ]
+        NoInteract state=True
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  22    Go to Layout [ “SubJobTask” (SubJobTask) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=81 name=SubJobTask
+  23    New Record/Request
+        DisableStepCollapsed state=False
+  24    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  25    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  26    Set Field [ SubJobTask::ProcessID; "Laser" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  27    Set Field [ SubJobTask::TaskStatusID; "Ready" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  28    Commit Records/Requests
+        [ No dialog ]
+        NoInteract state=True
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  29    Go to Layout [ “Product” (JobProduct) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=30 name=Product
+  30    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+  31    Set Field [ JobProduct::ProductID; "=" & $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=JobProduct id=6 name=ProductID
+  32    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  33    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  34    Set Variable [ $checks; Value:JobProduct::chkSubProcesses ]
+        DisableStepCollapsed state=False
+        Value
+          refs: JobProduct::chkSubProcesses#32
+        Repetition
+          Calculation:
+            | 1
+        Name: $checks
+  35    Go to Layout [ “SubJobTask” (SubJobTask) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=81 name=SubJobTask
+  36    If [ FilterValues ( $checks; "Brake") = "Brake¶" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:FilterValues
+  37    New Record/Request
+        DisableStepCollapsed state=False
+  38    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  39    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  40    Set Field [ SubJobTask::ProcessID; "Brake" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  41    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  42    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  43    End If
+        DisableStepCollapsed state=False
+  44    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  45    If [ FilterValues ( $checks; "Weld") = "Weld¶" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:FilterValues
+  46    New Record/Request
+        DisableStepCollapsed state=False
+  47    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  48    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  49    Set Field [ SubJobTask::ProcessID; "Weld" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  50    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  51    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  52    End If
+        DisableStepCollapsed state=False
+  53    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  54    If [ FilterValues ( $checks; "Blast") = "Blast¶" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:FilterValues
+  55    New Record/Request
+        DisableStepCollapsed state=False
+  56    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  57    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  58    Set Field [ SubJobTask::ProcessID; "Blast" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  59    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  60    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  61    End If
+        DisableStepCollapsed state=False
+  62    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  63    If [ FilterValues ( $checks; "Tap") = "Tap¶" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:FilterValues
+  64    New Record/Request
+        DisableStepCollapsed state=False
+  65    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  66    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  67    Set Field [ SubJobTask::ProcessID; "Tap" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  68    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  69    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  70    End If
+        DisableStepCollapsed state=False
+  71    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  72    If [ FilterValues ( $checks; "Finishing") = "Finishing¶" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:FilterValues
+  73    New Record/Request
+        DisableStepCollapsed state=False
+  74    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  75    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  76    Set Field [ SubJobTask::ProcessID; "Finishing" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  77    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  78    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  79    End If
+        DisableStepCollapsed state=False
+  80    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  81    New Record/Request
+        DisableStepCollapsed state=False
+  82    Set Field [ SubJobTask::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=6 name=ProductID
+  83    Set Field [ SubJobTask::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=7 name=JobID
+  84    Set Field [ SubJobTask::ProcessID; "Completed" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=8 name=ProcessID
+  85    Set Field [ SubJobTask::TaskStatusID; "Waiting" ]
+        DisableStepCollapsed state=False
+        Field table=SubJobTask id=9 name=TaskStatusID
+  86    Commit Records/Requests
+        NoInteract state=False
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  87    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  88    Go to Layout [ “Quantity” (QuantityPerSheet) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=34 name=Quantity
+  89    Go to Record/Request/Page
+        [ Next; Exit after last ]
+        NoInteract state=False
+        Exit state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=Next
+  90    End Loop
+        DisableStepCollapsed state=False
+  91    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+  92    Commit Records/Requests
+        [ No dialog ]
+        NoInteract state=True
+        Option state=False
+        ESSForceCommit state=False
+        DisableStepCollapsed state=False
+  93    #
+        DisableStepCollapsed state=False
+        Restore state=False
+  94    #
+        DisableStepCollapsed state=False
+        Restore state=False

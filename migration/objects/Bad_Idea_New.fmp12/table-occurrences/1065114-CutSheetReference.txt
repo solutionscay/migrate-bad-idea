@@ -1,0 +1,20 @@
+# table occurrence 1065114: CutSheetReference
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065114]
+# base table: Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+
+Table id=1065114 color=#3F691E baseTableId=151 baseTable=CutSheet name=CutSheetReference
+
+relationships: 1
+
+Relationship id=37
+  LeftTable cascadeCreate=False cascadeDelete=False name=ProductOnSheet to=1065109 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetReference to=1065114 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=ProductOnSheet id=6 name=CutSheetID
+      RightField
+        Field table=CutSheetReference id=6 name=CutSheetID

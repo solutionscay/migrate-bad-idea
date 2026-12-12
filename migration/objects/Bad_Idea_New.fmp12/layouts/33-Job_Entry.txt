@@ -1,0 +1,577 @@
+# layout 33: Job Entry
+# file: Bad Idea New.fmp12
+# source: LayoutCatalog/Layout[@id=33]
+# objects: 128
+# theme: Cool
+
+Layout width=1900 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=33 name="Job Entry"
+  Table id=1065107 name=Job
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=GroupButton key=336 LabelKey=0 bounds=388,17,726,605
+    GroupButtonObj numOfObjs=2
+      Object type=Rect key=190 LabelKey=0 bounds=388,17,726,605
+      Object type=Text key=191 LabelKey=0 bounds=393,505,419,595
+        Text: "Item Detail"
+  Object type=GroupButton key=335 LabelKey=0 bounds=230,624,958,1885
+    GroupButtonObj numOfObjs=2
+      Object type=Rect key=197 LabelKey=0 bounds=230,624,958,1885
+      Object type=Text key=198 LabelKey=0 bounds=235,1746,261,1881
+        Text: "Cut Sheet Detail"
+  Object type=Rect key=189 LabelKey=0 bounds=230,17,372,605
+  Object type=Field key=2 LabelKey=3 flags=8 bounds=263,133,286,212
+    FieldObj numOfReps=1 flags=1048612 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::JobID#6
+  Object type=Text key=3 LabelKey=0 bounds=267,85,285,123
+    Text: JobID
+  Object type=Field key=4 LabelKey=5 bounds=420,133,443,373
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=27 name="1 ResetCutSheetID"
+        TriggerText: "1 ResetCutSheetID"
+    FieldObj numOfReps=1 flags=527392 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::ProductID#7
+      ValueList: vlProductID#6
+  Object type=Text key=5 LabelKey=0 bounds=424,58,442,123
+    Text: ProductID
+  Object type=Field key=7 LabelKey=8 bounds=470,133,493,174
+    FieldObj numOfReps=1 flags=1048608 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::QuantityOrdered#8
+      Display: number flags=8 negativeStyle=0 currencySymbol=# thousandsSep=, decimalPoint=. negativeColor=#DD000000 decimalDigits=0 trueString=Yes falseString=No
+  Object type=Text key=8 LabelKey=0 bounds=474,6,493,123
+    Text flags=2: "Order Quantity"
+  Object type=Field key=14 LabelKey=15 flags=8 bounds=445,133,468,373
+    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: JobProduct::Description#7
+  Object type=Text key=15 LabelKey=0 bounds=449,34,471,123
+    Text flags=2: Description
+  Object type=Portal key=48 LabelKey=0 bounds=263,1106,395,1672
+    PortalObj portalFlags=25 numOfRows=5 initialRow=1
+      TableAliasKey: ProductsOnCutSheetOnJob
+      FieldList
+        Field table=CutSheetProduct id=6 name=ProductID
+        Field table=CutSheetProduct id=7 name=Description
+        Field table=ProductsOnCutSheetOnJob id=8 name=Quantity
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Ascending
+          PrimaryField
+            Field table=ProductsOnCutSheetOnJob id=7 name=ProductID
+      Object type=Field key=49 LabelKey=0 flags=8 bounds=266,1159,288,1323
+        FieldObj numOfReps=1 flags=8244 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: CutSheetProduct::ProductID#6
+      Object type=Field key=50 LabelKey=0 flags=8 bounds=266,1324,288,1649
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: CutSheetProduct::Description#7
+      Object type=Field key=51 LabelKey=0 flags=8 bounds=266,1112,288,1140
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: ProductsOnCutSheetOnJob::Quantity#8
+  Object type=Field key=56 LabelKey=57 bounds=263,752,287,1077
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=50 name="24 RefreshLaser"
+        TriggerText: "24 RefreshLaser"
+    FieldObj numOfReps=1 flags=1573922 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::CutSheetID#17
+      ValueList: vlCutSheetDropDownJobforJob#30
+  Object type=Text key=57 LabelKey=0 flags=8 bounds=267,627,285,744
+    Text flags=2: "Cut Sheet Variant"
+  Object type=Text key=59 LabelKey=0 bounds=344,626,362,738
+    Text flags=2: "Sheets Needed"
+  Object type=Field key=60 LabelKey=59 flags=8 bounds=340,752,363,791
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::cSheetsNeededForJob#18
+  Object type=Button key=78 LabelKey=0 flags=12 bounds=263,1681,395,1863
+    Text flags=2: "Move To Job Queue"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “2 Copy SubJobs” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=8 name="2 Copy SubJobs"
+    HideCondition findMode=False
+      Calculation:
+        | Count(SubJob::gFilterReady)  ≠ 0
+        refs: fn:Count, SubJob::gFilterReady#14
+  Object type=Text key=91 LabelKey=0 bounds=317,80,336,123
+    Text: Status
+  Object type=Field key=94 LabelKey=0 bounds=313,133,336,250
+    FieldObj numOfReps=1 flags=525360 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::JobStatusID#11
+      ValueList: vlJobEntryQueueStatus#35
+  Object type=Field key=126 LabelKey=0 flags=8 bounds=171,445,194,645
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=6 name=FilterJobEntry
+        TriggerText: "FilterJobEntry"
+    FieldObj numOfReps=1 flags=527408 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: Job::gFilterStatus#21
+      ValueList: vlStatus#20
+  Object type=Text key=127 LabelKey=0 bounds=174,392,192,435
+    Text style="• Navigation Part Text": Status
+  Object type=Field key=128 LabelKey=129 flags=8 bounds=420,643,936,1863
+    FieldObj numOfReps=1 flags=1048630 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: CutSheetOnJob::Image#12
+  Object type=Text key=129 LabelKey=0 bounds=398,643,416,761
+    Text flags=2: "Cut Sheet Image"
+  Object type=Field key=138 LabelKey=139 flags=8 bounds=495,133,710,595
+    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: JobProduct::image#24
+  Object type=Text key=139 LabelKey=0 bounds=496,69,515,123
+    Text flags=2: Image
+  Object type=Field key=155 LabelKey=156 bounds=263,312,286,595
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Customer#9
+  Object type=Text key=156 LabelKey=0 bounds=267,235,285,299
+    Text: Customer
+  Object type=Field key=163 LabelKey=164 bounds=313,506,336,595
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::ShippingID#14
+      ValueList: vlShipping#31
+  Object type=Text key=164 LabelKey=0 bounds=317,432,335,503
+    Text: ShippingID
+  Object type=Field key=167 LabelKey=168 bounds=288,133,311,595
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Description#10
+  Object type=Text key=168 LabelKey=0 bounds=291,23,310,123
+    Text: "Job Description"
+  Object type=Field key=174 LabelKey=175 name=LaserID bounds=315,752,338,902
+    FieldObj numOfReps=1 flags=527408 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::LaserID#36
+      ValueList: vlLaserAvailable#39
+  Object type=Text key=175 LabelKey=0 bounds=319,704,338,743
+    Text: Laser
+  Object type=Text key=188 LabelKey=0 bounds=235,511,261,595
+    Text: "Job Detail"
+  Object type=Rect key=192 LabelKey=0 bounds=743,17,958,605
+  Object type=Portal key=73 LabelKey=0 name=portalSubJobQueue bounds=804,29,936,595
+    PortalObj portalFlags=25 numOfRows=5 initialRow=1
+      TableAliasKey: SubJob
+      FieldList
+        Field table=SubJob id=7 name=ProductID
+        Field table=SubJob id=10 name=PartQuantity
+        Field table=JobSubJobProduct id=7 name=Description
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Ascending
+          PrimaryField
+            Field table=SubJob id=7 name=ProductID
+      Object type=Field key=75 LabelKey=0 flags=8 bounds=807,79,829,243
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: SubJob::ProductID#7
+      Object type=Field key=145 LabelKey=0 flags=8 bounds=807,37,829,65
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: SubJob::PartQuantity#10
+      Object type=Field key=147 LabelKey=0 flags=8 bounds=807,243,829,568
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+          Field: JobSubJobProduct::Description#7
+  Object type=Text key=193 LabelKey=0 bounds=748,503,774,595
+    Text: "Job Queue"
+  Object type=Text key=194 LabelKey=0 bounds=781,37,800,65
+    Text flags=2: Qty
+  Object type=Text key=195 LabelKey=0 bounds=781,79,800,243
+    Text flags=2: "Product ID"
+  Object type=Text key=196 LabelKey=0 bounds=781,243,799,382
+    Text flags=2: "Product Description"
+  Object type=Field key=200 LabelKey=0 flags=8 bounds=316,1037,339,1077
+    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QuantityPerSheet::Quantity#8
+  Object type=Text key=201 LabelKey=0 bounds=319,916,338,1028
+    Text flags=2: "Parts Per Sheet"
+  Object type=Field key=202 LabelKey=203 flags=8 bounds=289,752,313,1077
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=50 name="24 RefreshLaser"
+        TriggerText: "24 RefreshLaser"
+    FieldObj numOfReps=1 flags=1573940 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: CutSheetOnJob::Description#8
+      ValueList: vlCutSheetDropDownJobforJob#30
+  Object type=Text key=203 LabelKey=0 flags=8 bounds=293,671,311,744
+    Text flags=2: Description
+  Object type=Text key=209 LabelKey=0 bounds=368,655,388,743
+    Text: "Avg Cut Time"
+  Object type=Field key=210 LabelKey=211 flags=8 bounds=366,1023,389,1077
+    FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::cTotalEstimatedJobTime#43
+      Display: time flags=146 hourStyle=0 minsecStyle=0 separator=: amString=" AM" pmString=" PM" ampmString=""
+  Object type=Text key=211 LabelKey=0 bounds=369,884,389,1013
+    Text flags=2: "Estimated Cut Time"
+  Object type=Text key=212 LabelKey=0 bounds=244,1112,263,1140
+    Text flags=2: Qty
+  Object type=Text key=213 LabelKey=0 bounds=244,1159,263,1323
+    Text flags=2: "Product ID"
+  Object type=Text key=214 LabelKey=0 bounds=244,1324,262,1463
+    Text flags=2: "Product Description"
+  Object type=Field key=240 LabelKey=0 bounds=338,313,361,402
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::DueDate#12
+      Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Text key=241 LabelKey=0 bounds=342,241,364,303
+    Text flags=2: "Due Date"
+  Object type=Field key=242 LabelKey=0 flags=8 bounds=338,506,361,595
+    FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=6(drop-down-calendar) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::StartDate#25
+      Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+  Object type=Field key=243 LabelKey=0 bounds=338,133,361,187
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=2(pop-up-menu) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: Job::Priority#13
+      ValueList: vlPriority#8
+  Object type=Text key=244 LabelKey=0 bounds=342,433,360,500
+    Text flags=2: "Start Date"
+  Object type=Text key=245 LabelKey=0 bounds=342,73,360,123
+    Text flags=2: Priority
+  Object type=GroupButton key=249 LabelKey=0 bounds=6,53,45,1471
+    GroupButtonObj numOfObjs=6
+      Object type=Button key=250 LabelKey=0 flags=8 bounds=6,53,45,181
+        Text flags=2: "Master Job Queue"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Master Job Queue” (JobQueue) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=75 name="Master Job Queue"
+      Object type=Button key=251 LabelKey=0 flags=8 bounds=6,206,45,334
+        Text flags=2: "Job Entry"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=6 name="Go to Layout"
+            StepText: Go to Layout [ “Job Entry” (Job) ]
+            DisableStepCollapsed state=False
+            LayoutDestination value=SelectedLayout
+            Layout id=33 name="Job Entry"
+      Object type=ButtonBar key=252 LabelKey=0 flags=8 bounds=6,445,45,907
+        ButtonBarObj segmentKey=0
+          Object type=Button key=253 LabelKey=0 bounds=8,447,43,523
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Laser Scheduling” (LaserQueueJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=117 name="Laser Scheduling"
+            LabelCalc
+              Calculation:
+                | "Laser"
+          Object type=Button key=254 LabelKey=0 bounds=8,523,43,599
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Brake Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=128 name="Brake Scheduling"
+            LabelCalc
+              Calculation:
+                | "Brake"
+          Object type=Button key=255 LabelKey=0 bounds=8,599,43,676
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Weld Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=158 name="Weld Scheduling"
+            LabelCalc
+              Calculation:
+                | "Weld"
+          Object type=Button key=256 LabelKey=0 bounds=8,676,43,753
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Blast Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=159 name="Blast Scheduling"
+            LabelCalc
+              Calculation:
+                | "Blast"
+          Object type=Button key=257 LabelKey=0 bounds=8,753,43,829
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Tap Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=161 name="Tap Scheduling"
+            LabelCalc
+              Calculation:
+                | "Tap"
+          Object type=Button key=258 LabelKey=0 bounds=8,829,43,905
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=160 name="Finishing Scheduling"
+            LabelCalc
+              Calculation:
+                | "Finishing"
+      Object type=Text key=259 LabelKey=0 bounds=16,359,35,438
+        Text style="• Navigation Part Text": Scheduling
+      Object type=ButtonBar key=260 LabelKey=0 flags=8 bounds=6,1009,45,1471
+        ButtonBarObj segmentKey=0
+          Object type=Button key=261 LabelKey=0 bounds=8,1011,43,1087
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Laser Queue” (LaserQueueJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=87 name="Laser Queue"
+            LabelCalc
+              Calculation:
+                | "Laser"
+          Object type=Button key=262 LabelKey=0 bounds=8,1087,43,1164
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Brake Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=133 name="Brake Queue"
+            LabelCalc
+              Calculation:
+                | "Brake"
+          Object type=Button key=263 LabelKey=0 bounds=8,1164,43,1240
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Weld Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=146 name="Weld Queue"
+            LabelCalc
+              Calculation:
+                | "Weld"
+          Object type=Button key=264 LabelKey=0 bounds=8,1240,43,1316
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Blast Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=155 name="Blast Queue"
+            LabelCalc
+              Calculation:
+                | "Blast"
+          Object type=Button key=265 LabelKey=0 bounds=8,1316,43,1393
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Tap Queue” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=156 name="Tap Queue"
+            LabelCalc
+              Calculation:
+                | "Tap"
+          Object type=Button key=266 LabelKey=0 bounds=8,1393,43,1469
+            Text flags=2
+            ButtonObj buttonFlags=2 iconSize=10 displayType=0
+              Step enable=True id=6 name="Go to Layout"
+                StepText: Go to Layout [ “Finishing Scheduling” (QueueSubJob) ]
+                DisableStepCollapsed state=False
+                LayoutDestination value=SelectedLayout
+                Layout id=160 name="Finishing Scheduling"
+            LabelCalc
+              Calculation:
+                | "Finishing"
+      Object type=Text key=267 LabelKey=0 bounds=16,923,34,1002
+        Text flags=2 style="• Navigation Part Text": Queues
+  Object type=Button key=268 LabelKey=0 flags=8 bounds=6,1725,44,1853
+    Text flags=2: "Part Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “Parts Entry” (ProductEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Parts Entry"
+  Object type=Button key=269 LabelKey=0 flags=8 bounds=6,1589,44,1717
+    Text flags=2: "Cut Sheet Entry"
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=6 name="Go to Layout"
+        StepText: Go to Layout [ “CutSheet Entry” (CutSheetEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=44 name="CutSheet Entry"
+  Object type=Field key=122 LabelKey=0 flags=8 bounds=116,445,139,645
+    ScriptTriggers
+      Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+        Script id=6 name=FilterJobEntry
+        TriggerText: "FilterJobEntry"
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: Job::gFilterJobID#22
+  Object type=Field key=123 LabelKey=0 flags=8 bounds=144,445,167,645
+    ScriptTriggers
+      Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+        Script id=6 name=FilterJobEntry
+        TriggerText: "FilterJobEntry"
+    FieldObj numOfReps=1 flags=527408 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: Job::gFilterProductID#23
+      ValueList: vlProductID#6
+  Object type=Text key=124 LabelKey=0 bounds=119,392,137,434
+    Text style="• Navigation Part Text": "Job ID"
+  Object type=Text key=125 LabelKey=0 bounds=147,385,165,437
+    Text style="• Navigation Part Text": Product
+  Object type=GroupButton key=337 LabelKey=0 bounds=69,13,186,385
+    GroupButtonObj numOfObjs=2
+      Object type=Text key=141 LabelKey=0 bounds=69,13,130,385
+        Text flags=2 style="• Header Text": "Job Entry"
+      Object type=Button key=173 LabelKey=0 flags=8 bounds=135,100,186,298
+        Text flags=2: "New Job"
+        ButtonObj buttonFlags=0 iconSize=12 displayType=0
+          Step enable=True id=7 name="New Record/Request"
+            StepText: New Record/Request
+            DisableStepCollapsed state=False
+  Object type=Graphic key=187 LabelKey=0 bounds=85,1770,167,1890
+    GraphicObj pictFormat=3 mixColor=#0
+      Image name="Bad Idea Logo.png"
+  Object type=Button key=247 LabelKey=0 flags=8 bounds=88,581,111,645
+    Text flags=2: Reset
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “29 GetLaserQueue” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=60 name="29 GetLaserQueue"
+  Object type=GroupButton key=302 LabelKey=0 bounds=68,660,194,1760
+    GroupButtonObj numOfObjs=11
+      Object type=GroupButton key=303 LabelKey=0 flags=8 bounds=68,1214,87,1299
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobStatus::Sequence ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobStatus id=8 name=Sequence
+          Object type=Text key=304 LabelKey=0 bounds=68,1214,87,1299
+            Text flags=2: Status
+      Object type=Portal key=305 LabelKey=0 bounds=88,660,194,1760
+        PortalObj portalFlags=21 numOfRows=4 initialRow=1
+          TableAliasKey: Job
+          FieldList
+            Field table=Job id=6 name=JobID
+            Field table=Job id=11 name=JobStatusID
+            Field table=Job id=10 name=Description
+            Field table=Job id=31 name=cMinProcessSequenceStatus
+            Field table=Job id=12 name=DueDate
+            Field table=Job id=13 name=Priority
+            Field table=Job id=7 name=ProductID
+            Field table=Job id=25 name=StartDate
+            Field table=Job id=9 name=Customer
+            Field table=Job id=29 name=cMinProcessID
+          Object type=Field key=306 LabelKey=0 flags=8 bounds=91,663,114,730
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::JobID#6
+          Object type=Field key=307 LabelKey=0 flags=8 bounds=91,1291,114,1403
+            FieldObj numOfReps=1 flags=1048612 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::JobStatusID#11
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=308 LabelKey=0 flags=8 bounds=91,730,114,913
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::Description#10
+          Object type=Field key=309 LabelKey=0 flags=8 bounds=91,1213,114,1298
+            FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::cMinProcessSequenceStatus#31
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=310 LabelKey=0 flags=8 bounds=91,1642,114,1736
+            FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::DueDate#12
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=311 LabelKey=0 flags=8 bounds=91,1090,114,1144
+            FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::Priority#13
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=312 LabelKey=0 flags=8 bounds=91,910,114,1086
+            FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::ProductID#7
+          Object type=Field key=313 LabelKey=0 flags=8 bounds=91,1548,114,1642
+            FieldObj numOfReps=1 flags=1048612 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::StartDate#25
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"; time flags=150 hourStyle=0 minsecStyle=1 separator=: amString=" AM" pmString=" PM" ampmString=""
+          Object type=Field key=314 LabelKey=0 flags=8 bounds=91,1405,114,1546
+            FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::Customer#9
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+          Object type=Field key=315 LabelKey=0 flags=8 bounds=91,1143,114,1216
+            FieldObj numOfReps=1 flags=1048628 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+              Field: Job::cMinProcessID#29
+              Display: date format=7 monthStyle=0 dayStyle=1 separator=/ elements=3,6,1,8 separators="|, | |, |"
+      Object type=GroupButton key=316 LabelKey=0 flags=8 bounds=68,664,87,731
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::JobID ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=6 name=JobID
+          Object type=Text key=317 LabelKey=0 bounds=68,664,87,731
+            Text flags=2: "Job ID"
+      Object type=GroupButton key=318 LabelKey=0 flags=8 bounds=68,731,87,907
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::Description ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=10 name=Description
+          Object type=Text key=319 LabelKey=0 bounds=68,731,87,907
+            Text flags=2: "Job Description"
+      Object type=GroupButton key=320 LabelKey=0 flags=8 bounds=68,911,87,1088
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::ProductID ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=7 name=ProductID
+          Object type=Text key=321 LabelKey=0 bounds=68,911,87,1088
+            Text flags=2: Product
+      Object type=GroupButton key=322 LabelKey=0 flags=8 bounds=68,1292,87,1404
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::ProductID ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=7 name=ProductID
+          Object type=Text key=323 LabelKey=0 bounds=68,1292,87,1404
+            Text flags=2: "Job Status"
+      Object type=GroupButton key=324 LabelKey=0 flags=8 bounds=68,1549,87,1643
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::StartDate ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=25 name=StartDate
+          Object type=Text key=325 LabelKey=0 bounds=68,1549,87,1643
+            Text flags=2: "Start Date"
+      Object type=GroupButton key=326 LabelKey=0 flags=8 bounds=68,1643,87,1737
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::DueDate ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=12 name=DueDate
+          Object type=Text key=327 LabelKey=0 bounds=68,1643,87,1737
+            Text flags=2: Due
+      Object type=GroupButton key=328 LabelKey=0 flags=8 bounds=68,1091,87,1145
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::Priority ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=13 name=Priority
+          Object type=Text key=329 LabelKey=0 bounds=68,1091,87,1145
+            Text flags=2: Priority
+      Object type=GroupButton key=330 LabelKey=0 flags=8 bounds=68,1153,86,1215
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; QueueSubJob::cProcessIDSequence ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=QueueSubJob id=23 name=cProcessIDSequence
+          Object type=Text key=331 LabelKey=0 bounds=68,1153,86,1215
+            Text flags=2: "Min Task"
+      Object type=GroupButton key=332 LabelKey=0 flags=8 bounds=68,1405,87,1546
+        GroupButtonObj numOfObjs=1
+          Step enable=True id=154 name="Sort Records by Field"
+            StepText: Sort Records by Field [ Ascending; JobQueue::LaserID ]
+            DisableStepCollapsed state=False
+            SortRecordsByField value=SortAscending
+            Field table=JobQueue id=36 name=LaserID
+          Object type=Text key=333 LabelKey=0 bounds=68,1405,87,1546
+            Text flags=2: Customer

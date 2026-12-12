@@ -1,0 +1,18 @@
+# table 174: Shipping
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=174]
+# fields: 2
+# records: 3
+
+Field id=6 dataType=Text fieldType=Normal name=ShippingID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=8 dataType=Text fieldType=Normal name=Description
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

@@ -1,0 +1,51 @@
+# layout 103: LaserSubJobQueue
+# file: Bad Idea New.fmp12
+# folder: Table Views / LaserQueue
+# source: LayoutCatalog/Layout[@id=103]
+# objects: 13
+# theme: Cool
+# folder group: id=106 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=103 name=LaserSubJobQueue
+  Table id=1065176 name=LaserSubJobQueue
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=21,0,39,47
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::JobID#6
+  Object type=Field key=4 LabelKey=0 flags=8320 bounds=21,47,39,112
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::ProductID#7
+  Object type=Field key=5 LabelKey=0 flags=8320 bounds=21,112,39,192
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::cProcessID#8
+  Object type=Field key=91 LabelKey=0 flags=12416 bounds=21,192,39,214
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserProcessID::Sequence#7
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=21,192,39,320
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::cProcessStatusID#9
+  Object type=Field key=94 LabelKey=0 flags=12416 bounds=21,342,39,362
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserProcessStatus::Sequence#7
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=21,320,39,360
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::PartQuantity#10
+  Object type=Field key=8 LabelKey=0 flags=8320 bounds=21,360,39,408
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserSubJobQueue::SheetQuantity#12
+  Object type=Field key=9 LabelKey=0 flags=12416 bounds=21,450,39,546
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: LaserSubJobQueue::gFilterProductID#11
+  Object type=Field key=10 LabelKey=0 flags=12416 bounds=21,546,39,626
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=0 pictFormat=5
+      Field: LaserSubJobQueue::gFilterReady#14
+  Object type=Field key=39 LabelKey=0 flags=12416 bounds=21,626,39,697
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueSubJobTask::TaskStatusID#9
+  Object type=Field key=56 LabelKey=0 flags=8320 bounds=21,408,39,528
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: LaserProduct::Description#7
+  Object type=Field key=119 LabelKey=0 flags=12416 bounds=21,817,39,937
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=1 quickFind=1 pictFormat=5
+      Field: LaserQueueSubJobTask::ProductID#6

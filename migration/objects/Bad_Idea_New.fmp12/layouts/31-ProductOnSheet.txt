@@ -1,0 +1,21 @@
+# layout 31: ProductOnSheet
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=31]
+# objects: 3
+# theme: Apex Blue
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=31 name=ProductOnSheet
+  Table id=1065109 name=ProductOnSheet
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=True showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=6 LabelKey=0 flags=8320 bounds=25,0,47,146
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductOnSheet::ProductID#7
+  Object type=Field key=7 LabelKey=0 flags=8320 bounds=25,146,47,243
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductOnSheet::Quantity#8
+  Object type=Field key=3 LabelKey=0 flags=8320 bounds=25,243,47,567
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: ProductOnSheet::CutSheetID#6

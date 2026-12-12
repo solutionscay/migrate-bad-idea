@@ -1,0 +1,27 @@
+# script 29: 15 CloseNewBrakeProfile
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=29]
+# steps: 5 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Variable [ $$BrakeProfileID; Value:BrakeProfiles::BrakeProfileID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: BrakeProfiles::BrakeProfileID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $$BrakeProfileID
+   2    Close Window [ Current Window ]
+        DisableStepCollapsed state=False
+        LimitToWindowsOfCurrentFile state=True
+        Window value=Current
+   3    Go to Layout [ “Parts Entry” (ProductEntry) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=42 name="Parts Entry"
+   4    Set Field [ ProductEntry::BrakeProfileID; $$BrakeProfileID ]
+        DisableStepCollapsed state=False
+        Field table=ProductEntry id=42 name=BrakeProfileID
+   5    Go to Object [ Object Name: "tabBrake"; Repetition: 1 ]
+        DisableStepCollapsed state=False

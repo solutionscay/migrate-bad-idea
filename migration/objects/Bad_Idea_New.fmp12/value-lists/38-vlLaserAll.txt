@@ -1,0 +1,13 @@
+# value list 38: vlLaserAll
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=38]
+
+ValueList id=38 name=vlLaserAll
+  Source value=Field
+  CustomValues
+    Text
+      | Ventis 1
+      | Ventis 2
+  PrimaryField show=True sort=True
+    Field table=Laser id=6 name=LaserID
+  ShowRelated value=False

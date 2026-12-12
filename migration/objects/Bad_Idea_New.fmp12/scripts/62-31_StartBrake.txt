@@ -1,0 +1,141 @@
+# script 62: 31 StartBrake
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=62]
+# steps: 30 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   3    If [ Get ( ScriptParameter ) = "Start" or Get ( ScriptParameter ) = "Resume" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        refs: fn:Get, fn:ScriptParameter, fn:or
+   4    Set Variable [ $portalRow; Value:Get ( ActivePortalRowNumber ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ActivePortalRowNumber
+        Repetition
+          Calculation:
+            | 1
+        Name: $portalRow
+   5    Set Variable [ $parameter; Value:Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        Value
+          refs: fn:Get, fn:ScriptParameter
+        Repetition
+          Calculation:
+            | 1
+        Name: $parameter
+   6    Set Variable [ $JobID; Value:QueueSubJob::JobID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::JobID#6
+        Repetition
+          Calculation:
+            | 1
+        Name: $JobID
+   7    Set Variable [ $ProcessID; Value:QueueSubJob::cProcessID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::cProcessID#8
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProcessID
+   8    Set Variable [ $ProductID; Value:QueueSubJob::ProductID ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::ProductID#7
+        Repetition
+          Calculation:
+            | 1
+        Name: $ProductID
+   9    Set Variable [ $Quantity; Value:QueueSubJob::PartQuantity ]
+        DisableStepCollapsed state=False
+        Value
+          refs: QueueSubJob::PartQuantity#10
+        Repetition
+          Calculation:
+            | 1
+        Name: $Quantity
+  10    Go to Layout [ “TaskTimes” (TaskTimes) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=154 name=TaskTimes
+  11    New Record/Request
+        DisableStepCollapsed state=False
+  12    Set Field [ TaskTimes::JobID; $JobID ]
+        DisableStepCollapsed state=False
+        Field table=TaskTimes id=25 name=JobID
+  13    Set Field [ TaskTimes::ProcessID; $ProcessID ]
+        DisableStepCollapsed state=False
+        Field table=TaskTimes id=26 name=ProcessID
+  14    Set Field [ TaskTimes::ProductID; $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=TaskTimes id=27 name=ProductID
+  15    If [ $parameter = "Start" ]
+        DisableStepCollapsed state=False
+        Restore state=False
+  16    Set Field [ TaskTimes::Quantity; $Quantity ]
+        DisableStepCollapsed state=False
+        Field table=TaskTimes id=28 name=Quantity
+  17    End If
+        DisableStepCollapsed state=False
+  18    Go to Layout [ “QueueSubJobTask” (QueueSubJobTask) ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=SelectedLayout
+        Layout id=108 name=QueueSubJobTask
+  19    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+        Query
+          RequestRow operation=Include
+            Criteria
+              Field tableId=1065166 table=QueueSubJob id=23 name=cProcessIDSequence
+              Text: 2
+  20    Set Field [ QueueSubJobTask::JobID; "==" & $JobID ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=7 name=JobID
+  21    Set Field [ QueueSubJobTask::ProcessID; $ProcessID ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=8 name=ProcessID
+  22    Set Field [ QueueSubJobTask::ProductID; "==" & $ProductID ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=6 name=ProductID
+  23    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False
+        Query
+          RequestRow operation=Include
+            Criteria
+              Field tableId=1065161 table=SubJobTask id=7 name=JobID
+              Text: 2
+  24    Go to Record/Request/Page
+        [ First ]
+        NoInteract state=False
+        DisableStepCollapsed state=False
+        RowPageLocation value=First
+  25    Set Field [ QueueSubJobTask::TaskStatusID; "In Work" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJobTask id=9 name=TaskStatusID
+  26    Go to Layout [ original layout ]
+        DisableStepCollapsed state=False
+        LayoutDestination value=OriginalLayout
+  27    Go to Object [ Object Name: "QueueSubJob"; Repetition: 1 ]
+        DisableStepCollapsed state=False
+  28    Go to Portal Row [ $portalRow ]
+        [ Select; No dialog ]
+        NoInteract state=True
+        SelectAll state=True
+        DisableStepCollapsed state=False
+        RowPageLocation value=ByCalculation
+  29    End If
+        DisableStepCollapsed state=False
+  30 // Refresh Window
+        Option state=False
+        FlushSQLData state=False
+        DisableStepCollapsed state=False

@@ -1,0 +1,33 @@
+# layout 80: SubJob
+# file: Bad Idea New.fmp12
+# folder: Table Views
+# source: LayoutCatalog/Layout[@id=80]
+# objects: 7
+# theme: Cool
+# folder group: id=39 groupCollapsed=False includeInMenu=True
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=80 name=SubJob
+  Table id=1065117 name=SubJob
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  Object type=Field key=42 LabelKey=0 flags=8320 bounds=21,0,39,59
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJob::JobID#6
+  Object type=Field key=43 LabelKey=0 flags=8320 bounds=21,59,39,130
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJob::ProductID#7
+  Object type=Field key=44 LabelKey=0 flags=8320 bounds=21,130,39,209
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJob::cProcessID#8
+  Object type=Field key=45 LabelKey=0 flags=8320 bounds=21,209,39,289
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJob::cProcessStatusID#9
+  Object type=Field key=46 LabelKey=0 flags=8320 bounds=21,289,39,338
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: SubJob::PartQuantity#10
+  Object type=Field key=87 LabelKey=0 flags=8320 bounds=21,338,39,458
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobSubJobProduct::ProductID#6
+  Object type=Field key=88 LabelKey=0 flags=8320 bounds=21,458,39,578
+    FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=2 quickFind=1 pictFormat=5
+      Field: JobSubJobProduct::Description#7

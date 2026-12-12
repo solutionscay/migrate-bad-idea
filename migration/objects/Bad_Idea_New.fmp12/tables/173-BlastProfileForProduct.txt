@@ -1,0 +1,18 @@
+# table 173: BlastProfileForProduct
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=173]
+# fields: 2
+# records: 4
+
+Field id=6 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=BlastProfileID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

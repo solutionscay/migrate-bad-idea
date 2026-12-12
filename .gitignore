@@ -4,8 +4,9 @@ filemaker-source/ddr/*.xml
 # FileMaker Save-as-XML exports
 filemaker-source/saxml/*.xml
 
-# FileMaker databases
+# FileMaker databases (files only; the DDR object folders are tracked)
 *.fmp12
+!migration/objects/**
 
 # macOS metadata
 .DS_Store

@@ -1,6 +1,6 @@
 # Application Summary
 
-Cite evidence as object file paths: the `path` column of `objects/index.tsv` prefixed with `objects/`. All paths below are relative to the output folder `5f6f049c-run-migrate-filemaker-on-ddr/`.
+Cite evidence as object file paths: the `path` column of `objects/index.tsv` prefixed with `objects/`. All paths below are relative to this repository: `migration/objects/`, `migration/explorers/` and `migration/plan/`.
 
 ## Source
 

@@ -1,0 +1,32 @@
+# table occurrence 1065181: QueueSubJobList
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065181]
+# base table: Bad_Idea_New.fmp12/tables/152-SubJob.txt
+
+Table id=1065181 color=#AE00F0 baseTableId=152 baseTable=SubJob name=QueueSubJobList
+
+relationships: 2
+
+Relationship id=123
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueSubJob to=1065166 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueSubJobList to=1065181 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueSubJob id=6 name=JobID
+      RightField
+        Field table=QueueSubJobList id=6 name=JobID
+
+Relationship id=124
+  LeftTable cascadeCreate=False cascadeDelete=False name=QueueSubJobList to=1065181 base=Bad_Idea_New.fmp12/tables/152-SubJob.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=QueueProductList to=1065180 base=Bad_Idea_New.fmp12/tables/149-Product.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QueueSubJobList id=7 name=ProductID
+      RightField
+        Field table=QueueProductList id=6 name=ProductID

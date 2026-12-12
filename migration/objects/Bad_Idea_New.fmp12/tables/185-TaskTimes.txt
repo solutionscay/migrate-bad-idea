@@ -1,0 +1,76 @@
+# table 185: TaskTimes
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=185]
+# fields: 8
+# records: 50
+
+Field id=25 dataType=Text fieldType=Normal name=JobID
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    NotEmpty value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=26 dataType=Text fieldType=Normal name=ProcessID
+  AutoEnter allowEditing=True lookup=True
+    Lookup
+      Table id=1065233 name=TaskTimes
+      Field table=QueueSubJob id=29 name=gCurrentProcess
+      NoMatchCopyOption value=DoNotCopy
+      CopyEmptyContent value=False
+  Validation valuelist=True type=OnlyDuringDataEntry
+    NotEmpty value=True
+    ValueList id=32 name=vlProcessID
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=TaskTimes name=""
+  DisplayNames enable=False
+
+Field id=27 dataType=Text fieldType=Normal name=ProductID
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=OnlyDuringDataEntry
+    NotEmpty value=True
+    ValueList id=6 name=vlProductID
+  Storage index=All indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=TaskTimes name=""
+  DisplayNames enable=False
+
+Field id=6 dataType=TimeStamp fieldType=Normal name=timeStart
+  AutoEnter allowEditing=True value=CreationTimeStamp
+  Validation type=OnlyDuringDataEntry
+    NotEmpty value=True
+    StrictValidation value=True
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=7 dataType=TimeStamp fieldType=Normal name=timeStop
+  AutoEnter allowEditing=True
+  Validation type=OnlyDuringDataEntry
+    StrictValidation value=True
+  Storage index=All indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=10 dataType=Number fieldType=Calculated name=cTimeElapsed
+  Calculation table="":
+    | If ( IsEmpty ( <Field Missing> ); 0;  <Field Missing> - <Field Missing> )
+    refs: fn:If, fn:IsEmpty
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=29 dataType=Time fieldType=Calculated name=cTimeElapsedTime
+  Calculation table="":
+    | If ( IsEmpty ( <Field Missing> ); 0;  <Field Missing> - <Field Missing> )
+    refs: fn:If, fn:IsEmpty
+  Storage storeCalculationResults=False indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+
+Field id=28 dataType=Number fieldType=Normal name=Quantity
+  AutoEnter allowEditing=True calculation=False
+    Calculation table=TaskTimes (inactive):
+      | QueueSubJob::PartQuantity
+      refs: QueueSubJob::PartQuantity#10
+  Validation type=OnlyDuringDataEntry
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  DisplayNames enable=False
+

@@ -1,0 +1,32 @@
+# table occurrence 1065125: CutSheetEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065125]
+# base table: Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+
+Table id=1065125 color=#3F691E baseTableId=151 baseTable=CutSheet name=CutSheetEntry
+
+relationships: 2
+
+Relationship id=56
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetEntry to=1065125 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=QuantitySheetEntry to=1065123 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetEntry id=6 name=CutSheetID
+      RightField
+        Field table=QuantitySheetEntry id=6 name=CutSheetID
+
+Relationship id=57
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetEntry to=1065125 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=True cascadeDelete=False name=Material to=1065121 base=Bad_Idea_New.fmp12/tables/156-Material.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetEntry id=9 name=MaterialID
+      RightField
+        Field table=Material id=6 name=MaterialID

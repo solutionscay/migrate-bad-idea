@@ -1,0 +1,44 @@
+# table occurrence 1065130: CutSheetOnPartEntry
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/TableList/Table[@id=1065130]
+# base table: Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+
+Table id=1065130 color=#3F691E baseTableId=151 baseTable=CutSheet name=CutSheetOnPartEntry
+
+relationships: 3
+
+Relationship id=61
+  LeftTable cascadeCreate=False cascadeDelete=False name=QuantityOnPartEntry to=1065128 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=CutSheetOnPartEntry to=1065130 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=QuantityOnPartEntry id=6 name=CutSheetID
+      RightField
+        Field table=CutSheetOnPartEntry id=6 name=CutSheetID
+
+Relationship id=71
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetOnPartEntry to=1065130 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=MaterialOnPartEntry to=1065140 base=Bad_Idea_New.fmp12/tables/156-Material.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetOnPartEntry id=9 name=MaterialID
+      RightField
+        Field table=MaterialOnPartEntry id=6 name=MaterialID
+
+Relationship id=81
+  LeftTable cascadeCreate=False cascadeDelete=False name=CutSheetOnPartEntry to=1065130 base=Bad_Idea_New.fmp12/tables/151-CutSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=ProductsOnCutSheetOnPartEntry to=1065148 base=Bad_Idea_New.fmp12/tables/150-ProductOnSheet.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=CutSheetOnPartEntry id=6 name=CutSheetID
+      RightField
+        Field table=ProductsOnCutSheetOnPartEntry id=6 name=CutSheetID

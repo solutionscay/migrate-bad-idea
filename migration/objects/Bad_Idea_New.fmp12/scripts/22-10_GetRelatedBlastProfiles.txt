@@ -1,0 +1,12 @@
+# script 22: 10 GetRelatedBlastProfiles
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=22]
+# steps: 2 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Set Field [ BlastProfile::gFilterBlastProfiles; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=BlastProfile id=10 name=gFilterBlastProfiles
+   2    Refresh Portal [ Object Name: "BlastProfile"; Repetition: 1 ]
+        DisableStepCollapsed state=False

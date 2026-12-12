@@ -1,0 +1,216 @@
+# layout 92: Old Tap Queue
+# file: Bad Idea New.fmp12
+# source: LayoutCatalog/Layout[@id=92]
+# objects: 44
+# theme: Cool
+
+Layout width=1024 notifyFieldNotEditable=False quickFind=True includeInMenu=True id=92 name="Old Tap Queue"
+  Table id=1065163 name=QueueSubJobTask
+  CustomMenuSet id=0 name=""
+  Options showRecordIndicator=False showFieldFramesCurrentRecord=True showFieldFrames=False saveRecord=True
+  ScriptTriggers
+    Trigger event=OnLayoutEnter id=101 triggerFlags=1(browse)
+      Script id=42 name="22 GetQueue"
+        Calculation:
+          | "Tap"
+      TriggerText: "22 GetQueue"; Parameter: "Tap"
+  Object type=Portal key=125 LabelKey=0 bounds=370,92,522,507
+    PortalObj portalFlags=17 numOfRows=5 initialRow=1
+      TableAliasKey: QueueSubJobList
+      FieldList
+        Field table=QueueSubJobList id=7 name=ProductID
+        Field table=QueueProductList id=7 name=Description
+        Field table=QueueSubJobList id=10 name=PartQuantity
+        Field table=QueueSubJobList id=8 name=cProcessID
+      Object type=Field key=127 LabelKey=0 bounds=375,100,397,221
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobList::ProductID#7
+      Object type=Field key=128 LabelKey=0 bounds=375,221,397,382
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueProductList::Description#7
+      Object type=Field key=129 LabelKey=0 bounds=375,382,397,435
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobList::PartQuantity#10
+      Object type=Field key=138 LabelKey=0 flags=8 bounds=375,435,397,488
+        FieldObj numOfReps=1 flags=52 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobList::cProcessID#8
+  Object type=Field key=153 LabelKey=154 bounds=188,92,210,345
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::JobID#6
+  Object type=Text key=154 LabelKey=0 bounds=192,44,209,81
+    Text: JobID
+  Object type=Field key=155 LabelKey=156 bounds=214,92,236,345
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::Customer#9
+  Object type=Text key=156 LabelKey=0 bounds=218,21,235,81
+    Text: Customer
+  Object type=Field key=157 LabelKey=158 bounds=240,92,262,345
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::Description#10
+  Object type=Text key=158 LabelKey=0 bounds=244,13,261,81
+    Text: Description
+  Object type=Field key=159 LabelKey=160 bounds=266,92,288,171
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::JobStatusID#11
+  Object type=Text key=160 LabelKey=0 bounds=270,11,287,81
+    Text: JobStatusID
+  Object type=Field key=161 LabelKey=162 bounds=292,92,314,213
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::DueDate#12
+  Object type=Text key=162 LabelKey=0 bounds=296,27,313,81
+    Text: DueDate
+  Object type=Field key=163 LabelKey=164 bounds=318,92,340,171
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::Priority#13
+  Object type=Text key=164 LabelKey=0 bounds=322,39,339,81
+    Text: Priority
+  Object type=Field key=165 LabelKey=166 bounds=344,92,366,345
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5
+      Field: QueueJob::ShippingID#14
+  Object type=Text key=166 LabelKey=0 bounds=348,15,365,81
+    Text: ShippingID
+  Object type=Text key=181 LabelKey=0 bounds=5,9,38,137
+    Text style="• Header Text": "Tap Queue"
+  Object type=Portal key=203 LabelKey=0 name=TapToolingQueueContainers bounds=397,523,520,980
+    PortalObj portalFlags=145 numOfRows=1 initialRow=1
+      TableAliasKey: TapToolingQueueContainers
+      FieldList
+        Field table=TapToolingQueueContainers id=7 name=Image
+      FilterCalc enable=True
+        Calculation:
+          | TapToolingQueueContainers::TapToolingID = TapToolingQueueDetail::gFilterTapToolingID
+          refs: TapToolingQueueContainers::TapToolingID#6, TapToolingQueueDetail::gFilterTapToolingID#9
+      Object type=Field key=204 LabelKey=0 bounds=402,556,514,949
+        FieldObj numOfReps=1 flags=32 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5 style="Minimal Container"
+          Field: TapToolingQueueContainers::Image#7
+  Object type=Portal key=207 LabelKey=0 bounds=209,523,379,980
+    ScriptTriggers
+      Trigger event=OnObjectEnter id=1 triggerFlags=1(browse)
+        Script id=38 name="8 GetRelatedToolingQueueContainer"
+          Calculation:
+            | TapToolingQueueForProduct::TapToolingID
+            refs: TapToolingQueueForProduct::TapToolingID#7
+        TriggerText: "8 GetRelatedToolingQueueContainer"; Parameter: TapToolingQueueForProduct::TapToolingID
+    PortalObj portalFlags=25 numOfRows=3 initialRow=1
+      TableAliasKey: TapToolingQueueForProduct
+      FieldList
+        Field table=TapToolingQueueForProduct id=8 name=Sequence
+        Field table=TapToolingQueueForProduct id=7 name=TapToolingID
+        Field table=TapToolingQueueDetail id=7 name=Description
+        Field table=TapToolingQueueDetail id=8 name=Notes
+      SortList BlanksLast=False Maintain=True value=True
+        Sort type=Ascending
+          PrimaryField
+            Field table=TapToolingQueueForProduct id=8 name=Sequence
+      FilterCalc enable=False
+        Calculation:
+          | TapToolingQueueContainers::TapToolingID = TapToolingQueueDetail::gFilterTapToolingID
+          refs: TapToolingQueueContainers::TapToolingID#6, TapToolingQueueDetail::gFilterTapToolingID#9
+      Object type=Field key=208 LabelKey=0 bounds=214,528,236,567
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: TapToolingQueueForProduct::Sequence#8
+      Object type=Field key=209 LabelKey=0 bounds=214,567,236,721
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: TapToolingQueueForProduct::TapToolingID#7
+      Object type=Field key=210 LabelKey=0 bounds=214,725,236,954
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: TapToolingQueueDetail::Description#7
+      Object type=Field key=211 LabelKey=0 bounds=240,567,262,949
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: TapToolingQueueDetail::Notes#8
+  Object type=Portal key=212 LabelKey=0 bounds=6,171,158,1013
+    PortalObj portalFlags=21 numOfRows=5 initialRow=1
+      TableAliasKey: QueueSubJobTask
+      FieldList
+        Field table=QueueSubJobTask id=7 name=JobID
+        Field table=QueueSubJobTask id=6 name=ProductID
+        Field table=QueueProduct id=7 name=Description
+        Field table=QueueSubJobTask id=8 name=ProcessID
+        Field table=QueueJob id=25 name=StartDate
+        Field table=QueueJob id=11 name=JobStatusID
+        Field table=QueueJob id=12 name=DueDate
+        Field table=QueueSubJobTask id=9 name=TaskStatusID
+      Object type=Field key=213 LabelKey=0 bounds=11,176,33,255
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobTask::JobID#7
+      Object type=Field key=214 LabelKey=0 bounds=11,255,33,368
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobTask::ProductID#6
+      Object type=Field key=215 LabelKey=0 bounds=11,368,33,507
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueProduct::Description#7
+      Object type=Field key=216 LabelKey=0 bounds=11,507,33,601
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobTask::ProcessID#8
+      Object type=Field key=217 LabelKey=0 bounds=11,601,33,695
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueJob::StartDate#25
+      Object type=Field key=218 LabelKey=0 bounds=11,695,33,789
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueJob::JobStatusID#11
+      Object type=Field key=219 LabelKey=0 bounds=11,790,33,884
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueJob::DueDate#12
+      Object type=Field key=220 LabelKey=0 flags=8 bounds=11,885,33,973
+        FieldObj numOfReps=1 flags=36 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=1 pictFormat=5 style="Minimal Edit Box"
+          Field: QueueSubJobTask::TaskStatusID#9
+  Object type=Button key=221 LabelKey=0 flags=4 bounds=244,368,266,493
+    Text flags=2: Complete
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=1 name="Perform Script"
+        StepText: Perform Script [ “23 MoveToNextProcess” ]
+        DisableStepCollapsed state=False
+        CurrentScript value=Pause
+        Script id=43 name="23 MoveToNextProcess"
+    HideCondition findMode=False
+      Calculation:
+        | QueueSubJobTask::TaskStatusID  ≠  "In Work"
+        refs: QueueSubJobTask::TaskStatusID#9
+  Object type=Button key=222 LabelKey=0 flags=4 bounds=218,368,240,493
+    Text flags=2: Start
+    ButtonObj buttonFlags=0 iconSize=12 displayType=0
+      Step enable=True id=76 name="Set Field"
+        StepText: Set Field [ QueueSubJobTask::TaskStatusID; "In Work" ]
+        DisableStepCollapsed state=False
+        Calculation:
+          | "In Work"
+        Field table=QueueSubJobTask id=9 name=TaskStatusID
+    HideCondition findMode=False
+      Calculation:
+        | QueueSubJobTask::TaskStatusID  ≠  "Ready"
+        refs: QueueSubJobTask::TaskStatusID#9
+  Object type=Field key=223 LabelKey=0 flags=8 bounds=64,57,86,167
+    ScriptTriggers
+      Trigger event=OnObjectExit id=2 triggerFlags=1(browse)
+        Script id=48 name=FilterQueueJobs
+          Calculation:
+            | "Tap"
+        TriggerText: "FilterQueueJobs"; Parameter: "Tap"
+    FieldObj numOfReps=1 flags=1048624 inputMode=0 keyboardType=1 displayType=0(edit-box) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: QueueJob::gFilterJobID#22
+  Object type=Field key=224 LabelKey=0 flags=8 bounds=100,57,122,167
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=48 name=FilterQueueJobs
+          Calculation:
+            | "Tap"
+        TriggerText: "FilterQueueJobs"; Parameter: "Tap"
+    FieldObj numOfReps=1 flags=527408 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: QueueJob::gFilterProductID#23
+      ValueList: vlProductID#6
+  Object type=Text key=225 LabelKey=0 bounds=68,9,85,47
+    Text style="• Navigation Part Text": "Job ID"
+  Object type=Text key=226 LabelKey=0 bounds=104,9,122,54
+    Text style="• Navigation Part Text": Product
+  Object type=Field key=227 LabelKey=0 flags=8 bounds=136,57,158,167
+    ScriptTriggers
+      Trigger event=OnObjectModify id=3 triggerFlags=1(browse)
+        Script id=48 name=FilterQueueJobs
+          Calculation:
+            | "Tap"
+        TriggerText: "FilterQueueJobs"; Parameter: "Tap"
+    FieldObj numOfReps=1 flags=525360 inputMode=0 keyboardType=1 displayType=1(drop-down-list) tableViewVisibility=0 quickFind=0 pictFormat=5
+      Field: QueueJob::gFilterStatus#21
+      ValueList: vlStatus#20
+  Object type=Text key=228 LabelKey=0 bounds=140,9,157,47
+    Text style="• Navigation Part Text": Status

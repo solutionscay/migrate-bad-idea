@@ -1,0 +1,44 @@
+# script 61: 30 GetTaskQueue
+# file: Bad Idea New.fmp12
+# source: ScriptCatalog/Script[@id=61]
+# steps: 12 (1 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+
+   1    Freeze Window
+        DisableStepCollapsed state=False
+   2    Set Field [ QueueSubJob::gCurrentProcess; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJob id=29 name=gCurrentProcess
+   3    Set Error Capture [ On ]
+        Set state=True
+        DisableStepCollapsed state=False
+   4    Enter Find Mode [  ]
+        DisableStepCollapsed state=False
+        Pause state=False
+        Restore state=False
+   5    Set Field [ QueueSubJob::gFilterStatus; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJob id=20 name=gFilterStatus
+   6    Set Field [ QueueSubJob::gFilterJobID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJob id=19 name=gFilterJobID
+   7    Set Field [ QueueSubJob::gFilterProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJob id=11 name=gFilterProductID
+   8 // Set Field [ LaserQueueJob::JobStatusID; "In Queue" ]
+        DisableStepCollapsed state=False
+        Field table=LaserQueueJob id=11 name=JobStatusID
+   9    Set Field [ QueueJob::gFilterShowCompleted; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueJob id=51 name=gFilterShowCompleted
+  10    Set Field [ QueueSubJob::cProcessID; Get ( ScriptParameter ) ]
+        DisableStepCollapsed state=False
+        refs: fn:Get, fn:ScriptParameter
+        Field table=QueueSubJob id=8 name=cProcessID
+  11    Set Field [ QueueSubJob::ProductID; "" ]
+        DisableStepCollapsed state=False
+        Field table=QueueSubJob id=7 name=ProductID
+  12    Perform Find [  ]
+        DisableStepCollapsed state=False
+        Restore state=False

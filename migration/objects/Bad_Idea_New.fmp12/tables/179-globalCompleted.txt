@@ -1,0 +1,13 @@
+# table 179: globalCompleted
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=179]
+# fields: 1
+# records: 1
+
+Field id=7 dataType=Text fieldType=Normal name=gCompletedTaskStatus
+  AutoEnter allowEditing=True value=ConstantData constant=True
+    ConstantData: Ready
+  Validation type=OnlyDuringDataEntry
+  Storage indexLanguage=English global=True maxRepetition=1
+  DisplayNames enable=False
+

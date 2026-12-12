@@ -1,0 +1,15 @@
+# relationship 172: LaserQueueJobSchedule = LaserForDropDown
+# file: Bad Idea New.fmp12
+# source: RelationshipGraph/RelationshipList/Relationship[@id=172]
+
+Relationship id=172
+  LeftTable cascadeCreate=False cascadeDelete=False name=LaserQueueJobSchedule to=1065217 base=Bad_Idea_New.fmp12/tables/148-Job.txt
+    SortList BlanksLast=False Maintain=True value=False
+  RightTable cascadeCreate=False cascadeDelete=False name=LaserForDropDown to=1065219 base=Bad_Idea_New.fmp12/tables/181-Laser.txt
+    SortList BlanksLast=False Maintain=True value=False
+  JoinPredicateList
+    JoinPredicate type=Equal
+      LeftField
+        Field table=LaserQueueJobSchedule id=36 name=LaserID
+      RightField
+        Field table=LaserForDropDown id=6 name=LaserID

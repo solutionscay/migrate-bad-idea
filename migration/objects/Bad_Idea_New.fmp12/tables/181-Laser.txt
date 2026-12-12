@@ -1,0 +1,28 @@
+# table 181: Laser
+# file: Bad Idea New.fmp12
+# source: BaseTableCatalog/BaseTable[@id=181]
+# fields: 2
+# records: 2
+
+Field id=6 dataType=Text fieldType=Normal name=LaserID
+  AutoEnter allowEditing=True
+  Validation valuelist=False type=Always
+    NotEmpty value=True
+    Unique value=True
+    (inactive) ValueList id=38 name=vlLaserAll
+    StrictValidation value=True
+  Storage autoIndex=True index=Minimal indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Laser name=""
+  DisplayNames enable=False
+
+Field id=7 dataType=Text fieldType=Normal name=JobInWork
+  AutoEnter allowEditing=True
+  Validation valuelist=True type=OnlyDuringDataEntry
+    ValueList id=40 name=vlJob
+    StrictValidation value=True
+  Storage autoIndex=True index=None indexLanguage=English maxRepetition=1
+  Furigana inputMode=""
+    Field id=0 baseTable=Laser name=""
+  DisplayNames enable=False
+

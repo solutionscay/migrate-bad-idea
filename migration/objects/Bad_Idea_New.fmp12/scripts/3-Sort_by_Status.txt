@@ -1,0 +1,18 @@
+# script 3: Sort by Status
+# file: Bad Idea New.fmp12
+# folder: Content Management
+# source: ScriptCatalog/Script[@id=3]
+# steps: 1 (0 disabled)
+# options: includeInMenu=False SiriShortcutVisible=False runFullAccess=False
+# folder group: id=1 groupCollapsed=False includeInMenu=False
+
+   1    Sort Records [ Keep records in sorted order; Specified Sort Order: <Table Missing> ]
+        [ Restore; No dialog ]
+        NoInteract state=True
+        DisableStepCollapsed state=False
+        Restore state=True
+        SortList BlanksLast=False Maintain=True value=True
+          Sort type=Custom
+            PrimaryField
+              Field table="" id=2 name="" ref=missing
+            ValueList id=2 name="" ref=missing

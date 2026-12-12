@@ -1,0 +1,9 @@
+# value list 33: vlProcessStatus
+# file: Bad Idea New.fmp12
+# source: ValueListCatalog/ValueList[@id=33]
+
+ValueList id=33 name=vlProcessStatus
+  Source value=Field
+  PrimaryField show=True sort=True
+    Field table=ProcessStatus id=6 name=StatusID
+  ShowRelated value=False
