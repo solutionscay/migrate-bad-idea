@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- GitHub social preview for solutionscay/migrate-bad-idea, 1280x640.
+     Every colour, font and radius is the Avalonia client's own (src/…Client: MainWindow.axaml, NavigationBar.axaml,
+     Records/RecordToolbar.axaml; Inter from Avalonia.Fonts.Inter 12.2.1, the font that Program.cs loads with WithInterFont()).
+     Queue rows: in the app's order (priority, due date, job), the six demo jobs the server adds at first start (Seeder.AddDemoJobsAsync), from the FileMaker export.
+     Render (headless Chromium, viewport 1280x640, DSF 1): NODE_PATH=<playwright-core 1.47.2> node ../scratch/tools/render.cjs social-preview.html social-preview.png
+     Fonts: fonts/Inter-*.ttf, extracted from Avalonia.Fonts.Inter 12.2.1 (Inter, SIL OFL 1.1). -->
+<html lang="en"><head><meta charset="utf-8"><title>migrate-bad-idea social preview</title>
+<style>
+@font-face { font-family: Inter; src: url("fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Inter; src: url("fonts/Inter-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Inter; src: url("fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: Inter; src: url("fonts/Inter-Bold.ttf"); font-weight: 700; }
+:root {
+  --window: #E4E9EC;   /* MainWindow Background */
+  --topbar: #3A4B5C;   /* navigation bar band */
+  --nav: #6C8CA3;      /* nav button */
+  --nav-off: #4C6073;  /* nav button, disabled */
+  --nav-off-ink: #A9B8C5;
+  --band: #D8DDE4;     /* page title band; current nav button */
+  --ink: #2F4A5C;      /* titles, current nav text */
+  --ink2: #3D5366;     /* labels, panel border, button hover */
+  --panel: #EEF3F6;    /* Border.panel, record toolbar */
+  --line: #B3C0CA;     /* field and list borders */
+  --even: #D8DFE6;     /* even list row */
+  --sel: #B2D6F0;      /* selected row */
+  --button: #4F6F86;   /* Button */
+  --good: #5BC47A;     /* Online dot */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { position: relative; overflow: hidden; }
+html, body { width: 1280px; height: 640px; background: var(--window); font-family: Inter, sans-serif; color: var(--ink); }
+
+.topbar { height: 58px; background: var(--topbar); display: flex; align-items: center; padding: 0 24px 0 32px; gap: 12px; }
+.topbar .group { display: flex; align-items: center; gap: 1px; }
+.topbar .group span { color: #fff; font-size: 13px; margin-right: 6px; }
+.nb { height: 34px; padding: 0 9px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.15; font-weight: 600; background: var(--nav-off); color: var(--nav-off-ink); }
+.nb.cur { background: var(--band); color: var(--ink); }
+.nb.solo { border-radius: 3px; }
+.online { margin-left: auto; display: flex; align-items: center; gap: 6px; color: #fff; font-size: 13px; }
+.online i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); display: block; }
+
+.body { position: absolute; top: 58px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 560px 1fr; }
+.left { padding: 84px 40px 0 56px; }
+.kicker { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+h1 { margin-top: 18px; font-size: 58px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.sub { margin-top: 22px; font-size: 21px; line-height: 1.4; color: var(--ink2); }
+.chips { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 15px; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; }
+.foot { position: absolute; left: 56px; top: 584px; font-size: 17px; font-weight: 500; color: var(--ink2); }
+.foot b { color: var(--ink); font-weight: 600; }
+
+.right { padding: 64px 48px 0 8px; }
+.panel { background: var(--panel); border: 1px solid var(--ink2); padding: 14px 14px 16px; }
+.ptitle { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.ptitle b { font-size: 30px; font-weight: 700; color: var(--ink); }
+.ptitle span { font-size: 13px; color: var(--ink2); }
+.toolbar { display: flex; align-items: center; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 1px; padding: 5px 8px; margin-bottom: 8px; font-size: 12px; color: var(--ink); }
+.tb { width: 26px; height: 22px; border-radius: 3px; background: var(--button); display: flex; align-items: center; justify-content: center; }
+.rule { width: 1px; height: 18px; background: #A9B8C5; margin: 0 8px; }
+.qf { margin-left: auto; width: 150px; height: 22px; background: #fff; border: 1px solid var(--line); border-radius: 2px; color: #8A99A6; padding: 3px 6px; font-size: 11px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+th { text-align: left; font-weight: 400; color: var(--ink2); font-size: 13px; padding: 6px 8px 5px; background: var(--panel); }
+td { padding: 7px 8px; color: #1F2D38; white-space: nowrap; }
+tr:nth-child(even) td { background: var(--even); }
+tr.sel td { background: var(--sel); }
+td.st { font-weight: 600; }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.act { flex: 1; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 3px; background: var(--button); color: #fff; font-size: 18px; font-weight: 500; }
+</style></head>
+<body>
+  <div class="topbar">
+    <div class="nb solo">Master Job<br>Queue</div>
+    <div class="nb solo">Job Entry</div>
+    <div class="group"><span>Queues</span>
+      <div class="nb cur">Laser</div><div class="nb">Brake</div><div class="nb">Weld</div><div class="nb">Blast</div><div class="nb">Tap</div><div class="nb">Finishing</div>
+    </div>
+    <div class="nb solo">Cut Sheet<br>Entry</div>
+    <div class="nb solo">Part Entry</div>
+    <div class="online"><i></i>Online</div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <div class="kicker">Sheet-metal fabrication · FileMaker</div>
+      <h1>A shop-floor job tracker, off FileMaker</h1>
+      <div class="sub">Rebuilt as one server and a desktop client. Every client sees each change at once.</div>
+      <div class="chips"><span class="chip">Avalonia</span><span class="chip">ASP.NET Core</span><span class="chip">SQLite</span><span class="chip">SignalR</span></div>
+    </div>
+    <div class="right">
+      <div class="panel">
+        <div class="ptitle"><b>Laser Queue</b><span>demo jobs from the FileMaker export</span></div>
+        <div class="toolbar"><i class="tb"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M2,2 H4 V14 H2 Z M14,2 V14 L5,8 Z" fill="#fff"/></svg></i><i class="tb"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M12,2 V14 L3,8 Z" fill="#fff"/></svg></i><i class="tb"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4,2 V14 L13,8 Z" fill="#fff"/></svg></i><i class="tb"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M2,2 V14 L11,8 Z M12,2 H14 V14 H12 Z" fill="#fff"/></svg></i><i class="rule"></i>Record 1 of 6<span class="qf">Quick find</span></div>
+        <table>
+          <tr><th>Job ID</th><th>Product</th><th>Customer</th><th>Priority</th><th>Laser Status</th><th>Laser</th></tr>
+          <tr class="sel"><td>1021</td><td>BRENT2</td><td>Customer5, Inc</td><td>1</td><td class="st">In Work</td><td>Ventis 2</td></tr>
+          <tr><td>1018</td><td>BRENT</td><td>Customer1, Inc</td><td>1</td><td class="st">Ready</td><td>Ventis 2</td></tr>
+          <tr><td>1022</td><td>BRENT</td><td>Customer1, Inc</td><td>1</td><td class="st">Ready</td><td>Ventis 1</td></tr>
+          <tr><td>1023</td><td>BRENT2</td><td>Test Company</td><td>2</td><td class="st">Ready</td><td>Ventis 2</td></tr>
+          <tr><td>1020</td><td>BRENT2</td><td>Customer4, Inc</td><td>2</td><td class="st">Ready</td><td>Ventis 1</td></tr>
+          <tr><td>1019</td><td>BRENT</td><td>Customer2, Inc</td><td>3</td><td class="st">Ready</td><td>Ventis 2</td></tr>
+        </table>
+        <div class="actions"><div class="act">Pause</div><div class="act">Complete</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>github.com/solutionscay/migrate-bad-idea</b> · a demo, built with the migrate-filemaker skill</div>
+</body></html>
