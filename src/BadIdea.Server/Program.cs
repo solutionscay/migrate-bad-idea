@@ -27,11 +27,23 @@ builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(optio
 var app = builder.Build();
 
 await using (var scope = app.Services.CreateAsyncScope())
-    await scope.ServiceProvider.GetRequiredService<Seeder>().RunAsync();
+{
+    try
+    {
+        await scope.ServiceProvider.GetRequiredService<Seeder>().RunAsync();
+    }
+    catch (SchemaMismatchException e)
+    {
+        // No stack trace: this is not an error of the program, and the message says what to do.
+        app.Logger.LogCritical("The server does not start. {Reason}", e.Message);
+        return 1;
+    }
+}
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapLaserApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
 app.Run();
+return 0;
 
 public partial class Program;

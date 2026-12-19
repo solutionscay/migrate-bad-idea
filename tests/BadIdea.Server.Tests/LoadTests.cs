@@ -188,3 +188,76 @@ public sealed class LoadTests : IDisposable
     }
 }
 
+/// <summary>The demo has no migrations: a database of an older version stops the server with the steps to reset it.</summary>
+public class SchemaTests
+{
+    [Theory]
+    [InlineData(0)] // a database of the version before this check: tables, no version
+    [InlineData(1)]
+    public void A_database_with_an_old_schema_stops_the_server_and_tells_how_to_reset_the_demo_data(int version)
+    {
+        var folder = Directory.CreateTempSubdirectory("badidea-test-").FullName;
+        var path = Path.Combine(folder, "test.db");
+        using (var connection = new SqliteConnection($"Data Source={path}"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = $"CREATE TABLE order_status (id INTEGER PRIMARY KEY, status_id TEXT); INSERT INTO order_status VALUES (1, 'Entry'); PRAGMA user_version = {version};";
+            command.ExecuteNonQuery();
+        }
+
+        try
+        {
+            using var server = new TestHost(folder);
+            Assert.ThrowsAny<Exception>(() => server.Http);
+            CheckRefusal(server, path, version);
+        }
+        finally
+        {
+            SqliteConnection.ClearAllPools();
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static void CheckRefusal(TestHost server, string path, int version)
+    {
+        var line = Assert.Single(server.Log, l => l.StartsWith("The server does not start."));
+        Assert.Contains($"has the schema version {version}, but this server needs version {SchemaCheck.Version}", line);
+        Assert.Contains("delete the database file", line);
+        Assert.Contains("test.db-wal", line);
+        // The file is not changed: the person decides.
+        using var check = new SqliteConnection($"Data Source={path};Mode=ReadOnly");
+        check.Open();
+        using var count = check.CreateCommand();
+        count.CommandText = "SELECT count(*) FROM sqlite_master WHERE type = 'table'";
+        Assert.Equal(1L, (long)count.ExecuteScalar()!);
+    }
+
+    [Fact]
+    public async Task A_database_of_this_version_starts_again_with_its_data_and_no_new_load()
+    {
+        var folder = Directory.CreateTempSubdirectory("badidea-test-").FullName;
+        try
+        {
+            using (var first = new TestHost(folder))
+            {
+                await first.Http.GetAsync("/health");
+                await first.WithDbAsync(async db =>
+                {
+                    (await db.Jobs.SingleAsync(j => j.JobId == 1006)).Description = "Changed in the demo";
+                    await db.SaveChangesAsync();
+                });
+            }
+
+            using var second = new TestHost(folder);
+            await second.Http.GetAsync("/health");
+            Assert.Contains("The database has data. No load is necessary.", second.Log);
+            Assert.Equal("Changed in the demo", second.Scoped(db => db.Jobs.Single(j => j.JobId == 1006).Description!));
+        }
+        finally
+        {
+            SqliteConnection.ClearAllPools();
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+}
