@@ -7,11 +7,11 @@
   <!-- Seed data: the real FileMaker export. The build copies it to the output, so a publish and the image contain it. -->
   <PropertyGroup>
     <ExportDir>$(MSBuildThisFileDirectory)../../filemaker-source/exports/2026-12-09_082427/</ExportDir>
-    <SeedTables>OrderStatus;ProcessStatus;ProcessID;Shipping;Material;Laser;Product;CutSheet;ProductOnSheet;CutSheetFilesForSheets;Job;SubJob;SubJobTask;LaserTaskTimes;containers_manifest</SeedTables>
+    <SeedTables>OrderStatus;ProcessStatus;ProcessID;Shipping;Material;Welder;Laser;BrakeProfiles;BlastProfile;WeldProfile;TapToolingDetail;Product;CutSheet;ProductOnSheet;CutSheetFilesForSheets;BrakeContainers;FinishingContainers;WeldProfilesForProduct;WeldProfileSpecs;WeldContainers;TapToolingProfile;TapToolingContainers;Job;SubJob;SubJobTask;TaskTimes;LaserTaskTimes;containers_manifest</SeedTables>
   </PropertyGroup>
   <ItemGroup>
     <SeedTable Include="$(SeedTables)" />
     <Content Include="@(SeedTable->'$(ExportDir)%(Identity).csv')" Link="seed/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="$(ExportDir)containers/CutSheet/**/*" Link="seed/containers/CutSheet/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ExportDir)containers/**/*" Link="seed/containers/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

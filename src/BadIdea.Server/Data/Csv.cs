@@ -10,8 +10,10 @@ public static class Csv
         var rows = Parse(File.ReadAllText(path));
         if (rows.Count == 0) return [];
         var header = rows[0];
+        // A row with a different number of fields is a damaged file, not a row to skip: the load stops.
+        if (rows.Skip(1).Select((row, i) => (row, number: i + 1)).FirstOrDefault(x => x.row.Count != header.Count) is ({ } bad, var number))
+            throw new InvalidDataException($"{Path.GetFileName(path)}: data row {number} has {bad.Count} fields, the header has {header.Count}.");
         return rows.Skip(1)
-            .Where(row => row.Count == header.Count)
             .Select(row => header.Zip(row).ToDictionary(x => x.First, x => x.Second))
             .ToList();
     }

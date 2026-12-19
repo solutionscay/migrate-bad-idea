@@ -17,6 +17,7 @@ builder.Services.AddDbContext<ShopDb>((services, options) =>
     Directory.CreateDirectory(Path.GetDirectoryName(path)!);
     options.UseSqlite(new SqliteConnectionStringBuilder { DataSource = path }.ToString());
 });
+builder.Services.AddSingleton<LoadReport>();
 builder.Services.AddScoped<Seeder>();
 builder.Services.AddScoped<LaserQueries>();
 builder.Services.AddScoped<LaserCommands>();
