@@ -1,0 +1,253 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:records="using:BadIdea.Client.Records"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Pages.CutSheetEntryView"
+             x:DataType="pages:CutSheetEntryPage">
+  <!-- UI-06, after the FileMaker layout 44 "CutSheet Entry" (screenshot gmtw): title, filters and the sheet list on
+       top; below, Cut Sheet Detail and Part Detail at the left, the sheet image and Laser Detail at the right. Laser
+       Detail is under the image (FileMaker: under Part Detail), so that the parts keep enough rows at 1024x700. -->
+  <UserControl.Styles>
+    <!-- Cut sheets have no "Task Complete": the filter block shows only Reset. -->
+    <Style Selector="shared|FilterBlock /template/ CheckBox"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="Button.small">
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox.rows Button.small"><Setter Property="Padding" Value="4,0" /></Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Height" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox.rows TextBox">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+    </Style>
+    <!-- The fields of the sheet have the height of the fields of the other screens, so the parts keep their rows. -->
+    <Style Selector="Grid.form TextBox, Grid.form ComboBox">
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="Margin" Value="0,1" />
+    </Style>
+    <Style Selector="StackPanel.buttons">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*">
+    <records:RecordToolbar DataContext="{Binding Sheets}" />
+
+    <app:PageRows Grid.Row="1" Shares="1,2" Minimums="195,330">
+      <!-- Title, filters and list -->
+      <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="Auto,*">
+          <shared:FilterBlock Title="Cut Sheet&#10;Entry" ResetCommand="{Binding ResetCommand}">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*,*">
+              <TextBlock Classes="label" Text="Cut Sheet ID" />
+              <TextBox Grid.Column="1" Text="{Binding FilterCutSheetId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by cut sheet ID" />
+              <TextBlock Grid.Row="1" Classes="label" Text="Description" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterDescription}" VerticalAlignment="Center" AutomationProperties.Name="Filter by description" />
+              <TextBlock Grid.Row="2" Classes="label" Text="Product ID" />
+              <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding FilterProduct}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product" />
+            </Grid>
+          </shared:FilterBlock>
+          <Grid Grid.Column="1" RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="260,*,110,60" Margin="9,0,9,4">
+              <Button Classes="sort" DataContext="{Binding Sheets.Columns[0]}" />
+              <Button Classes="sort" Grid.Column="1" DataContext="{Binding Sheets.Columns[1]}" />
+              <Button Classes="sort" Grid.Column="2" DataContext="{Binding Sheets.Columns[2]}" />
+              <Button Classes="sort" Grid.Column="3" DataContext="{Binding Sheets.Columns[3]}" />
+            </Grid>
+            <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Sheets.Items}" SelectedItem="{Binding Sheets.Selected}" AutomationProperties.Name="Cut sheets">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="api:CutSheetRow">
+                  <Grid ColumnDefinitions="260,*,110,60">
+                    <TextBlock Text="{Binding CutSheetId}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding MaterialId}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="3" Text="{Binding ProductIds.Count}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Grid.Row="1" Text="{Binding Sheets.EmptyText}" HorizontalAlignment="Center" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- The panels scroll only when the window is lower than the design allows -->
+      <ScrollViewer Margin="14">
+        <Grid MinHeight="330" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" MinWidth="470" />
+            <ColumnDefinition Width="3*" />
+          </Grid.ColumnDefinitions>
+
+          <Grid RowDefinitions="Auto,Auto,*">
+            <!-- Cut Sheet Detail: the form of the sheet -->
+            <Border Classes="panel" Margin="6">
+              <Grid Classes="form" ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" IsEnabled="{Binding CanAct}">
+                <StackPanel Grid.ColumnSpan="2" Classes="buttons" VerticalAlignment="Top">
+                  <Button Classes="small" Content="New Cut Sheet" Command="{Binding StartNewCommand}" IsVisible="{Binding CanStartNew}" />
+                  <Button Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsDirty}" />
+                  <Button Classes="small" Content="Undo" Command="{Binding UndoCommand}" IsVisible="{Binding IsDirty}"
+                          ToolTip.Tip="Goes back to the saved values" IsEnabled="{Binding !IsNew}" />
+                  <Button Classes="small" Content="Cancel" Command="{Binding CancelNewCommand}" IsVisible="{Binding IsNew}" />
+                </StackPanel>
+                <TextBlock Classes="title" Grid.Column="2" Grid.ColumnSpan="2" Text="Cut Sheet Detail" />
+
+                <TextBlock Classes="label" Grid.Row="1" Text="Cut Sheet ID" />
+                <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditCutSheetId}" IsVisible="{Binding IsNew}"
+                         PlaceholderText="Type the ID of the new sheet" AutomationProperties.Name="Cut sheet ID" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding EditCutSheetId}"
+                                IsVisible="{Binding IsIdReadOnly}" ToolTip.Tip="The ID of a saved cut sheet cannot change." />
+                <TextBlock Classes="label" Grid.Row="2" Text="Description" />
+                <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditDescription}" IsEnabled="{Binding ShowForm}"
+                         AutomationProperties.Name="Description" />
+                <TextBlock Classes="label" Grid.Row="3" Text="Material ID" />
+                <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding EditMaterial}" IsEnabled="{Binding ShowForm}"
+                          HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Material">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:Choice"><TextBlock Text="{Binding Id}" /></DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Classes="label" Grid.Row="3" Grid.Column="2" Text="Description" />
+                <ContentControl Classes="field" Grid.Row="3" Grid.Column="3" Content="{Binding MaterialDescription}" />
+                <TextBlock Classes="label" Grid.Row="4" Text="Notes" />
+                <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditNotes}" IsEnabled="{Binding ShowForm}"
+                         AutomationProperties.Name="Notes" ToolTip.Tip="The laser queue shows these notes." />
+              </Grid>
+            </Border>
+
+            <!-- The result of the last command, or the question before a removal -->
+            <Border Grid.Row="1" Classes="message" Classes.refusal="{Binding IsStripWarning}" Margin="6,0"
+                    IsVisible="{Binding StripText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Classes="buttons" Margin="8,0,0,0" VerticalAlignment="Center">
+                  <Button Classes="small" Content="Reload" Command="{Binding ReloadCommand}" IsVisible="{Binding IsConflict}"
+                          ToolTip.Tip="Discards your text and shows the sheet as it is now" />
+                  <Button Classes="small" Content="Remove" Command="{Binding ConfirmRemoveCommand}" IsVisible="{Binding IsAsking}" />
+                  <Button Classes="small" Content="Keep" Command="{Binding CancelRemoveCommand}" IsVisible="{Binding IsAsking}" />
+                </StackPanel>
+                <TextBlock Text="{Binding StripText}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+              </DockPanel>
+            </Border>
+
+            <!-- Part Detail: the parts on the sheet -->
+            <Border Classes="panel" Grid.Row="2" Margin="6">
+              <Grid RowDefinitions="Auto,Auto,*,Auto" IsEnabled="{Binding CanAct}">
+                <TextBlock Classes="title" Text="Part Detail" />
+                <Grid Grid.Row="1" ColumnDefinitions="48,96,*,52,72" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Qty" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Product" />
+                  <TextBlock Classes="head" Grid.Column="2" Text="Description" />
+                </Grid>
+                <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Parts}" AutomationProperties.Name="Parts on sheet">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="pages:CutSheetPartRow">
+                      <Grid ColumnDefinitions="48,96,*,52,72">
+                        <TextBox Text="{Binding QuantityText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
+                                 AutomationProperties.Name="{Binding Data.ProductId, StringFormat='Quantity of {0}'}">
+                          <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                            <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                          </TextBox.KeyBindings>
+                        </TextBox>
+                        <TextBlock Grid.Column="1" Text="{Binding Data.ProductId}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Text="{Binding Data.ProductDescription}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                        <Button Grid.Column="3" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                        <Button Grid.Column="4" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                HorizontalAlignment="Stretch" Margin="4,0,0,0" AutomationProperties.Name="{Binding Data.ProductId, StringFormat='Remove {0}'}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Text="No parts on this sheet." HorizontalAlignment="Center"
+                           IsVisible="{Binding ShowNoParts}" />
+                <TextBlock Grid.Row="2" Text="Save the new cut sheet first. Then add its parts." HorizontalAlignment="Center" TextWrapping="Wrap"
+                           IsVisible="{Binding IsNew}" />
+
+                <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanAddPart}">
+                  <TextBox Text="{Binding NewPartQuantity}" Width="56" MinWidth="0" PlaceholderText="Qty" HorizontalContentAlignment="Right" AutomationProperties.Name="Quantity of the new part" />
+                  <ComboBox Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding NewPartProduct}" PlaceholderText="Add Product To Cut Sheet"
+                            HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Product to add">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="api:Choice">
+                        <TextBlock TextTrimming="CharacterEllipsis"><Run Text="{Binding Id}" FontWeight="SemiBold" /><Run Text="  " /><Run Text="{Binding Description}" /></TextBlock>
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Grid.Column="2" Classes="tool" Content="Add Part" Command="{Binding AddPartCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </Grid>
+
+              </Grid>
+            </Border>
+          </Grid>
+
+          <Grid Grid.Column="1" RowDefinitions="*,Auto">
+            <Panel Margin="6">
+              <shared:ImagePanel Title="Cut Sheet Image" Source="{Binding SheetImage.Image}" />
+              <Button Classes="small" Content="Change Image..." Command="{Binding ChangeImageCommand}" IsVisible="{Binding HasSheet}"
+                      IsEnabled="{Binding CanSetImage}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10"
+                      ToolTip.Tip="Choose a PNG or JPEG image of at most 20 MB. Save or undo your typed text first." />
+            </Panel>
+
+            <!-- Laser Detail: one program file for each laser -->
+            <Border Classes="panel" Grid.Row="1" Margin="6">
+              <Grid RowDefinitions="Auto,Auto,Auto,Auto" IsEnabled="{Binding CanAct}">
+                <TextBlock Classes="title" Text="Laser Detail" />
+                <Grid Grid.Row="1" ColumnDefinitions="70,*,48,84" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Laser" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Program File" />
+                </Grid>
+                <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Files}" MinHeight="52" AutomationProperties.Name="Program files">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="pages:ProgramFileRow">
+                      <Grid ColumnDefinitions="70,*,48,84">
+                        <TextBlock Text="{Binding Data.LaserId}" TextTrimming="CharacterEllipsis" />
+                        <TextBox Grid.Column="1" Text="{Binding FileIdText}" AutomationProperties.Name="{Binding Data.LaserId, StringFormat='Program file for {0}'}">
+                          <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                            <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                          </TextBox.KeyBindings>
+                        </TextBox>
+                        <Button Grid.Column="2" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                        <Button Grid.Column="3" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                HorizontalAlignment="Stretch" Margin="4,0,0,0" AutomationProperties.Name="{Binding Data.LaserId, StringFormat='Remove the file for {0}'}" />
+                        <TextBlock Grid.Column="3" Text="{Binding UsedText}" Margin="4,0,0,0" TextTrimming="CharacterEllipsis" Foreground="#7A4B00"
+                                   ToolTip.Tip="{Binding UsedText, StringFormat='{}{0} use this cut sheet on this laser, so the file cannot be removed.'}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Text="No program files." HorizontalAlignment="Center" IsVisible="{Binding ShowNoFiles}" />
+
+                <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanAddFile}">
+                  <ComboBox ItemsSource="{Binding Lasers}" SelectedItem="{Binding NewFileLaser}" PlaceholderText="Laser" MinWidth="110"
+                            Background="White" AutomationProperties.Name="Laser of the new program file" />
+                  <TextBox Grid.Column="1" Text="{Binding NewFileId}" PlaceholderText="Program file" AutomationProperties.Name="New program file" />
+                  <Button Grid.Column="2" Classes="tool" Content="Add File" Command="{Binding AddFileCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </Grid>
+
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </app:PageRows>
+  </Grid>
+</UserControl>
