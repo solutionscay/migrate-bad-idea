@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Threading;
 using BadIdea.Client.Shared;
@@ -15,6 +16,13 @@ public partial class PartEntryView : UserControl
     private IInputElement? _opener;
 
     public PartEntryView() => InitializeComponent();
+
+    /// <summary>
+    /// The height of an image row of the Weld, Tap and Finishing tabs: about two thirds of the width of the list, so the
+    /// images grow with the window and a large screen has no small images in a large empty list.
+    /// </summary>
+    public static readonly IValueConverter ImageRowHeight =
+        new FuncValueConverter<double, double>(width => Math.Clamp((width - 24) * 0.62, 110, 520));
 
     /// <summary>The page gets the file dialog of the window that shows it, unless a test gave its own.</summary>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
