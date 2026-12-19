@@ -96,14 +96,29 @@
           <!-- Job Detail, with its status list and Cancel Job -->
             <Border Classes="panel" Margin="6">
               <Grid RowDefinitions="Auto,Auto">
-                <Grid ColumnDefinitions="Auto,*,Auto,1.1*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Grid.IsSharedSizeScope="True">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="JobLabel" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="1.1*" />
+                  </Grid.ColumnDefinitions>
                   <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
-                  <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
-                  <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
-                  <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Status" />
-                  <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
-                            IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
-                            ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
+                  <!-- Job ID is short; the status list gets the room for the longest status, as in Job Entry. -->
+                  <Grid Grid.Row="1" Grid.ColumnSpan="4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="JobLabel" />
+                      <ColumnDefinition Width="0.6*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Classes="label" Text="Job ID" />
+                    <ContentControl Classes="field" Grid.Column="1" Content="{Binding Job.JobId}" />
+                    <TextBlock Classes="label" Grid.Column="2" Text="Status" />
+                    <ComboBox Grid.Column="3" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
+                              IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
+                              ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
+                  </Grid>
                   <TextBlock Classes="label" Grid.Row="2" Text="Customer" />
                   <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.Customer}" />
                   <TextBlock Classes="label" Grid.Row="3" Text="Description" />
@@ -166,21 +181,35 @@
               </Grid>
             </Border>
           <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
-            <Grid RowDefinitions="Auto,Auto,*">
+            <!-- Product ID, Task and Task Status take the width of their longest text, in the head and in the rows
+                 (shared size), with a gap after each; Product Description gets the rest and ends with "...". -->
+            <Grid RowDefinitions="Auto,Auto,*" Grid.IsSharedSizeScope="True">
               <TextBlock Classes="title" Text="Task Detail" />
-              <Grid Grid.Row="1" ColumnDefinitions="88,*,76,96" Margin="9,0,9,4">
-                <TextBlock Classes="head" Text="Product ID" />
-                <TextBlock Classes="head" Grid.Column="1" Text="Product Description" TextTrimming="CharacterEllipsis" />
-                <TextBlock Classes="head" Grid.Column="2" Text="Task" />
+              <Grid Grid.Row="1" Margin="9,0,9,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="TaskProduct" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="TaskProcess" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="TaskStatus" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Classes="head" Text="Product ID" Margin="0,0,8,0" />
+                <TextBlock Classes="head" Grid.Column="1" Text="Product Description" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                <TextBlock Classes="head" Grid.Column="2" Text="Task" Margin="0,0,8,0" />
                 <TextBlock Classes="head" Grid.Column="3" Text="Task Status" />
               </Grid>
               <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Tasks}" AutomationProperties.Name="Tasks">
                 <ListBox.ItemTemplate>
                   <DataTemplate x:DataType="api:JobTask">
-                    <Grid ColumnDefinitions="88,*,76,96">
-                      <TextBlock Text="{Binding ProductId}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
-                      <TextBlock Grid.Column="1" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
-                      <TextBlock Grid.Column="2" Text="{Binding ProcessId}" />
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="TaskProduct" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="TaskProcess" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="TaskStatus" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding ProductId}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="1" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="2" Text="{Binding ProcessId}" Margin="0,0,8,0" />
                       <TextBlock Grid.Column="3" Text="{Binding TaskStatusId}" FontWeight="SemiBold" />
                     </Grid>
                   </DataTemplate>

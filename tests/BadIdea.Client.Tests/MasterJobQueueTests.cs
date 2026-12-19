@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using BadIdea.Client.Pages;
 using BadIdea.Client.Records;
@@ -275,6 +276,29 @@ public class MasterJobQueueTests
         await SelectJobAsync(page, 1006);
         page.SelectedLine = page.Job!.Lines.Single(l => l.ProductId == "BRENT");
         await UiSession.WaitForAsync(() => page.PartImage.Image is not null, "the part image");
+        // First with the status of the job, "In Progress": one of the longest in the status list.
+        UiSession.Settle(window);
+        Assert.Equal("In Progress", page.Status.SelectedStatus);
+        var cutBefore = LayoutCheck.CutOff(window, view);
+        Assert.True(cutBefore.Count == 0, string.Join("\n", cutBefore));
+        // Each text of the task table fits its cell and keeps a gap to the next cell, in the head and in the rows.
+        var taskList = List(view, "Tasks");
+        var taskGrids = new[] { (Grid)((Grid)taskList.GetVisualParent()!).Children.OfType<Grid>().First() }
+            .Concat(taskList.GetRealizedContainers().Select(c => c.GetVisualDescendants().OfType<Grid>().First()));
+        foreach (var grid in taskGrids)
+        {
+            var cells = grid.Children.OfType<TextBlock>().OrderBy(t => Grid.GetColumn(t)).ToList();
+            for (var i = 0; i < cells.Count; i++)
+            {
+                var text = cells[i];
+                if (text.TextTrimming == TextTrimming.None)
+                    Assert.True(text.TextLayout.WidthIncludingTrailingWhitespace <= text.Bounds.Width + 0.5,
+                        $"\"{text.Text}\" needs {text.TextLayout.WidthIncludingTrailingWhitespace:0.0} and has {text.Bounds.Width:0.0}.");
+                if (i + 1 < cells.Count)
+                    Assert.True(LayoutCheck.Box(window, text).Right + 4 <= LayoutCheck.Box(window, cells[i + 1]).Left,
+                        $"\"{text.Text}\" touches \"{cells[i + 1].Text}\".");
+            }
+        }
         page.Status.AskCancelCommand.Execute(null);
         page.Status.Reason = "The customer canceled the order.";
         page.Message = "Job 1006 is now \"In Progress\".";
