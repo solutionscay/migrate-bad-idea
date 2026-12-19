@@ -301,7 +301,7 @@ public sealed class ProductTests : IDisposable
         var refusals = new List<ApiProblem<JsonElement?>>
         {
             await Refused(Http.GetAsync("/api/v1/products/99999"), HttpStatusCode.NotFound, ErrorCodes.NotFound),
-            await Refused(Patch(new ProductDetail(99999, 1, "X", null, null, null, null, [], [], null, null, []), new ProductEdit(1, "x", null, null, null)),
+            await Refused(Patch(new ProductDetail(99999, 1, "X", null, null, null, null, [], [], null, null, null, [], [], [], []), new ProductEdit(1, "x", null, null, null)),
                 HttpStatusCode.NotFound, ErrorCodes.NotFound),
             await Refused(Http.DeleteAsync($"/api/v1/products/{part.Id}"), HttpStatusCode.MethodNotAllowed, ErrorCodes.BadRequest), // no delete of a part (#19)
             await Refused(Http.DeleteAsync($"/api/v1/products/{part.Id}/brake-profile/steps/99999?version=1"), HttpStatusCode.NotFound, ErrorCodes.NotFound),
