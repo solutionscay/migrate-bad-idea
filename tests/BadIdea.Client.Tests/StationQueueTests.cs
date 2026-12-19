@@ -69,7 +69,8 @@ public class StationQueueTests
         Assert.Equal("Weld Queue", Assert.Single(parts.OfType<FilterBlock>()).Title);
         Assert.Same(page.Header, Assert.Single(parts.OfType<JobDetailPanel>()).DataContext);
         Assert.Equal(page.Header.Job?.JobId, page.TaskDetail?.JobId);
-        Assert.Same(page.TaskDetail!.Times, Assert.Single(parts.OfType<TimeWorkedPanel>()).Entries);
+        Assert.Same(page.Times, Assert.Single(parts.OfType<TimeWorkedPanel>()).DataContext); // #10: the editor of the screen
+        Assert.Same(page.TaskDetail!.Times, page.Times.Entries);
         var image = Assert.Single(parts.OfType<ImagePanel>());
         Assert.Equal(("Weld Image", true), (image.Title, image.Source is not null));
         var lists = parts.OfType<ListBox>().Where(l => l.IsEffectivelyVisible).ToList();
@@ -127,6 +128,9 @@ public class StationQueueTests
         brake.ShowCompleted = false;
         await UiSession.WaitForAsync(() => brake.Queue.Items.Any(r => r.JobId == 1015 && r.ProductId == "BRENT2"), "the open queue");
         await SelectAsync(brake, 1015, "BRENT2");
+        // A refresh of the page that still runs (Task Complete off) could read the task after the change below, and
+        // the start would then send the new version. RefreshAsync waits for it, so the screen shows the old version.
+        await brake.RefreshAsync(model.Client!);
         var version = brake.TaskDetail!.Version;
         await SqlAsync(server, "UPDATE sub_job_task SET row_version = row_version + 1 WHERE id = " + brake.TaskDetail.TaskId);
         UiSession.Click(window, VisibleButton(window, "Start"));

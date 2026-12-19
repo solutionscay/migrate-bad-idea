@@ -41,7 +41,12 @@ public partial class StationQueuePage : Page
         shell.PropertyChanged += OnShellChanged;
         Header = new JobHeaderEditor(shell, StatusScreens.Queue);
         Header.Changed += RefreshAsync;
+        Times = new TimeEditor(shell, hasQuantity: true, (client, id, edit) => client.EditTaskTimeAsync(id, edit));
+        Times.Changed += RefreshAsync;
     }
+
+    /// <summary>The Time Worked list of the task and "Edit Time Worked" (OP-TIME-01, #10). Always permitted at a station.</summary>
+    public TimeEditor Times { get; }
 
     /// <summary>The process of this screen: Brake, Weld, Blast, Tap or Finishing.</summary>
     public string Station { get; }
@@ -143,6 +148,7 @@ public partial class StationQueuePage : Page
     {
         TaskDetail = null;
         Header.Show(null, keepTyped: false);
+        Times.Clear();
         ShowPanel(null);
         if (!keepMessage) Message = null;
     }
@@ -214,6 +220,7 @@ public partial class StationQueuePage : Page
         TaskDetail = task;
         _showingPanel = false;
         if (job is not null) Header.Show(job, keepTyped: true);
+        Times.Show(task.Times, task.AllowedActions.Contains(TimeActions.EditTimes), keepTyped: sameTask);
         ShowPanel(task.Panel, sameTask ? SelectedItem?.Id : null);
         await ShowImageAsync(client);
     }

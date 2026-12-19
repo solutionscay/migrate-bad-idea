@@ -82,8 +82,12 @@
           <!-- Laser detail and commands -->
           <Border Classes="panel" Grid.Column="1" Margin="6">
             <Grid RowDefinitions="Auto,*,Auto,Auto">
-              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <!-- The first field column takes more of the width: an invariant date (04/10/2024) is wider (C.UTF-8, 1024x700) -->
+              <Grid ColumnDefinitions="Auto,1.2*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                 <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Laser Detail" />
+                <!-- #10: "Edit Time Worked", after the laser step is complete as in FileMaker (OP-TIME-01) -->
+                <Button Grid.ColumnSpan="4" Content="Edit Time Worked" Command="{Binding Times.OpenCommand}" IsVisible="{Binding Times.CanOpen}" HorizontalAlignment="Left"
+                        VerticalAlignment="Top" FontSize="12" Padding="8,1" MinHeight="0" AutomationProperties.Name="Edit Time Worked" />
                 <TextBlock Classes="label" Grid.Row="1" Text="Laser Status" />
                 <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.LaserStatus}" FontWeight="SemiBold" />
                 <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Laser" />
@@ -109,7 +113,7 @@
                                 Content="{Binding Job.ActualLaserSeconds, Converter={x:Static app:Format.Duration}}" />
               </Grid>
 
-              <shared:TimeWorkedPanel Grid.Row="1" Margin="0,4" Entries="{Binding Job.LaserRuns}" />
+              <shared:TimeWorkedPanel Grid.Row="1" Margin="0,4" DataContext="{Binding Times}" />
 
               <StackPanel Grid.Row="2" Spacing="6" Margin="0,0,0,8">
                 <TextBlock Text="{Binding BlockedNote}" IsVisible="{Binding BlockedNote, Converter={x:Static ObjectConverters.IsNotNull}}"
@@ -120,7 +124,8 @@
                 </Border>
               </StackPanel>
 
-              <StackPanel Grid.Row="3" IsEnabled="{Binding CanAct}">
+              <!-- While the time editor is open, its form takes the place of the buttons -->
+              <StackPanel Grid.Row="3" IsEnabled="{Binding CanAct}" IsVisible="{Binding !Times.IsOpen}">
                 <Button Classes="action" Content="Start" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}" />
                 <Button Classes="action" Content="Resume" Command="{Binding ResumeCommand}" IsVisible="{Binding CanResume}" />
                 <UniformGrid Rows="1">

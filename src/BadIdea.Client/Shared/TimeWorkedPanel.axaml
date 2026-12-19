@@ -3,18 +3,21 @@
              xmlns:app="using:BadIdea.Client"
              xmlns:api="using:BadIdea.Contracts"
              xmlns:shared="using:BadIdea.Client.Shared"
-             x:Class="BadIdea.Client.Shared.TimeWorkedPanel">
+             x:Class="BadIdea.Client.Shared.TimeWorkedPanel"
+             x:DataType="shared:TimeEditor">
   <!-- The Time Worked list of the laser and of the station queues: the time records of the selected job or task.
-       #16: the list keeps the height of one row, also at 1024x700 with a message, a note or a question under it. -->
-  <Grid RowDefinitions="Auto,*">
+       #16: the list keeps the height of one row, also at 1024x700 with a message, a note or a question under it.
+       #10: the DataContext is the TimeEditor of the screen. The list selects the record of "Edit Time Worked", and the
+       form of the editor shows under it while it is open. -->
+  <Grid RowDefinitions="Auto,*,Auto">
     <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4" Margin="9,0,9,4">
       <TextBlock Classes="head" Text="Time Worked: Start" />
       <TextBlock Classes="head" Grid.Column="1" Text="Stop" />
       <TextBlock Classes="head" Grid.Column="2" Text="Time" />
       <TextBlock Classes="head" Grid.Column="3" Text="Operator" />
     </Grid>
-    <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding $parent[shared:TimeWorkedPanel].Entries}" AutomationProperties.Name="Time worked"
-             MinHeight="{DynamicResource RowHeight}">
+    <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Entries}" AutomationProperties.Name="Time worked"
+             SelectedItem="{Binding Selected}" MinHeight="{DynamicResource RowHeight}">
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="api:ITimeEntry">
           <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4">
@@ -26,5 +29,29 @@
         </DataTemplate>
       </ListBox.ItemTemplate>
     </ListBox>
+
+    <!-- Edit Time Worked (OP-TIME-01): the selected record. No add and no delete (BR-TIME-11). -->
+    <StackPanel Grid.Row="2" Spacing="4" Margin="0,6,0,0" IsVisible="{Binding IsOpen}">
+      <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="4" RowSpacing="4">
+        <TextBlock Classes="label" Text="Start" />
+        <TextBox Grid.Column="1" MinWidth="0" Text="{Binding StartText}" AutomationProperties.Name="Edit start" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" IsVisible="{Binding HasQuantity}">
+          <TextBlock Classes="label" Text="Quantity" />
+          <TextBox Width="52" Text="{Binding QuantityText}" AutomationProperties.Name="Edit quantity" />
+        </StackPanel>
+        <TextBlock Classes="label" Grid.Row="1" Text="Stop" />
+        <TextBox Grid.Row="1" Grid.Column="1" MinWidth="0" Text="{Binding StopText}" IsReadOnly="{Binding IsSelectedOpen}"
+                 PlaceholderText="running" AutomationProperties.Name="Edit stop" />
+        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+          <Button Content="Save" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" Padding="10,3" />
+          <Button Content="Close" Command="{Binding CloseCommand}" Padding="8,3" />
+        </StackPanel>
+      </Grid>
+      <Border Classes="message" Classes.refusal="{Binding IsMessageRefusal}"
+              IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.Name="Time editor message"
+                   AutomationProperties.LiveSetting="Assertive" />
+      </Border>
+    </StackPanel>
   </Grid>
 </UserControl>

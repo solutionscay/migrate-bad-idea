@@ -1,6 +1,7 @@
 using BadIdea.Contracts;
 using BadIdea.Server.Data;
 using BadIdea.Server.Jobs;
+using BadIdea.Server.Times;
 using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.Laser;
@@ -87,7 +88,7 @@ public class LaserQueries(ShopDb db)
             sheets, average, sheets * average, runs.Sum(r => r.ElapsedSeconds ?? 0), lines, runs,
             // The laser commands, then the header edits of UI-07 (OP-JOB-02, and the status list with cancel of #7).
             // A completed or canceled job keeps its header here.
-            [.. checks.Where(c => c.Refusal is null).Select(c => c.Action), .. HeaderActions(job)],
+            [.. checks.Where(c => c.Refusal is null).Select(c => c.Action), .. HeaderActions(job), .. TimeRules.LaserActions(laserStatus)],
             blocked.Refusal is { } refusal ? new BlockedAction(blocked.Action, refusal.Code, refusal.Detail) : null);
     }
 
@@ -102,8 +103,8 @@ public class LaserQueries(ShopDb db)
             from user in users.DefaultIfEmpty()
             where run.JobId == jobId
             orderby run.TimeStart
-            select new { run.Id, run.LaserId, run.TimeStart, run.TimeStop, Name = user == null ? null : user.DisplayName }).ToListAsync();
+            select new { run.Id, run.LaserId, run.TimeStart, run.TimeStop, run.RowVersion, Name = user == null ? null : user.DisplayName }).ToListAsync();
         return rows.Select(r => new LaserRun(r.Id, r.LaserId, r.TimeStart, r.TimeStop,
-            (r.TimeStop - r.TimeStart)?.TotalSeconds, r.Name)).ToList();
+            (r.TimeStop - r.TimeStart)?.TotalSeconds, r.Name, r.RowVersion)).ToList();
     }
 }

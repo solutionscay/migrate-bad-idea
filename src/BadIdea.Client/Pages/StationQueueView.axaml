@@ -105,6 +105,9 @@
           <Border Classes="panel" Grid.Column="1" Margin="6">
             <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
               <TextBlock Classes="title" Text="{Binding DetailTitle}" />
+              <!-- #10: "Edit Time Worked" opens the editor under the Time Worked list (OP-TIME-01) -->
+              <Button Content="Edit Time Worked" Command="{Binding Times.OpenCommand}" IsVisible="{Binding Times.CanOpen}" HorizontalAlignment="Left"
+                        VerticalAlignment="Top" FontSize="12" Padding="8,1" MinHeight="0" AutomationProperties.Name="Edit Time Worked" />
 
               <!-- The station data of the part: brake or blast profile, weld profiles or tap tooling, finishing notes -->
               <Grid Grid.Row="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" IsVisible="{Binding HasProfile}">
@@ -135,19 +138,26 @@
               </Grid>
 
               <!-- The date field takes more of the width: an invariant date (04/17/2024) is wider -->
-              <Grid Grid.Row="2" ColumnDefinitions="Auto,1.4*,Auto,*" RowDefinitions="Auto,Auto">
+              <Grid Grid.Row="2" ColumnDefinitions="Auto,1.4*,Auto,*" RowDefinitions="Auto,Auto,Auto">
                 <TextBlock Classes="label" Text="{Binding StatusLabel}" />
                 <ContentControl Classes="field" Grid.Column="1" Content="{Binding TaskDetail.TaskStatus}" FontWeight="SemiBold" AutomationProperties.Name="Task status" />
                 <TextBlock Classes="label" Grid.Column="2" Text="Part Quantity" />
                 <ContentControl Classes="field" Grid.Column="3" Content="{Binding TaskDetail.PartQuantity}" />
-                <TextBlock Classes="label" Grid.Row="1" Text="{Binding DateLabel}" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding TaskDetail.ScheduleDate, Converter={x:Static app:Format.Date}}" />
-                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Actual Time" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding TaskDetail.ActualSeconds, Converter={x:Static app:Format.Duration}}"
+                <!-- #10: BR-TIME-06 and BR-TIME-08 (UI-08 keys 301 and 300) -->
+                <TextBlock Classes="label" Grid.Row="1" Text="Average Time" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding TaskDetail.AverageSeconds, Converter={x:Static app:Format.Duration}}"
+                                AutomationProperties.Name="Average time" />
+                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Est. Time" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding TaskDetail.EstimatedSeconds, Converter={x:Static app:Format.Duration}}"
+                                AutomationProperties.Name="Estimated time" />
+                <TextBlock Classes="label" Grid.Row="2" Text="{Binding DateLabel}" />
+                <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Content="{Binding TaskDetail.ScheduleDate, Converter={x:Static app:Format.Date}}" />
+                <TextBlock Classes="label" Grid.Row="2" Grid.Column="2" Text="Actual Time" />
+                <ContentControl Classes="field" Grid.Row="2" Grid.Column="3" Content="{Binding TaskDetail.ActualSeconds, Converter={x:Static app:Format.Duration}}"
                                 AutomationProperties.Name="Actual time" />
               </Grid>
 
-              <shared:TimeWorkedPanel Grid.Row="3" Margin="0,4" Entries="{Binding TaskDetail.Times}" />
+              <shared:TimeWorkedPanel Grid.Row="3" Margin="0,4" DataContext="{Binding Times}" />
 
               <StackPanel Grid.Row="4" Spacing="6" Margin="0,0,0,8">
                 <TextBlock Text="{Binding LineNote}" IsVisible="{Binding LineNote, Converter={x:Static ObjectConverters.IsNotNull}}"
@@ -158,7 +168,8 @@
                 </Border>
               </StackPanel>
 
-              <StackPanel Grid.Row="5" IsEnabled="{Binding CanAct}">
+              <!-- While the time editor is open, its form takes the place of the buttons -->
+              <StackPanel Grid.Row="5" IsEnabled="{Binding CanAct}" IsVisible="{Binding !Times.IsOpen}">
                 <Button Classes="action" Content="Start" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}" />
                 <Button Classes="action" Content="Resume" Command="{Binding ResumeCommand}" IsVisible="{Binding CanResume}" />
                 <UniformGrid Rows="1">

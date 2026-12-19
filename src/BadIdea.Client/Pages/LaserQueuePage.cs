@@ -22,7 +22,12 @@ public partial class LaserQueuePage : Page
         // Job Detail: Status (the list of the laser screen, BR-JOB-10), Due Date, Priority and Shipping (UI-07).
         Header = new JobHeaderEditor(shell, StatusScreens.Queue);
         Header.Changed += RefreshAsync;
+        Times = new TimeEditor(shell, hasQuantity: false, (client, id, edit) => client.EditLaserRunAsync(id, edit));
+        Times.Changed += RefreshAsync;
     }
+
+    /// <summary>The laser runs of the job and "Edit Time Worked" (OP-TIME-01, #10): after the laser step is complete.</summary>
+    public TimeEditor Times { get; }
 
     /// <summary>The Job Detail panel: the selected job and the edits of its header.</summary>
     public JobHeaderEditor Header { get; }
@@ -100,6 +105,7 @@ public partial class LaserQueuePage : Page
     {
         Job = null;
         Header.Show(null, keepTyped: false);
+        Times.Clear();
         CutSheetImage.Clear();
         if (!keepMessage) Message = null;
     }
@@ -166,8 +172,10 @@ public partial class LaserQueuePage : Page
         if (job.JobId != Job?.JobId || job.Version != Job.Version) IsConfirmingComplete = false;
         // The laser became free or got a different job: the old refusal is no longer true.
         if (Job?.Blocked?.Detail is { } reason && reason == Message && reason != job.Blocked?.Detail) Message = null;
+        var sameJob = Job?.JobId == job.JobId;
         Job = job;
         Header.Show(job, keepTyped: true);
+        Times.Show(job.LaserRuns, job.AllowedActions.Contains(TimeActions.EditTimes), keepTyped: sameJob);
         await CutSheetImage.ShowAsync(client, job.CutSheetImageFileId);
     }
 

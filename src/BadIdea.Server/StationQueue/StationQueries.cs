@@ -1,12 +1,13 @@
 using BadIdea.Contracts;
 using BadIdea.Server.Data;
 using BadIdea.Server.Laser;
+using BadIdea.Server.Times;
 using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.StationQueue;
 
 /// <summary>Reads for the station queue screens (OP-STATION-01, UI-08).</summary>
-public class StationQueries(ShopDb db)
+public class StationQueries(ShopDb db, TimeQueries times)
 {
     /// <summary>
     /// BR-STATION-01: the lines whose open task is a task of this station. With showCompleted: the completed tasks of
@@ -50,9 +51,11 @@ public class StationQueries(ShopDb db)
         var jobTasks = await db.SubJobTasks.AsNoTracking().Where(t => t.JobId == task.JobId).ToListAsync();
         var lineAt = StationRules.LineAt(jobTasks.Where(t => t.ProductId == task.ProductId));
 
-        var times = await TimesAsync(task);
-        var hasOpenEntry = times.Any(t => t.TimeStop is null);
-        var actions = TaskActions.All.Where(a => StationRules.Check(a, job, task, lineAt, hasOpenEntry) is null).ToList();
+        var entries = await TimesAsync(task);
+        var hasOpenEntry = entries.Any(t => t.TimeStop is null);
+        var actions = TaskActions.All.Where(a => StationRules.Check(a, job, task, lineAt, hasOpenEntry) is null)
+            .Concat(TimeRules.TaskActions(task)).ToList();
+        var average = await times.AverageAsync(task.ProductId, task.ProcessId);
 
         // Items on Order with the process where each line is (UI-08), or "Completed".
         var lines = await (
@@ -67,7 +70,8 @@ public class StationQueries(ShopDb db)
 
         return new StationTask(task.Id, task.RowVersion, task.JobId, task.ProductId, part.Description, task.ProcessId,
             task.TaskStatusId, line.PartQuantity, task.ScheduleDate,
-            times.Sum(t => t.ElapsedSeconds ?? 0), lineAt, times, stationLines, await PanelAsync(task.ProcessId, part), actions);
+            entries.Sum(t => t.ElapsedSeconds ?? 0), lineAt, entries, stationLines, await PanelAsync(task.ProcessId, part), actions,
+            average, TimeQueries.Estimate(average, task.ProcessId, line.PartQuantity));
     }
 
     /// <summary>BR-TIME-05: the time of a record is stop - start. An open record has no time yet.</summary>
@@ -79,9 +83,9 @@ public class StationQueries(ShopDb db)
             from user in users.DefaultIfEmpty()
             where time.JobId == task.JobId && time.ProductId == task.ProductId && time.ProcessId == task.ProcessId
             orderby time.TimeStart
-            select new { time.Id, time.TimeStart, time.TimeStop, time.Quantity, Name = user == null ? null : user.DisplayName }).ToListAsync();
-        return rows.Select(r => new TaskTimeEntry(r.Id, r.TimeStart, r.TimeStop, (r.TimeStop - r.TimeStart)?.TotalSeconds, r.Quantity, r.Name))
-            .ToList();
+            select new { time.Id, time.TimeStart, time.TimeStop, time.Quantity, time.RowVersion, Name = user == null ? null : user.DisplayName }).ToListAsync();
+        return rows.Select(r => new TaskTimeEntry(r.Id, r.TimeStart, r.TimeStop, (r.TimeStop - r.TimeStart)?.TotalSeconds, r.Quantity, r.Name,
+            r.RowVersion)).ToList();
     }
 
     /// <summary>The station panel of UI-08 for the part of the line.</summary>
