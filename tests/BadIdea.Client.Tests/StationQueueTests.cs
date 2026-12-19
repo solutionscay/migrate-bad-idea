@@ -69,7 +69,8 @@ public class StationQueueTests
         Assert.Equal("Weld Queue", Assert.Single(parts.OfType<FilterBlock>()).Title);
         Assert.Same(page.Header, Assert.Single(parts.OfType<JobDetailPanel>()).DataContext);
         Assert.Equal(page.Header.Job?.JobId, page.TaskDetail?.JobId);
-        Assert.Same(page.TaskDetail!.Times, Assert.Single(parts.OfType<TimeWorkedPanel>()).Entries);
+        Assert.Same(page.Times, Assert.Single(parts.OfType<TimeWorkedPanel>()).DataContext); // #10: the editor of the screen
+        Assert.Same(page.TaskDetail!.Times, page.Times.Entries);
         var image = Assert.Single(parts.OfType<ImagePanel>());
         Assert.Equal(("Weld Image", true), (image.Title, image.Source is not null));
         var lists = parts.OfType<ListBox>().Where(l => l.IsEffectivelyVisible).ToList();
