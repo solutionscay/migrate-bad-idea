@@ -1,0 +1,47 @@
+# Builds the server, the client and the tests, and runs all tests, on each push and pull request.
+# The client tests show the real window without a screen (Avalonia.Headless with Skia), so no display is needed.
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # The test servers watch no files: a runner can have a low inotify limit.
+      DOTNET_USE_POLLING_FILE_WATCHER: "1"
+      DOTNET_hostBuilder__reloadConfigOnChange: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore BadIdea.slnx
+
+      - name: Build
+        run: dotnet build BadIdea.slnx --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test BadIdea.slnx --no-build --configuration Release --logger trx --results-directory TestResults
+
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
