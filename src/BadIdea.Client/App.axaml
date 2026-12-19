@@ -16,5 +16,7 @@
     <DataTemplate DataType="pages:JobEntryPage"><pages:JobEntryView /></DataTemplate>
     <DataTemplate DataType="pages:MasterJobQueuePage"><pages:MasterJobQueueView /></DataTemplate>
     <DataTemplate DataType="pages:StationQueuePage"><pages:StationQueueView /></DataTemplate>
+    <DataTemplate DataType="pages:LaserSchedulingPage"><pages:LaserSchedulingView /></DataTemplate>
+    <DataTemplate DataType="pages:StationSchedulingPage"><pages:StationSchedulingView /></DataTemplate>
   </Application.DataTemplates>
 </Application>

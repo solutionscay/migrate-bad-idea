@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Shared.DayPanel"
+             x:DataType="shared:DaySchedule">
+  <!-- The day panel of Laser Scheduling (UI-09, layout 117 keys 340-351, 341, 493/502) and Station Scheduling (UI-10,
+       layouts 128 and 158-161). DataContext: the DaySchedule of the screen. The source buttons were icons: here they
+       have names for a screen reader. -->
+  <UserControl.Styles>
+    <Style Selector="Border.total">
+      <Setter Property="BorderBrush" Value="#9AA6B4" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Padding" Value="8,1" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+    </Style>
+    <!-- D-42: a full day (8:00 or more), as the FileMaker conditional format: dark red, bold white text -->
+    <Style Selector="Border.total.full">
+      <Setter Property="Background" Value="#A40800" />
+      <Setter Property="BorderBrush" Value="#A40800" />
+    </Style>
+    <Style Selector="Border.total.full TextBlock">
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+  </UserControl.Styles>
+  <Border Classes="panel">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
+      <TextBlock Classes="title" Text="{Binding Title}" />
+
+      <!-- The day, and under it on the laser screen the laser -->
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,4">
+        <Button x:Name="PreviousDayButton" Content="&lt;" Command="{Binding PreviousDayCommand}" Padding="10,2"
+                AutomationProperties.Name="Previous day" ToolTip.Tip="Previous day" />
+        <CalendarDatePicker Grid.Column="1" SelectedDate="{Binding SelectedDate}" CustomDateFormatString="ddd, MMM d, yyyy" SelectedDateFormat="Custom"
+                            HorizontalAlignment="Stretch" Margin="4,0" MinWidth="0" Background="White" IsTodayHighlighted="True"
+                            AutomationProperties.Name="Schedule date" />
+        <Button x:Name="NextDayButton" Grid.Column="2" Content="&gt;" Command="{Binding NextDayCommand}" Padding="10,2"
+                AutomationProperties.Name="Next day" ToolTip.Tip="Next day" />
+      </Grid>
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,0,0,4" IsVisible="{Binding HasResource}">
+        <TextBlock Classes="label" Text="Laser" Margin="0,0,4,0" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Resources}" SelectedItem="{Binding Resource}" HorizontalAlignment="Stretch"
+                  Background="White" VerticalAlignment="Center" AutomationProperties.Name="Schedule laser" />
+      </Grid>
+
+      <!-- Two lines for each row: the panel is narrow at 1024x700. The description is the second line. -->
+      <Grid Grid.Row="3" ColumnDefinitions="38,72,84,24,58" RowDefinitions="Auto,Auto" Margin="9,0,9,4">
+        <TextBlock Classes="head" Text="Job ID" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="1" Text="{Binding SecondHead}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="2" Text="Due" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="3" Text="Priority" TextTrimming="CharacterEllipsis" ToolTip.Tip="Priority" />
+        <TextBlock Classes="head" Grid.Column="4" Text="Est. Time" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding DescriptionHead}" TextTrimming="CharacterEllipsis" FontStyle="Italic" />
+      </Grid>
+      <ListBox Grid.Row="4" Classes="rows" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="Day schedule">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="shared:DayRow">
+            <Grid ColumnDefinitions="38,72,84,24,58" RowDefinitions="Auto,Auto">
+              <TextBlock Text="{Binding Item.JobId}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="1" Text="{Binding Second}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+              <TextBlock Grid.Column="2" Text="{Binding Item.DueDate, Converter={x:Static app:Format.Date}}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+              <TextBlock Grid.Column="3" Text="{Binding Item.Priority}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="4" Text="{Binding Item.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding Item.Description}" TextTrimming="CharacterEllipsis" FontStyle="Italic"
+                         Foreground="#3D5366" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Grid.Row="4" Text="{Binding EmptyText}" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="8,12"
+                 IsVisible="{Binding EmptyText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" AutomationProperties.Name="Empty day" />
+
+      <TextBlock Grid.Row="5" Text="{Binding Error}" Foreground="#9B1C1C" TextWrapping="Wrap"
+                 IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+      <!-- The total of the day (BR-SCHED-01, BR-SCHED-02) -->
+      <Grid Grid.Row="6" ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+        <TextBlock Classes="label" Text="{Binding TotalLabel}" TextWrapping="Wrap" TextAlignment="Right" />
+        <Border x:Name="TotalBox" Grid.Column="1" Classes="total" Classes.full="{Binding IsFull}"
+                AutomationProperties.Name="{Binding TotalName}">
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="{Binding TotalText}" AutomationProperties.Name="Day total" />
+            <TextBlock Text="over 8 h" IsVisible="{Binding IsFull}" AutomationProperties.Name="Full day" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

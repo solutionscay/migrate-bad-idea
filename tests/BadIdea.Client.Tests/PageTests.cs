@@ -64,8 +64,8 @@ public class PageTests
             var key = (string)button.CommandParameter!;
             Assert.Equal(model.HasPage(key), button.IsEffectivelyEnabled);
         }
-        Assert.Equal([PageKeys.CutSheetEntry, PageKeys.JobEntry, PageKeys.MasterJobQueue, "queue/blast", "queue/brake", "queue/finishing", PageKeys.LaserQueue,
-            "queue/tap", "queue/weld", PageKeys.Settings], buttons.Where(b => b.IsEffectivelyEnabled).Select(b => (string)b.CommandParameter!).Order());
+        // #11: the six Scheduling buttons too. Only Part Entry has no page yet.
+        Assert.Equal([PageKeys.PartEntry], buttons.Where(b => !b.IsEffectivelyEnabled).Select(b => (string)b.CommandParameter!));
         foreach (var button in buttons.Where(b => b.IsEffectivelyEnabled))
         {
             UiSession.Click(window, button);

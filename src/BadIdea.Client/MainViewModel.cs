@@ -33,9 +33,13 @@ public partial class MainViewModel : ObservableObject
             [PageKeys.CutSheetEntry] = () => new CutSheetEntryPage(this),
             [PageKeys.JobEntry] = () => new JobEntryPage(this),
             [PageKeys.MasterJobQueue] = () => new MasterJobQueuePage(this),
+            [PageKeys.LaserScheduling] = () => new LaserSchedulingPage(this), // UI-09 (#11)
         };
         foreach (var station in Stations.All) // UI-08: Queues > Brake, Weld, Blast, Tap and Finishing (D-07, BR-STATION-09)
+        {
             _pageFactories[PageKeys.Queue(Stations.Key(station))] = () => new StationQueuePage(this, station);
+            _pageFactories[PageKeys.Scheduling(Stations.Key(station))] = () => new StationSchedulingPage(this, station); // UI-10 (#11)
+        }
     }
 
     public ClientSettings Settings => _settings;
