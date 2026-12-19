@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using BadIdea.Contracts;
+using BadIdea.Server.Jobs;
 using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.Data;
@@ -331,15 +332,13 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
 
     /// <summary>
     /// In the export, the laser step of each released job is complete, so the real laser queue is empty.
-    /// This method repeats six of the real jobs as new jobs and releases them, so that there is work to do.
-    /// The lines and tasks come from the release rules BR-JOB-03, BR-JOB-05 and BR-JOB-06.
+    /// This method repeats six of the real jobs as new jobs and releases them with the release code of Job Entry
+    /// (<see cref="JobRelease"/>), so that there is work to do.
     /// </summary>
     private async Task AddDemoJobsAsync()
     {
         int[] sources = [1006, 1008, 1009, 1010, 1014, 1015];
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
-        var processes = await db.Processes.ToDictionaryAsync(p => p.ProcessId, p => p.Sequence);
-        var statuses = await db.ProcessStatuses.ToDictionaryAsync(s => s.StatusId, s => s.Sequence);
         var nextJobId = await db.Jobs.MaxAsync(j => j.JobId) + 1; // 1018, the next serial value in FileMaker
 
         foreach (var sourceId in sources)
@@ -352,7 +351,7 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
                 QuantityOrdered = source.QuantityOrdered,
                 Customer = source.Customer,
                 Description = $"Repeat of job {sourceId}",
-                JobStatusId = JobStates.InQueue,
+                JobStatusId = JobStates.Entry,
                 StartDate = today,
                 DueDate = today.AddDays(source.DueDate!.Value.DayNumber - source.StartDate!.Value.DayNumber),
                 Priority = source.Priority,
@@ -361,30 +360,9 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
                 LaserId = source.LaserId,
                 LaserScheduleDate = today,
             };
-            db.Add(job);
-
-            var parts = await db.ProductsOnSheets.Where(p => p.CutSheetId == job.CutSheetId).ToListAsync();
-            var perSheet = parts.Single(p => p.ProductId == job.ProductId).Quantity!.Value;
-            var sheets = (int)Math.Ceiling(job.QuantityOrdered!.Value / (double)perSheet);
-            foreach (var part in parts)
-            {
-                db.Add(new SubJob
-                {
-                    JobId = job.JobId, ProductId = part.ProductId,
-                    PartQuantity = sheets * part.Quantity, SheetQuantity = sheets, PartsShipped = 0,
-                });
-                db.Add(NewTask(Process.Laser, TaskStates.Ready));
-                var routing = await db.ProductProcesses.Where(p => p.ProductId == part.ProductId).ToListAsync();
-                db.AddRange(routing.Select(p => NewTask(p.ProcessId, TaskStates.Waiting)));
-
-                SubJobTask NewTask(string process, string status) => new()
-                {
-                    JobId = job.JobId, ProductId = part.ProductId, ProcessId = process,
-                    ProcessSequence = processes[process], TaskStatusId = status, StatusSequence = statuses[status],
-                };
-            }
+            db.Add(job); // saved with its lines: a new job has version 1
+            await JobRelease.ReleaseAsync(db, job);
         }
-        await db.SaveChangesAsync();
     }
 
     // -----------------------------------------------------------------------------------------------------------
