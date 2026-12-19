@@ -30,7 +30,7 @@
   <Grid RowDefinitions="Auto,*">
     <records:RecordToolbar DataContext="{Binding Jobs}" />
 
-    <app:PageRows Grid.Row="1" Shares="3,6" Minimums="170,420">
+    <app:PageRows Grid.Row="1" Shares="3,6" Minimums="170,400">
       <!-- Title, filters and the job list -->
       <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="Auto,*">
@@ -86,7 +86,7 @@
 
       <!-- The panels of the selected job. They scroll when the window is too low for them. -->
       <ScrollViewer Margin="14">
-        <Grid MinHeight="360" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+        <Grid MinHeight="330" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.15*" MinWidth="360" />
             <ColumnDefinition Width="1*" MinWidth="330" />

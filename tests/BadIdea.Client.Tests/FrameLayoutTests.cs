@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -7,13 +8,18 @@ using Avalonia.VisualTree;
 using BadIdea.Client.Pages;
 using BadIdea.Client.Records;
 using BadIdea.Client.Shared;
+using BadIdea.Contracts;
 
 namespace BadIdea.Client.Tests;
 
 /// <summary>#17: the small flaws of the shared page frame at the smallest and the largest window.</summary>
 public class FrameLayoutTests
 {
-    private static readonly string[] ListPages = [PageKeys.MasterJobQueue, PageKeys.JobEntry, PageKeys.CutSheetEntry, PageKeys.PartEntry, PageKeys.LaserQueue];
+    private static readonly string[] ListPages =
+    [
+        PageKeys.MasterJobQueue, PageKeys.JobEntry, PageKeys.CutSheetEntry, PageKeys.PartEntry, PageKeys.LaserQueue,
+        .. Stations.All.Select(s => PageKeys.Queue(s.ToLowerInvariant())),
+    ];
 
     /// <summary>At 2560x1440 the filter fields stay together at the top, on each page with a filter block.</summary>
     [Fact]
@@ -125,6 +131,120 @@ public class FrameLayoutTests
         Assert.True(visible.Height >= box.Height - 0.5 && visible.Width >= box.Width - 0.5, $"Start at {box} shows only {visible}.");
         window.Close();
     });
+
+    /// <summary>
+    /// At 1024x700 the #17 fixes of the shared frame hold on each list page, also on the screens added after #17: every
+    /// sort arrow shows completely in its header, and every text of a list row that can end with "..." has a tooltip
+    /// with the full text.
+    /// </summary>
+    [Fact]
+    public Task The_sort_arrows_and_the_row_tooltips_hold_on_every_list_page_at_1024x700() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        await GiveWorkToEveryStationAsync(server);
+        var (window, model, _) = await UiSession.OpenAsync(server, 1024, 700);
+        foreach (var key in ListPages)
+        {
+            var view = await OpenListPageAsync(window, model, key);
+
+            var headers = view.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("sort") && b.IsEffectivelyVisible).ToList();
+            Assert.NotEmpty(headers);
+            var columns = headers.Select(h => (ListColumn)h.DataContext!).ToList();
+            var before = columns.Select(c => c.IsDescending).ToList();
+            foreach (var column in columns) column.IsDescending = false; // every arrow at once; a sort shows only one
+            UiSession.Settle(window);
+            foreach (var header in headers)
+            {
+                var button = Box(window, header);
+                var arrow = header.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "▲");
+                var box = Box(window, arrow);
+                Assert.True(arrow.IsEffectivelyVisible && arrow.TextTrimming == Avalonia.Media.TextTrimming.None, $"{key}: an arrow is hidden or shortened.");
+                Assert.True(arrow.TextLayout.WidthIncludingTrailingWhitespace <= arrow.Bounds.Width + 0.5 && box.Left >= button.Left - 0.5 && box.Right <= button.Right + 0.5,
+                    $"{key}: the arrow of \"{((ListColumn)header.DataContext!).Name}\" at {box} is not shown in full in its header {button}.");
+            }
+            for (var i = 0; i < columns.Count; i++) columns[i].IsDescending = before[i];
+
+            var rows = view.GetVisualDescendants().OfType<ListBox>().Where(l => l.Classes.Contains("rows") && l.IsEffectivelyVisible).ToList();
+            Assert.Contains(rows, l => l.ItemCount > 0);
+            foreach (var text in rows.SelectMany(l => l.GetVisualDescendants().OfType<TextBlock>())
+                         .Where(t => t.TextTrimming != Avalonia.Media.TextTrimming.None && t.IsEffectivelyVisible && t.TemplatedParent is null))
+                Assert.True(Equals(text.Text, ToolTip.GetTip(text)), $"{key}: the row text \"{text.Text}\" has the tooltip \"{ToolTip.GetTip(text)}\".");
+        }
+        window.Close();
+    });
+
+    /// <summary>
+    /// At 1024x700 with the notice of a lost connection, the panels of each list page do not scroll and each button of
+    /// the page shows in full: PageRows takes the missing height from each part, also on the screens added after #17.
+    /// </summary>
+    [Fact]
+    public Task Every_list_page_fits_without_a_scroll_when_the_connection_is_lost_at_1024x700() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        await GiveWorkToEveryStationAsync(server);
+        var (window, model, _) = await UiSession.OpenAsync(server, 1024, 700);
+        ToolTip.SetServiceEnabled(window, false);
+        model.ConnectionText = "The connection to the server is lost. Trying again...";
+        model.HasConnectionProblem = true; // the notice of a lost connection, without a lost connection
+        foreach (var key in ListPages)
+        {
+            var view = await OpenListPageAsync(window, model, key);
+            Assert.True(model.ShowConnectionNotice);
+            var cut = LayoutCheck.CutOff(window, view);
+            Assert.True(cut.Count == 0, key + ": " + string.Join("\n", cut));
+            foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>()
+                         .Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not (ListBox or TextBox)))
+                Assert.True(scroll.Extent.Height <= scroll.Viewport.Height + 0.5, $"{key}: the panels scroll: extent {scroll.Extent}, viewport {scroll.Viewport}.");
+            foreach (var button in view.GetVisualDescendants().OfType<Button>()
+                         .Where(b => b.IsEffectivelyVisible && b.TemplatedParent is null && b.FindAncestorOfType<ListBoxItem>() is null))
+            {
+                var box = Box(window, button);
+                var visible = box.Intersect(new Rect(window.ClientSize));
+                foreach (var parent in button.GetVisualAncestors().OfType<Visual>())
+                    if (parent.ClipToBounds && parent != window) visible = visible.Intersect(Box(window, parent));
+                Assert.True(visible.Height >= box.Height - 0.5 && visible.Width >= box.Width - 0.5,
+                    $"{key}: the button \"{button.Content}\" at {box} shows only {visible}.");
+            }
+        }
+        window.Close();
+    });
+
+    /// <summary>Opens a list page and waits for its rows and the detail of its first row.</summary>
+    private static async Task<Control> OpenListPageAsync(Window window, MainViewModel model, string key)
+    {
+        model.OpenPage(key);
+        Control? view = null;
+        await UiSession.WaitForAsync(() =>
+        {
+            UiSession.Settle(window);
+            view = window.GetVisualDescendants().OfType<RecordToolbar>().SingleOrDefault(t => t.IsEffectivelyVisible)?.GetVisualAncestors()
+                .OfType<UserControl>().FirstOrDefault();
+            return view is not null && view.DataContext == model.CurrentPage
+                && view.GetVisualDescendants().OfType<RecordToolbar>().Single().DataContext is RecordList { Found: > 0, Position: not null };
+        }, $"the rows of {key}");
+        await Task.Delay(300); // the detail of the selected row
+        UiSession.Settle(window);
+        return view!;
+    }
+
+    /// <summary>
+    /// The load has no work for Blast and Tap. 1006 BRENT2 goes from Weld to Blast, 1014 BRENT2 from Brake to Tap, so
+    /// each station queue has rows.
+    /// </summary>
+    private static async Task GiveWorkToEveryStationAsync(TestServer server)
+    {
+        using var http = new HttpClient { BaseAddress = server.Address };
+        foreach (var (station, job) in new[] { ("weld", 1006), ("brake", 1014), ("weld", 1014), ("blast", 1014) })
+        {
+            var rows = await http.GetFromJsonAsync<List<StationQueueRow>>($"api/v1/stations/{station}/queue", ApiJson.Options);
+            var id = rows!.Single(r => r.JobId == job && r.ProductId == "BRENT2").TaskId;
+            foreach (var action in new[] { TaskActions.Start, TaskActions.Complete })
+            {
+                var task = await http.GetFromJsonAsync<StationTask>($"api/v1/tasks/{id}", ApiJson.Options);
+                (await http.PostAsJsonAsync($"api/v1/tasks/{id}/{action}", new TaskCommand(task!.Version, 1), ApiJson.Options)).EnsureSuccessStatusCode();
+            }
+        }
+    }
 
     private static Rect Box(Visual window, Visual control) =>
         new Rect(control.Bounds.Size).TransformToAABB(control.TransformToVisual(window)!.Value);

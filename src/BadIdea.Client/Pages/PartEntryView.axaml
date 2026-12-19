@@ -135,7 +135,7 @@
 
         <!-- The panels scroll only when the window is lower than the design allows -->
         <ScrollViewer Margin="14">
-          <Grid MinHeight="330" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+          <Grid MinHeight="320" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="2*" MinWidth="420" />
               <ColumnDefinition Width="3*" />

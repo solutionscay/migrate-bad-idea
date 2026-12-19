@@ -95,7 +95,7 @@
 
       <!-- The panels of the selected job. They scroll when the window is too low for them. -->
       <ScrollViewer Margin="14">
-        <Grid MinHeight="340" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+        <Grid MinHeight="330" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*" MinWidth="350" />
             <ColumnDefinition Width="1*" MinWidth="370" />
