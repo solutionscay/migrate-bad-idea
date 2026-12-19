@@ -1,3 +1,4 @@
+using System.Globalization;
 using BadIdea.Client.Records;
 
 namespace BadIdea.Client.Tests;
@@ -17,7 +18,7 @@ public class RecordListTests
     private readonly RecordList<Part> _list = new(p => p.Id,
         new("Name", p => p.Name),
         new("Count", p => p.Count),
-        new("Due", p => p.Due, p => p.Due?.ToString("MM/dd/yyyy")));
+        new("Due", p => p.Due, p => p.Due?.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture))); // a fixed text: "/" alone is the separator of the culture
 
     private string _screenFilter = "";
 
