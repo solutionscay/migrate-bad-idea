@@ -186,6 +186,41 @@ public class LaserQueueEditTests
         window.Close();
     });
 
+    /// <summary>
+    /// #16 and the gate of the smallest window: at 1024x700 the Time Worked list shows at least one full row with a
+    /// refusal, the busy note, a saved edit, the Complete question or the cancel question; the buttons show without a
+    /// scroll; nothing is cut off.
+    /// </summary>
+    [Fact]
+    public Task At_1024x700_each_state_shows_a_row_of_Time_Worked_and_the_buttons() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, laser) = await OpenAsync(server, 1024, 700);
+        model.SelectedOperator = model.Operators.First();
+        await SelectAsync(laser, 1021);
+        await laser.StartCommand.ExecuteAsync(null);
+        await laser.PauseCommand.ExecuteAsync(null);
+        await laser.ResumeCommand.ExecuteAsync(null); // two runs
+
+        // 1018 on the busy laser: a saved edit, then the refused start; the note equals the refusal and shows once.
+        await SelectAsync(laser, 1018);
+        Combo(window, "Priority").SelectedItem = 2;
+        await UiSession.WaitForAsync(() => laser.Header.Message == "Job 1018 is saved.", "the saved priority");
+        await laser.StartCommand.ExecuteAsync(null);
+        Assert.True(laser.IsMessageRefusal);
+        AssertFits(window, laser, "Start");
+
+        await SelectAsync(laser, 1021);
+        UiSession.Click(window, VisibleButton(window, "Complete"));
+        AssertFits(window, laser, "Yes, complete", "No");
+        UiSession.Click(window, VisibleButton(window, "No"));
+
+        Combo(window, "Job status").SelectedItem = JobStates.Canceled;
+        Box(window, "Cancel reason").Text = "The customer canceled the order.";
+        AssertFits(window, laser, "Pause", "Complete", "Yes, cancel the job", "No");
+        window.Close();
+    });
+
     // ---------------------------------------------------------------------------------------------------------------
 
     private static async Task<(MainWindow Window, MainViewModel Model, LaserQueuePage Laser)> OpenAsync(TestServer server, int width = 1400, int height = 860)
@@ -238,6 +273,32 @@ public class LaserQueueEditTests
             .Where(b => b.Classes.Contains("action") && b.IsEffectivelyVisible && commands.Contains(b.Content as string))
             .Select(b => (string)b.Content!).ToList();
         Assert.Equal(expected, laserPanel);
+    }
+
+    private static void AssertFits(Window window, LaserQueuePage laser, params string[] buttons)
+    {
+        UiSession.Settle(window);
+        var view = View(window);
+        var cut = LayoutCheck.CutOff(window, view);
+        Assert.True(cut.Count == 0, string.Join("\n", cut));
+        foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>().Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not (ListBox or TextBox)))
+            Assert.True(scroll.Extent.Height <= scroll.Viewport.Height + 0.5, $"A scroll viewer scrolls: extent {scroll.Extent}, viewport {scroll.Viewport}.");
+
+        // Time Worked: at least one full row, inside its own part of the panel (not under the message or the buttons).
+        var times = view.GetLogicalDescendants().OfType<ListBox>().Single(l => AutomationProperties.GetName(l) == "Time worked");
+        var row = view.GetLogicalDescendants().OfType<ListBox>().Single(l => AutomationProperties.GetName(l) == "Laser queue").ContainerFromIndex(0)!.Bounds.Height;
+        Assert.True(times.Bounds.Height >= row - 0.5, $"Time Worked is {times.Bounds.Height:0.0} high; a row needs {row:0.0}.");
+        var block = LayoutCheck.Box(window, times.GetVisualParent()!);
+        Assert.True(LayoutCheck.Box(window, times).Bottom <= block.Bottom + 0.5, "Time Worked goes under the next part of the panel.");
+        if (laser.Job?.LaserRuns.Count > 0)
+            Assert.True(times.ContainerFromIndex(0)!.Bounds.Height <= times.Bounds.Height + 0.5, "The first run is not shown in full.");
+        foreach (var text in buttons)
+        {
+            var button = VisibleButton(window, text);
+            Assert.True(LayoutCheck.Box(window, button).Bottom <= window.ClientSize.Height, $"{text} is below the window.");
+        }
+        var items = view.GetLogicalDescendants().OfType<ListBox>().Single(l => AutomationProperties.GetName(l) == "Items on order");
+        Assert.True(items.Bounds.Height >= row - 0.5, $"Items on Order is {items.Bounds.Height:0.0} high; a row needs {row:0.0}.");
     }
 
     /// <summary>Changes a job in the database without a change event, as a change whose event is lost.</summary>
