@@ -154,10 +154,10 @@ public sealed class LaserRuleTests : IDisposable
         return await Read<JobDetail>(response);
     }
 
-    private static async Task<ApiProblem> AssertRefused(HttpResponseMessage response, string code)
+    private static async Task<ApiProblem<JobDetail>> AssertRefused(HttpResponseMessage response, string code)
     {
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
-        var problem = await Read<ApiProblem>(response);
+        var problem = await Read<ApiProblem<JobDetail>>(response);
         Assert.Equal(code, problem.Code);
         return problem;
     }

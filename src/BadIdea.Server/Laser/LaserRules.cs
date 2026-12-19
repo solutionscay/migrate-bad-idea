@@ -1,15 +1,8 @@
 using BadIdea.Contracts;
+using BadIdea.Server.Api;
 using BadIdea.Server.Data;
 
 namespace BadIdea.Server.Laser;
-
-/// <summary>The server refused a request. Code and Detail go to the client.</summary>
-public class RefusedException(int status, string code, string detail) : Exception(detail)
-{
-    public int Status => status;
-    public string Code => code;
-    public string Detail => Message;
-}
 
 /// <summary>
 /// The guards BR-LASER-02 and BR-LASER-03. The commands use them, and the same guards make allowed_actions,
@@ -53,6 +46,5 @@ public static class LaserRules
         : laser.JobInWork is { } other && other != job.JobId ? LaserBusy(laser.LaserId, other)
         : null;
 
-    private static RefusedException Refuse(string code, string detail) =>
-        new(StatusCodes.Status409Conflict, code, detail);
+    private static RefusedException Refuse(string code, string detail) => Refusals.Conflict(code, detail);
 }

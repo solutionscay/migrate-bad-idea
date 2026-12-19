@@ -19,7 +19,10 @@ public sealed class TestHost : IDisposable
 
     public TestHost(params (string Key, string Value)[] settings) : this(folder: null, settings) { }
 
-    public TestHost(string? folder, params (string Key, string Value)[] settings)
+    public TestHost(string? folder, params (string Key, string Value)[] settings) : this(folder, configure: null, settings) { }
+
+    /// <param name="configure">More settings for the test server, for example routes that only a test needs.</param>
+    public TestHost(string? folder, Action<IWebHostBuilder>? configure, params (string Key, string Value)[] settings)
     {
         _ownsFolder = folder is null;
         Folder = folder ?? Directory.CreateTempSubdirectory("badidea-test-").FullName;
@@ -29,6 +32,7 @@ public sealed class TestHost : IDisposable
             host.UseSetting("Database:Path", DatabasePath);
             foreach (var (key, value) in settings) host.UseSetting(key, value);
             host.ConfigureLogging(logging => logging.AddProvider(new Collector(Log)));
+            configure?.Invoke(host);
         });
     }
 
@@ -41,6 +45,9 @@ public sealed class TestHost : IDisposable
     private HttpClient? _http;
 
     public IServiceProvider Services => _factory.Services;
+
+    /// <summary>For a SignalR client: it reaches the test server without a network.</summary>
+    public HttpMessageHandler CreateHandler() => _factory.Server.CreateHandler();
 
     public T Scoped<T>(Func<ShopDb, T> read) where T : notnull
     {

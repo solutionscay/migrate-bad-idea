@@ -77,7 +77,7 @@ public sealed class ShopClient : IAsyncDisposable
             return (await response.Content.ReadFromJsonAsync<JobDetail>(ApiJson.Options))!;
         if (response.Content.Headers.ContentType?.MediaType == "application/problem+json")
         {
-            var problem = await response.Content.ReadFromJsonAsync<ApiProblem>(ApiJson.Options);
+            var problem = await response.Content.ReadFromJsonAsync<ApiProblem<JobDetail>>(ApiJson.Options);
             throw new RefusedException(problem?.Detail ?? "The server refused the request.", problem?.Current);
         }
         throw new HttpRequestException($"The server gave the status {(int)response.StatusCode}.");

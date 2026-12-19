@@ -1,49 +1,29 @@
 using BadIdea.Contracts;
+using BadIdea.Server.Api;
 using BadIdea.Server.Data;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.Laser;
 
 /// <summary>
-/// Start, resume, pause and complete (OP-LASER-02 to OP-LASER-04). Each command is one transaction.
-/// EF Core starts a SQLite transaction with BEGIN IMMEDIATE. That takes the write lock before the first read,
-/// so when two requests arrive together, the second one waits and then sees the result of the first one.
+/// Start, resume, pause and complete (OP-LASER-02 to OP-LASER-04). Each command runs in <see cref="CommandRunner"/>:
+/// one transaction that starts with BEGIN IMMEDIATE, so when two requests arrive together, the second one waits and
+/// then sees the result of the first one.
 /// </summary>
-public class LaserCommands(ShopDb db)
+public class LaserCommands(ShopDb db, CommandRunner runner)
 {
-    private const int SqliteConstraintUnique = 2067;
+    public Task<ChangeSet> RunAsync(string action, int jobId, LaserCommand command) =>
+        runner.RunAsync($"job {jobId}", changes => ApplyAsync(action, jobId, command, changes));
 
-    public async Task RunAsync(string action, int jobId, LaserCommand command)
+    private async Task ApplyAsync(string action, int jobId, LaserCommand command, ChangeSet changes)
     {
-        try
-        {
-            await using var transaction = await db.Database.BeginTransactionAsync();
-            await ApplyAsync(action, jobId, command);
-            await transaction.CommitAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            throw Stale(jobId);
-        }
-        catch (DbUpdateException e) when (e.InnerException is SqliteException { SqliteExtendedErrorCode: SqliteConstraintUnique } inner
-                                          && inner.Message.Contains("laser_task_times.laser_id"))
-        {
-            throw LaserRules.LaserBusy(laserId: null, jobInWork: null);
-        }
-    }
-
-    private async Task ApplyAsync(string action, int jobId, LaserCommand command)
-    {
-        if (command.Version is null)
-            throw new RefusedException(400, ErrorCodes.BadRequest, "The request has no job version.");
         if (command.OperatorId is null || !await db.AppUsers.AnyAsync(u => u.Id == command.OperatorId && u.Active))
-            throw new RefusedException(400, ErrorCodes.BadRequest, "Select an operator first.");
+            throw Refusals.BadRequest("Select an operator first.");
 
         var job = await db.Jobs.SingleOrDefaultAsync(j => j.JobId == jobId)
-            ?? throw new RefusedException(404, ErrorCodes.NotFound, $"Job {jobId} does not exist.");
-        if (job.RowVersion != command.Version)
-            throw Stale(jobId);
+            ?? throw Refusals.NotFound($"Job {jobId} does not exist.");
+        // The job version is required here (the plan makes it optional): it covers the tasks and runs of the job too.
+        Refusals.CheckVersion(command.Version, job.RowVersion, $"job {jobId}");
 
         var laser = await db.Lasers.SingleOrDefaultAsync(l => l.LaserId == job.LaserId);
         var tasks = await db.SubJobTasks.Where(t => t.JobId == jobId).ToListAsync();
@@ -54,6 +34,8 @@ public class LaserCommands(ShopDb db)
         var laserTasks = tasks.Where(t => t.ProcessId == Process.Laser).ToList();
         // The job version covers its tasks and runs too, so each command must change it (also pause, which changes no job field).
         db.Entry(job).State = EntityState.Modified;
+        changes.Add(ChangeScopes.Laser, jobId);
+        changes.Add(ChangeScopes.Jobs, jobId); // the job status and the laser state show on the job lists
 
         if (action is LaserActions.Start or LaserActions.Resume)
         {
@@ -76,7 +58,7 @@ public class LaserCommands(ShopDb db)
         }
 
         var run = await db.LaserRuns.SingleOrDefaultAsync(r => r.JobId == jobId && r.TimeStop == null)
-            ?? throw new RefusedException(409, ErrorCodes.NoOpenRun, $"Job {jobId} has no open laser run.");
+            ?? throw Refusals.Conflict(ErrorCodes.NoOpenRun, $"Job {jobId} has no open laser run.");
         run.TimeStop = now;
         laser!.JobInWork = null;
 
@@ -88,12 +70,12 @@ public class LaserCommands(ShopDb db)
         }
 
         await SetStatusAsync(laserTasks, TaskStates.Completed);
-        await MoveLinesToNextTaskAsync(job, tasks, now);
+        await MoveLinesToNextTaskAsync(job, tasks, now, changes);
         await db.SaveChangesAsync();
     }
 
     /// <summary>BR-LASER-06: the next task of each line becomes Ready. BR-JOB-09: a job with no task left is complete.</summary>
-    private async Task MoveLinesToNextTaskAsync(Job job, List<SubJobTask> tasks, DateTime now)
+    private async Task MoveLinesToNextTaskAsync(Job job, List<SubJobTask> tasks, DateTime now, ChangeSet changes)
     {
         // Save the completed laser tasks first: the index permits only one open task for each line.
         await db.SaveChangesAsync();
@@ -107,7 +89,10 @@ public class LaserCommands(ShopDb db)
             if (next is null)
                 line.CompletedAt ??= now;
             else if (next.TaskStatusId == TaskStates.Waiting)
+            {
                 await SetStatusAsync([next], TaskStates.Ready);
+                changes.Add(ChangeScopes.Queue(next.ProcessId), job.JobId); // the line arrives in that station queue
+            }
         }
         if (tasks.All(t => t.TaskStatusId == TaskStates.Completed))
             job.JobStatusId = JobStates.Completed;
@@ -122,7 +107,4 @@ public class LaserCommands(ShopDb db)
             task.StatusSequence = sequence;
         }
     }
-
-    private static RefusedException Stale(int jobId) => new(409, ErrorCodes.StaleVersion,
-        $"A different client changed job {jobId}. The screen now shows the new data; look at it and try again.");
 }

@@ -56,6 +56,7 @@ public static class LaserActions
     public const string Complete = "complete";
 }
 
+/// <summary>The codes of refusals (plan 05, "Errors, concurrency, and observability"). A client acts on the code.</summary>
 public static class ErrorCodes
 {
     public const string BadRequest = "bad_request";
@@ -66,6 +67,25 @@ public static class ErrorCodes
     public const string InvalidJobState = "invalid_job_state";
     public const string InvalidTaskState = "invalid_task_state";
     public const string NoOpenRun = "no_open_run";
+    public const string OpenEntryExists = "open_entry_exists";
+    public const string DuplicateKey = "duplicate_key";
+    public const string InUse = "in_use";
+    public const string ValidationFailed = "validation_failed";
+    public const string ServerError = "server_error";
+}
+
+/// <summary>
+/// The lists that a change event names. A screen reads its list again when an event names it.
+/// A station queue has the name of its process in lower case.
+/// </summary>
+public static class ChangeScopes
+{
+    public const string Laser = "laser";
+    public const string Jobs = "jobs";
+    public const string Schedule = "schedule";
+
+    /// <summary>The queue of a process: "laser", "brake", "weld" and so on.</summary>
+    public static string Queue(string processId) => processId.ToLowerInvariant();
 }
 
 public record LaserQueueRow(
@@ -129,8 +149,21 @@ public record LaserCommand(int? Version, long? OperatorId);
 
 public record Operator(long Id, string DisplayName);
 
-/// <summary>Error body (RFC 9457 problem details), with the fields that the plan adds.</summary>
-public record ApiProblem(int Status, string? Title, string? Code, string? Detail, JobDetail? Current);
+/// <summary>
+/// Error body (RFC 9457 problem details), with the fields that the plan adds. Detail is a text for the user: it never
+/// contains text of the database or of the program. Current is the record as it is now, for a refused command.
+/// </summary>
+public record ApiProblem<TCurrent>(
+    string Type,
+    string Title,
+    int Status,
+    string Code,
+    string Detail,
+    IReadOnlyList<FieldError>? Errors = null,
+    TCurrent? Current = default);
 
-/// <summary>SignalR event. It carries ids only; the client reads the data again through the API.</summary>
-public record QueueChanged(string Scope, int JobId);
+/// <summary>A value that is not valid (422).</summary>
+public record FieldError(string Field, string Code);
+
+/// <summary>SignalR event, sent after each saved command, once for each list it changed. It carries ids only; the client reads the data again through the API.</summary>
+public record QueueChanged(string Scope, int? JobId = null, long? TaskId = null);

@@ -1,4 +1,5 @@
 using BadIdea.Contracts;
+using BadIdea.Server.Api;
 using BadIdea.Server.Data;
 using BadIdea.Server.Laser;
 using Microsoft.Data.Sqlite;
@@ -19,8 +20,11 @@ builder.Services.AddDbContext<ShopDb>((services, options) =>
 });
 builder.Services.AddSingleton<LoadReport>();
 builder.Services.AddScoped<Seeder>();
+builder.Services.AddScoped<CommandRunner>();
 builder.Services.AddScoped<LaserQueries>();
 builder.Services.AddScoped<LaserCommands>();
+// A body that is not valid JSON goes to ProblemMiddleware as bad_request, not as an empty 400.
+builder.Services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.ConfigureHttpJsonOptions(options => ApiJson.Configure(options.SerializerOptions));
 builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(options.PayloadSerializerOptions));
 
@@ -40,6 +44,8 @@ await using (var scope = app.Services.CreateAsyncScope())
     }
 }
 
+app.UseStatusCodePages(ProblemMiddleware.WriteStatusAsync);
+app.UseMiddleware<ProblemMiddleware>();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapLaserApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
