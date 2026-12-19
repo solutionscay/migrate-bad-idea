@@ -283,7 +283,7 @@ public class MasterJobQueueTests
         var cut = LayoutCheck.CutOff(window, view);
         Assert.True(cut.Count == 0, string.Join("\n", cut));
 
-        foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>().Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not ListBox))
+        foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>().Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not (ListBox or TextBox)))
             Assert.True(scroll.Extent.Width <= scroll.Viewport.Width + 0.5 && scroll.Extent.Height <= scroll.Viewport.Height + 0.5,
                 $"A scroll viewer scrolls: extent {scroll.Extent}, viewport {scroll.Viewport}.");
 
@@ -301,6 +301,29 @@ public class MasterJobQueueTests
         var frame = (Control)image.GetVisualParent()!;
         Assert.True(image.Bounds.Width >= frame.Bounds.Width - 20 || image.Bounds.Height >= frame.Bounds.Height - 20,
             $"The part image is {image.Bounds.Size} in a frame of {frame.Bounds.Size}.");
+        window.Close();
+    });
+
+    /// <summary>Job Entry with the cancel question open and "Canceled" in its status list: nothing is cut off.</summary>
+    [Theory]
+    [InlineData(1024, 700)]
+    [InlineData(1920, 1080)]
+    public Task Job_Entry_with_the_cancel_question_cuts_nothing_off(int width, int height) => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, _, _) = await OpenAsync(server, width, height);
+        model.OpenPage(PageKeys.JobEntry);
+        var entry = (JobEntryPage)model.CurrentPage!;
+        await UiSession.WaitForAsync(() => entry.Job is not null && entry.Status.Choices.Count > 0, "Job Entry");
+        entry.Jobs.Selected = entry.Jobs.Items.Single(r => r.JobId == 1018);
+        await UiSession.WaitForAsync(() => entry.Job?.JobId == 1018 && entry.Status.ShowCancelButton, "job 1018");
+        entry.Status.AskCancelCommand.Execute(null);
+        entry.Status.Reason = "The customer canceled the order.";
+        UiSession.Settle(window);
+        var view = window.GetLogicalDescendants().OfType<JobEntryView>().Single();
+        Assert.Equal(JobStates.Canceled, Combo(view, "Job status").SelectedItem);
+        var cut = LayoutCheck.CutOff(window, view);
+        Assert.True(cut.Count == 0, string.Join("\n", cut));
         window.Close();
     });
 

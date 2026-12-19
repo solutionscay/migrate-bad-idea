@@ -62,7 +62,7 @@ public partial class JobStatusEditor : ObservableObject
 
     public bool CanConfirmCancel => Reason.Trim() != "" && _shell.IsConnected && !IsWorking;
 
-    public string CancelQuestion => $"Cancel job {_jobId}? It leaves all queues, and a time that runs stops. It cannot be undone. Why is it canceled?";
+    public string CancelQuestion => $"Cancel job {_jobId}? It leaves all queues and its running time stops. This cannot be undone. Why?";
 
     private void OnShellChanged(object? sender, PropertyChangedEventArgs e)
     {

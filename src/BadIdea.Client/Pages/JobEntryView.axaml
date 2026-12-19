@@ -105,14 +105,29 @@
           <!-- Job Detail, Item Detail -->
           <Grid RowDefinitions="Auto,*" Margin="6">
             <Border Classes="panel" IsEnabled="{Binding CanEdit}">
-              <Grid ColumnDefinitions="Auto,*,Auto,1.1*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Grid.IsSharedSizeScope="True">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="JobLabel" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="1.1*" />
+                </Grid.ColumnDefinitions>
                 <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
-                <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
-                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Status" />
-                <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
-                          IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
-                          ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
+                <!-- Job ID is short; the status list gets the room for the longest status. -->
+                <Grid Grid.Row="1" Grid.ColumnSpan="4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="JobLabel" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="Job ID" />
+                  <ContentControl Classes="field" Grid.Column="1" Content="{Binding Job.JobId}" />
+                  <TextBlock Classes="label" Grid.Column="2" Text="Status" />
+                  <ComboBox Grid.Column="3" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
+                            IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
+                            ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
+                </Grid>
                 <TextBlock Classes="label" Grid.Row="2" Text="Customer" />
                 <TextBox x:Name="CustomerBox" Classes="saves" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Customer}" AutomationProperties.Name="Customer" />
                 <TextBlock Classes="label" Grid.Row="3" Text="Description" />
