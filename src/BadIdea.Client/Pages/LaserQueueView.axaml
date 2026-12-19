@@ -1,0 +1,165 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:records="using:BadIdea.Client.Records"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Pages.LaserQueueView"
+             x:DataType="pages:LaserQueuePage">
+  <!-- UI-07, after the FileMaker layout 87 "Laser Queue" (screenshot gmpp): the list on top, the panels of the
+       selected job below. The parts that other screens repeat are in Shared/. -->
+  <Grid RowDefinitions="Auto,*">
+    <records:RecordToolbar DataContext="{Binding Queue}" />
+
+    <app:PageRows Grid.Row="1" Shares="3,5" Minimums="180,400">
+      <!-- Title, filters and queue -->
+      <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="Auto,*">
+          <shared:FilterBlock Title="Laser Queue" ShowCompleted="{Binding ShowCompleted}" ResetCommand="{Binding ResetCommand}">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*,*">
+              <TextBlock Classes="label" Text="Job ID" />
+              <TextBox Grid.Column="1" Text="{Binding FilterJobId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by job ID" />
+              <TextBlock Grid.Row="1" Classes="label" Text="Product" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterProduct}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product" />
+              <TextBlock Grid.Row="2" Classes="label" Text="Status" />
+              <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Shell.OrderStatuses}" SelectedItem="{Binding FilterStatus}" VerticalAlignment="Center"
+                        HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status" />
+            </Grid>
+          </shared:FilterBlock>
+          <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <Grid RowDefinitions="Auto,*" MinWidth="880" Width="{Binding $parent[ScrollViewer].Viewport.Width}">
+              <Grid ColumnDefinitions="60,85,*,72,80,95,90,73,90,80" Margin="9,0,9,4">
+                <Button Classes="sort" DataContext="{Binding Queue.Columns[0]}" />
+                <Button Classes="sort" Grid.Column="1" DataContext="{Binding Queue.Columns[1]}" />
+                <Button Classes="sort" Grid.Column="2" DataContext="{Binding Queue.Columns[2]}" />
+                <Button Classes="sort" Grid.Column="3" DataContext="{Binding Queue.Columns[3]}" />
+                <Button Classes="sort" Grid.Column="4" DataContext="{Binding Queue.Columns[4]}" />
+                <Button Classes="sort" Grid.Column="5" DataContext="{Binding Queue.Columns[5]}" />
+                <Button Classes="sort" Grid.Column="6" DataContext="{Binding Queue.Columns[6]}" />
+                <Button Classes="sort" Grid.Column="7" DataContext="{Binding Queue.Columns[7]}" />
+                <Button Classes="sort" Grid.Column="8" DataContext="{Binding Queue.Columns[8]}" />
+                <Button Classes="sort" Grid.Column="9" DataContext="{Binding Queue.Columns[9]}" />
+              </Grid>
+              <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Queue.Items}" SelectedItem="{Binding Queue.Selected}" AutomationProperties.Name="Laser queue">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="api:LaserQueueRow">
+                    <Grid ColumnDefinitions="60,85,*,72,80,95,90,73,90,80">
+                      <TextBlock Text="{Binding JobId}" />
+                      <TextBlock Grid.Column="1" Text="{Binding ProductId}" />
+                      <TextBlock Grid.Column="2" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="3" Text="{Binding Priority}" />
+                      <TextBlock Grid.Column="4" Text="{Binding Task}" />
+                      <TextBlock Grid.Column="5" Text="{Binding LaserStatus}" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="6" Text="{Binding JobStatusId}" />
+                      <TextBlock Grid.Column="7" Text="{Binding LaserId}" />
+                      <TextBlock Grid.Column="8" Text="{Binding LaserScheduleDate, Converter={x:Static app:Format.Date}}" />
+                      <TextBlock Grid.Column="9" Text="{Binding DueDate, Converter={x:Static app:Format.Date}}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Grid.Row="1" Text="{Binding Queue.EmptyText}" HorizontalAlignment="Center" />
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- The panels scroll when the window is too low for them -->
+      <ScrollViewer Margin="14">
+        <Grid MinHeight="360" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="376" />
+            <ColumnDefinition MinWidth="392" />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+
+          <Grid RowDefinitions="Auto,*" Margin="6">
+            <shared:JobDetailPanel DataContext="{Binding Job}" />
+            <shared:ItemsOnOrderPanel Grid.Row="1" Margin="0,12,0,0" DataContext="{Binding Job}" />
+          </Grid>
+
+          <!-- Laser detail and commands -->
+          <Border Classes="panel" Grid.Column="1" Margin="6">
+            <Grid RowDefinitions="Auto,*,Auto,Auto">
+              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Laser Detail" />
+                <TextBlock Classes="label" Grid.Row="1" Text="Laser Status" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.LaserStatus}" FontWeight="SemiBold" />
+                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Laser" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.LaserId}" />
+                <TextBlock Classes="label" Grid.Row="2" Text="Cut Sheet" />
+                <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.CutSheetId}" />
+                <TextBlock Classes="label" Grid.Row="3" Text="Description" />
+                <ContentControl Classes="field" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.CutSheetDescription}" />
+                <TextBlock Classes="label" Grid.Row="4" Text="Cut File" />
+                <ContentControl Classes="field" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.CutSheetFileId}" />
+                <TextBlock Classes="label" Grid.Row="5" Text="Material" />
+                <ContentControl Classes="field" Grid.Row="5" Grid.Column="1" Content="{Binding Job.MaterialId}" />
+                <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Sheet Qty" />
+                <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.SheetsNeeded}" />
+                <TextBlock Classes="label" Grid.Row="6" Text="Avg. Laser Time" />
+                <ContentControl Classes="field" Grid.Row="6" Grid.Column="1" Content="{Binding Job.LaserTimePerSheetSeconds, Converter={x:Static app:Format.Duration}}" />
+                <TextBlock Classes="label" Grid.Row="6" Grid.Column="2" Text="Est. Time" />
+                <ContentControl Classes="field" Grid.Row="6" Grid.Column="3" Content="{Binding Job.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" />
+                <TextBlock Classes="label" Grid.Row="7" Text="Laser Date" />
+                <ContentControl Classes="field" Grid.Row="7" Grid.Column="1" Content="{Binding Job.LaserScheduleDate, Converter={x:Static app:Format.Date}}" />
+                <TextBlock Classes="label" Grid.Row="7" Grid.Column="2" Text="Actual Time" IsVisible="{Binding IsLaserComplete}" />
+                <ContentControl Classes="field" Grid.Row="7" Grid.Column="3" IsVisible="{Binding IsLaserComplete}"
+                                Content="{Binding Job.ActualLaserSeconds, Converter={x:Static app:Format.Duration}}" />
+              </Grid>
+
+              <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="0,8">
+                <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Time Worked: Start" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Stop" />
+                  <TextBlock Classes="head" Grid.Column="2" Text="Time" />
+                  <TextBlock Classes="head" Grid.Column="3" Text="Operator" />
+                </Grid>
+                <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Job.LaserRuns}" AutomationProperties.Name="Time worked">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:LaserRun">
+                      <Grid ColumnDefinitions="128,72,50,68" ColumnSpacing="4">
+                        <TextBlock Text="{Binding TimeStart, Converter={x:Static app:Format.LocalTime}}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="1" Text="{Binding Converter={x:Static app:Format.RunStop}}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="2" Text="{Binding ElapsedSeconds, Converter={x:Static app:Format.Duration}}" />
+                        <TextBlock Grid.Column="3" Text="{Binding RecordedBy}" TextTrimming="CharacterEllipsis" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+
+              <StackPanel Grid.Row="2" Spacing="6" Margin="0,0,0,8">
+                <TextBlock Text="{Binding BlockedNote}" IsVisible="{Binding BlockedNote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="#7A4B00" TextWrapping="Wrap" />
+                <Border Classes="message" Classes.refusal="{Binding IsMessageRefusal}"
+                        IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+              </StackPanel>
+
+              <StackPanel Grid.Row="3" IsEnabled="{Binding CanAct}">
+                <Button Classes="action" Content="Start" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}" />
+                <Button Classes="action" Content="Resume" Command="{Binding ResumeCommand}" IsVisible="{Binding CanResume}" />
+                <UniformGrid Rows="1">
+                  <Button Classes="action" Content="Pause" Command="{Binding PauseCommand}" IsVisible="{Binding CanPause}" />
+                  <Button Classes="action" Content="Complete" Command="{Binding AskCompleteCommand}" IsVisible="{Binding CanComplete}" />
+                </UniformGrid>
+                <StackPanel IsVisible="{Binding IsConfirmingComplete}" Spacing="6">
+                  <TextBlock Text="Complete the laser step? Each line of this job moves to its next step." TextWrapping="Wrap" />
+                  <UniformGrid Rows="1">
+                    <Button Classes="action" Content="Yes, complete" Command="{Binding CompleteCommand}" />
+                    <Button Classes="action" Content="No" Command="{Binding CancelCompleteCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <shared:ImagePanel Grid.Column="2" Margin="6" Title="Cut Sheet Image" Source="{Binding CutSheetImage.Image}" />
+        </Grid>
+      </ScrollViewer>
+    </app:PageRows>
+  </Grid>
+</UserControl>

@@ -1,12 +1,17 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
              x:Class="BadIdea.Client.NavigationBar"
              x:DataType="app:MainViewModel">
-  <!-- The bar of the FileMaker layouts. The groups wrap to a second row in a narrow window.
-       The button of a screen that does not exist yet is disabled. -->
+  <!-- The bar of the FileMaker layouts, with the operator, the connection and Settings at the right, and below it the
+       notice when the client cannot work. The groups wrap to a second row in a narrow window.
+       Each button opens the page of its key (CommandParameter). A key without a page disables its button: each later
+       screen enables its button by adding its page to MainViewModel. The button of the current page has the class
+       "current". -->
   <UserControl.Styles>
-    <Style Selector="Button">
+    <Style Selector="WrapPanel Button" x:DataType="app:MainViewModel">
+      <Setter Property="Command" Value="{Binding OpenPageCommand}" />
       <Setter Property="Background" Value="#6C8CA3" />
       <Setter Property="Foreground" Value="White" />
       <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
@@ -17,14 +22,14 @@
       <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
     </Style>
-    <Style Selector="Button:disabled">
+    <Style Selector="WrapPanel Button:disabled">
       <Setter Property="ToolTip.Tip" Value="Not in this demo yet" />
     </Style>
-    <Style Selector="Button:disabled /template/ ContentPresenter">
+    <Style Selector="WrapPanel Button:disabled /template/ ContentPresenter">
       <Setter Property="Background" Value="#4C6073" />
       <Setter Property="Foreground" Value="#A9B8C5" />
     </Style>
-    <Style Selector="Button.current /template/ ContentPresenter, Button.current:pointerover /template/ ContentPresenter">
+    <Style Selector="WrapPanel Button.current /template/ ContentPresenter, WrapPanel Button.current:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="#D8DDE4" />
       <Setter Property="Foreground" Value="#2F4A5C" />
     </Style>
@@ -41,33 +46,66 @@
     </Style>
   </UserControl.Styles>
 
-  <WrapPanel>
-    <Button Margin="0,3,12,3" IsEnabled="False" AutomationProperties.Name="Master Job Queue">
-      <TextBlock Text="Master Job&#10;Queue" TextAlignment="Center" />
-    </Button>
-    <Button Margin="0,3,12,3" IsEnabled="False" Content="Job Entry" />
-    <StackPanel Classes="group">
-      <TextBlock Text="Scheduling" />
-      <Button IsEnabled="False" Content="Laser" AutomationProperties.Name="Scheduling, Laser" />
-      <Button IsEnabled="False" Content="Brake" AutomationProperties.Name="Scheduling, Brake" />
-      <Button IsEnabled="False" Content="Weld" AutomationProperties.Name="Scheduling, Weld" />
-      <Button IsEnabled="False" Content="Blast" AutomationProperties.Name="Scheduling, Blast" />
-      <Button IsEnabled="False" Content="Tap" AutomationProperties.Name="Scheduling, Tap" />
-      <Button IsEnabled="False" Content="Finishing" AutomationProperties.Name="Scheduling, Finishing" />
-    </StackPanel>
-    <StackPanel Classes="group">
-      <TextBlock Text="Queues" />
-      <Button Classes.current="{Binding !IsSettingsOpen}" Content="Laser" Command="{Binding CloseSettingsCommand}"
-              AutomationProperties.Name="Queues, Laser" />
-      <Button IsEnabled="False" Content="Brake" AutomationProperties.Name="Queues, Brake" />
-      <Button IsEnabled="False" Content="Weld" AutomationProperties.Name="Queues, Weld" />
-      <Button IsEnabled="False" Content="Blast" AutomationProperties.Name="Queues, Blast" />
-      <Button IsEnabled="False" Content="Tap" AutomationProperties.Name="Queues, Tap" />
-      <Button IsEnabled="False" Content="Finishing" AutomationProperties.Name="Queues, Finishing" />
-    </StackPanel>
-    <Button Margin="0,3,12,3" IsEnabled="False" AutomationProperties.Name="Cut Sheet Entry">
-      <TextBlock Text="Cut Sheet&#10;Entry" TextAlignment="Center" />
-    </Button>
-    <Button Margin="0,3,12,3" IsEnabled="False" Content="Part Entry" />
-  </WrapPanel>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#3A4B5C" Padding="20,5,10,5">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2" Height="{DynamicResource BarHeight}" VerticalAlignment="Top">
+          <ComboBox ItemsSource="{Binding Operators}" SelectedItem="{Binding SelectedOperator}" Width="{DynamicResource OperatorWidth}" VerticalAlignment="Center"
+                    PlaceholderText="Select operator" Background="White" AutomationProperties.Name="Operator">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="api:Operator"><TextBlock Text="{Binding DisplayName}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Classes="flat" Command="{Binding OpenSettingsCommand}" ToolTip.Tip="{Binding ConnectionText}"
+                  AutomationProperties.Name="{Binding ConnectionText}">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Ellipse Classes="state" Classes.good="{Binding IsConnected}" Classes.bad="{Binding NeedsSettings}" />
+              <TextBlock Text="Online" IsVisible="{Binding IsConnected}" />
+              <TextBlock Text="Offline" IsVisible="{Binding !IsConnected}" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="SettingsButton" Classes="flat" Command="{Binding OpenPageCommand}" CommandParameter="settings"
+                  ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
+            <PathIcon Width="{DynamicResource IconSize}" Height="{DynamicResource IconSize}" Data="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
+          </Button>
+        </StackPanel>
+        <WrapPanel x:Name="Buttons">
+          <Button Margin="0,3,12,3" CommandParameter="master-job-queue" AutomationProperties.Name="Master Job Queue">
+            <TextBlock Text="Master Job&#10;Queue" TextAlignment="Center" />
+          </Button>
+          <Button Margin="0,3,12,3" CommandParameter="job-entry" Content="Job Entry" />
+          <StackPanel Classes="group">
+            <TextBlock Text="Scheduling" />
+            <Button CommandParameter="scheduling/laser" Content="Laser" AutomationProperties.Name="Scheduling, Laser" />
+            <Button CommandParameter="scheduling/brake" Content="Brake" AutomationProperties.Name="Scheduling, Brake" />
+            <Button CommandParameter="scheduling/weld" Content="Weld" AutomationProperties.Name="Scheduling, Weld" />
+            <Button CommandParameter="scheduling/blast" Content="Blast" AutomationProperties.Name="Scheduling, Blast" />
+            <Button CommandParameter="scheduling/tap" Content="Tap" AutomationProperties.Name="Scheduling, Tap" />
+            <Button CommandParameter="scheduling/finishing" Content="Finishing" AutomationProperties.Name="Scheduling, Finishing" />
+          </StackPanel>
+          <StackPanel Classes="group">
+            <TextBlock Text="Queues" />
+            <Button CommandParameter="queue/laser" Content="Laser" AutomationProperties.Name="Queues, Laser" />
+            <Button CommandParameter="queue/brake" Content="Brake" AutomationProperties.Name="Queues, Brake" />
+            <Button CommandParameter="queue/weld" Content="Weld" AutomationProperties.Name="Queues, Weld" />
+            <Button CommandParameter="queue/blast" Content="Blast" AutomationProperties.Name="Queues, Blast" />
+            <Button CommandParameter="queue/tap" Content="Tap" AutomationProperties.Name="Queues, Tap" />
+            <Button CommandParameter="queue/finishing" Content="Finishing" AutomationProperties.Name="Queues, Finishing" />
+          </StackPanel>
+          <Button Margin="0,3,12,3" CommandParameter="cut-sheet-entry" AutomationProperties.Name="Cut Sheet Entry">
+            <TextBlock Text="Cut Sheet&#10;Entry" TextAlignment="Center" />
+          </Button>
+          <Button Margin="0,3,12,3" CommandParameter="part-entry" Content="Part Entry" />
+        </WrapPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- The way to Settings when the client cannot work -->
+    <Border DockPanel.Dock="Top" Classes="message refusal" BorderThickness="0,0,0,1" Padding="20,8" IsVisible="{Binding ShowConnectionNotice}">
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <TextBlock Text="{Binding ConnectionText}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+        <Button Content="Open Settings" Command="{Binding OpenSettingsCommand}" />
+      </StackPanel>
+    </Border>
+  </DockPanel>
 </UserControl>

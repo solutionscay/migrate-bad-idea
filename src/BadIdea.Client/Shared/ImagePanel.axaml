@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Shared.ImagePanel"
+             x:DataType="shared:ImagePanel">
+  <!-- A titled panel with an image that fills it: the cut sheet image, a part drawing, a profile image. -->
+  <Border Classes="panel">
+    <Grid RowDefinitions="Auto,*">
+      <TextBlock Classes="title" Text="{Binding $parent[shared:ImagePanel].Title}" />
+      <Border Grid.Row="1" Background="White" BorderBrush="#B3C0CA" BorderThickness="1">
+        <Image Source="{Binding $parent[shared:ImagePanel].Source}" Margin="6"
+               AutomationProperties.Name="{Binding $parent[shared:ImagePanel].Title}" />
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

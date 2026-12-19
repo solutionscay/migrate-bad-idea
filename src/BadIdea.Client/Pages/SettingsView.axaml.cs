@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace BadIdea.Client;
+namespace BadIdea.Client.Pages;
 
 public partial class SettingsView : UserControl
 {

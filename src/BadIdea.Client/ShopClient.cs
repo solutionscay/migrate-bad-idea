@@ -25,13 +25,13 @@ public sealed class ShopClient : IAsyncDisposable
             .AddJsonProtocol(options => ApiJson.Configure(options.PayloadSerializerOptions))
             .WithAutomaticReconnect(new KeepTrying())
             .Build();
-        _hub.On<QueueChanged>(ApiRoutes.QueueChanged, _ => Changed?.Invoke());
+        _hub.On<QueueChanged>(ApiRoutes.QueueChanged, change => Changed?.Invoke(change));
         _hub.Reconnecting += _ => { ConnectionChanged?.Invoke(false); return Task.CompletedTask; };
         _hub.Reconnected += _ => { ConnectionChanged?.Invoke(true); return Task.CompletedTask; };
     }
 
-    /// <summary>A job changed on the server. Runs on a background thread.</summary>
-    public event Action? Changed;
+    /// <summary>A command on the server changed a list (see ChangeScopes). Runs on a background thread.</summary>
+    public event Action<QueueChanged>? Changed;
 
     /// <summary>The live connection was lost (false) or is back (true). Runs on a background thread.</summary>
     public event Action<bool>? ConnectionChanged;

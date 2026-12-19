@@ -13,4 +13,7 @@
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
     <ProjectReference Include="../BadIdea.Contracts/BadIdea.Contracts.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="BadIdea.Client.Tests" />
+  </ItemGroup>
 </Project>

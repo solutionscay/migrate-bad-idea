@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:api="using:BadIdea.Contracts"
+             x:Class="BadIdea.Client.Shared.ItemsOnOrderPanel"
+             x:DataType="api:JobDetail">
+  <!-- The lines of the selected job (Items on Order). DataContext: the selected job, or null for an empty list. -->
+  <Border Classes="panel">
+    <Grid RowDefinitions="Auto,Auto,*">
+      <TextBlock Classes="title" Text="Items on Order" />
+      <Grid Grid.Row="1" ColumnDefinitions="28,76,*,54" Margin="9,0,9,4">
+        <TextBlock Classes="head" Text="Qty" />
+        <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
+        <TextBlock Classes="head" Grid.Column="2" Text="Product Description" />
+        <TextBlock Classes="head" Grid.Column="3" Text="Shipped" />
+      </Grid>
+      <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Lines}" AutomationProperties.Name="Items on order">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="api:JobLine">
+            <Grid ColumnDefinitions="28,76,*,54">
+              <TextBlock Text="{Binding PartQuantity}" />
+              <TextBlock Grid.Column="1" Text="{Binding ProductId}" />
+              <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextWrapping="Wrap" Margin="0,0,8,0" />
+              <TextBlock Grid.Column="3" Text="{Binding PartsShipped}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+  </Border>
+</UserControl>

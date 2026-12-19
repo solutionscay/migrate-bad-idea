@@ -9,7 +9,7 @@ public class ClientSettings
     public string ServerAddress { get; set; } = "http://localhost:5080";
 
     /// <summary>False on the first start: no person has selected a server yet.</summary>
-    [JsonIgnore] public bool IsSaved { get; private set; }
+    [JsonIgnore] public bool IsSaved { get; internal set; }
 
     public static Uri? ParseAddress(string? text) =>
         Uri.TryCreate(text?.Trim(), UriKind.Absolute, out var server) && server.Scheme is "http" or "https" ? server : null;

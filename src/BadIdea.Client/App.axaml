@@ -1,8 +1,16 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:BadIdea.Client.Pages"
              x:Class="BadIdea.Client.App"
              RequestedThemeVariant="Light">
   <Application.Styles>
     <FluentTheme />
+    <StyleInclude Source="/Styles/Shared.axaml" />
   </Application.Styles>
+
+  <!-- The view of each page. A new screen adds its line here and its page in MainViewModel. -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="pages:SettingsPage"><pages:SettingsView /></DataTemplate>
+    <DataTemplate DataType="pages:LaserQueuePage"><pages:LaserQueueView /></DataTemplate>
+  </Application.DataTemplates>
 </Application>

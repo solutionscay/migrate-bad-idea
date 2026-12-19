@@ -1,9 +1,9 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:app="using:BadIdea.Client"
-             x:Class="BadIdea.Client.SettingsView"
-             x:DataType="app:MainViewModel">
-  <UserControl.KeyBindings><KeyBinding Gesture="Escape" Command="{Binding CloseSettingsCommand}" /></UserControl.KeyBindings>
+             xmlns:pages="using:BadIdea.Client.Pages"
+             x:Class="BadIdea.Client.Pages.SettingsView"
+             x:DataType="pages:SettingsPage">
+  <UserControl.KeyBindings><KeyBinding Gesture="Escape" Command="{Binding CloseCommand}" /></UserControl.KeyBindings>
 
   <Grid RowDefinitions="Auto,*">
     <Border Background="#D8DDE4" Padding="34,10" BorderBrush="White" BorderThickness="0,0,0,1">
@@ -16,7 +16,7 @@
           <TextBlock DockPanel.Dock="Top" Classes="title" Text="Server" />
           <ScrollViewer>
             <StackPanel Spacing="12">
-              <TextBlock IsVisible="{Binding IsFirstStart}" TextWrapping="Wrap" FontWeight="SemiBold"
+              <TextBlock IsVisible="{Binding Shell.IsFirstStart}" TextWrapping="Wrap" FontWeight="SemiBold"
                          Text="Welcome. Type the address of your server, then click Connect." />
               <StackPanel Spacing="4">
                 <TextBlock Classes="head" Text="Server address" />
@@ -42,10 +42,10 @@
       <Border Classes="panel" Grid.Column="1" Margin="6" Padding="20">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Classes="title" Text="Connection" />
-          <Button DockPanel.Dock="Bottom" Classes="action" Content="Close settings" Command="{Binding CloseSettingsCommand}" />
+          <Button DockPanel.Dock="Bottom" Classes="action" Content="Close settings" Command="{Binding CloseCommand}" />
           <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" VerticalAlignment="Top">
-            <Ellipse Classes="state" Classes.good="{Binding IsConnected}" Classes.bad="{Binding NeedsSettings}" />
-            <TextBlock Grid.Column="1" Text="{Binding ConnectionText}" TextWrapping="Wrap" />
+            <Ellipse Classes="state" Classes.good="{Binding Shell.IsConnected}" Classes.bad="{Binding Shell.NeedsSettings}" />
+            <TextBlock Grid.Column="1" Text="{Binding Shell.ConnectionText}" TextWrapping="Wrap" />
           </Grid>
         </DockPanel>
       </Border>

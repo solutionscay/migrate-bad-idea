@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             x:Class="BadIdea.Client.Shared.JobDetailPanel"
+             x:DataType="api:JobDetail">
+  <!-- The Job Detail panel of the queue screens. DataContext: the selected job, or null for empty fields. -->
+  <Border Classes="panel">
+    <Grid ColumnDefinitions="Auto,*,Auto,1.25*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+      <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
+      <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
+      <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding JobId}" />
+      <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Customer" />
+      <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Customer}" />
+      <TextBlock Classes="label" Grid.Row="2" Text="Description" />
+      <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Description}" />
+      <TextBlock Classes="label" Grid.Row="3" Text="Status" />
+      <ContentControl Classes="field" Grid.Row="3" Grid.Column="1" Content="{Binding JobStatusId}" />
+      <TextBlock Classes="label" Grid.Row="3" Grid.Column="2" Text="Shipping" />
+      <ContentControl Classes="field" Grid.Row="3" Grid.Column="3" Content="{Binding ShippingId}" />
+      <TextBlock Classes="label" Grid.Row="4" Text="Priority" />
+      <ContentControl Classes="field" Grid.Row="4" Grid.Column="1" Content="{Binding Priority}" />
+      <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Due Date" />
+      <ContentControl Classes="field" Grid.Row="4" Grid.Column="3" Content="{Binding DueDate, Converter={x:Static app:Format.Date}}" />
+      <TextBlock Classes="label" Grid.Row="5" Text="Product ID" />
+      <ContentControl Classes="field" Grid.Row="5" Grid.Column="1" Content="{Binding ProductId}" />
+      <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Quantity" />
+      <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding QuantityOrdered}" />
+    </Grid>
+  </Border>
+</UserControl>
