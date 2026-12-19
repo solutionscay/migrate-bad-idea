@@ -22,6 +22,10 @@
   <Border Classes="panel">
     <Grid ColumnDefinitions="Auto,1.4*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
       <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
+      <!-- UI-11: the job sheet of this job, made from the server data of the moment of the click -->
+      <Button Grid.ColumnSpan="4" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="8,0" MinHeight="0" Content="Print job sheet"
+              Command="{Binding Sheet.PrintCommand}" IsEnabled="{Binding Sheet.CanPrint}"
+              ToolTip.Tip="Makes the job sheet from the server data and opens it in the PDF program, to print it there" />
       <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
       <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
       <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Start Date" />

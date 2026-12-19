@@ -24,6 +24,7 @@ public partial class LaserQueuePage : Page
         Header.Changed += RefreshAsync;
         Times = new TimeEditor(shell, hasQuantity: false, (client, id, edit) => client.EditLaserRunAsync(id, edit));
         Times.Changed += RefreshAsync;
+        PrintQuestion = new Printing.SheetQuestion(shell, Show);
     }
 
     /// <summary>The laser runs of the job and "Edit Time Worked" (OP-TIME-01, #10): after the laser step is complete.</summary>
@@ -31,6 +32,9 @@ public partial class LaserQueuePage : Page
 
     /// <summary>The Job Detail panel: the selected job and the edits of its header.</summary>
     public JobHeaderEditor Header { get; }
+
+    /// <summary>The question "Print the job sheet?" after a Complete of this screen (BR-SYS-02, D-13).</summary>
+    public Printing.SheetQuestion PrintQuestion { get; }
 
     public override string Title => "Laser Queue";
     public override IReadOnlySet<string> Scopes { get; } = new HashSet<string> { ChangeScopes.Laser };
@@ -98,6 +102,7 @@ public partial class LaserQueuePage : Page
         Queue.Clear();
         ClearJob(keepMessage: false);
         Header.OnServerChanged();
+        PrintQuestion.Offer = null;
     }
 
     /// <param name="keepMessage">True when the job left the list (for example a complete or a cancel): its message stays.</param>
@@ -188,6 +193,7 @@ public partial class LaserQueuePage : Page
     private void AskComplete()
     {
         Message = null; // the question takes its place
+        PrintQuestion.Offer = null;
         IsConfirmingComplete = true;
     }
 
@@ -197,6 +203,7 @@ public partial class LaserQueuePage : Page
     {
         if (Shell.Client is not { } client || Job is not { } job || IsWorking) return;
         IsConfirmingComplete = false;
+        PrintQuestion.Offer = null;
         if (Shell.SelectedOperator is not { } person)
         {
             Show("Select an operator first.", refusal: true);
@@ -208,6 +215,7 @@ public partial class LaserQueuePage : Page
         {
             var result = await client.RunAsync(action, job.JobId, new LaserCommand(job.Version, person.Id));
             Show($"Job {job.JobId}: {doneText}.", refusal: false);
+            PrintQuestion.Offer = result.PrintOffer; // only a Complete has one
             if (Job?.JobId == job.JobId) await ShowJobAsync(client, result);
         }
         catch (RefusedException e)

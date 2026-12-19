@@ -38,7 +38,8 @@ public static class StationEndpoints
             throw;
         }
         log.LogInformation("Task {TaskId} {Action}: done by operator {OperatorId}.", taskId, action, command.OperatorId);
-        return (await queries.TaskAsync(taskId))!;
+        var task = (await queries.TaskAsync(taskId))!;
+        return action == TaskActions.Complete ? task with { PrintOffer = PrintOffer.For(task.JobId) } : task; // D-13, one offer
     }
 
     private static RefusedException TaskNotFound(long taskId) => Refusals.NotFound($"Task {taskId} does not exist.");

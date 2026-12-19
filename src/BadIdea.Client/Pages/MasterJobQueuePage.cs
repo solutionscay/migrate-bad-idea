@@ -27,7 +27,11 @@ public partial class MasterJobQueuePage : Page
         Status.Done += job => ShowJobAsync(job);
         Status.Message += Show;
         Status.Refused += RefreshAsync;
+        Sheet = new Printing.JobSheetButton(shell, Show);
     }
+
+    /// <summary>"Print job sheet" (UI-11, OP-SYS-01) of the selected job.</summary>
+    public Printing.JobSheetButton Sheet { get; }
 
     public override string Title => "Master Job Queue";
 
@@ -169,6 +173,7 @@ public partial class MasterJobQueuePage : Page
         ShowTasks();
         if (SelectedLine is null) PartImage.Clear();
         Status.Show(job?.JobId, job?.Version ?? 0, job?.JobStatusId, job?.AllowedActions ?? []);
+        Sheet.JobId = job?.JobId;
     }
 
     private void ShowTasks()

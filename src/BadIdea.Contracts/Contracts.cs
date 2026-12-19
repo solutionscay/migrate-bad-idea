@@ -117,7 +117,7 @@ public record LaserRun(
 /// <summary>A command that the job state permits, but that the server refuses now.</summary>
 public record BlockedAction(string Action, string Code, string Detail);
 
-public record JobDetail(
+public partial record JobDetail(
     int JobId,
     int Version,
     string? ProductId,

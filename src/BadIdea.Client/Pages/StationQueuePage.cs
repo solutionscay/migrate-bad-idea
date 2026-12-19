@@ -43,6 +43,7 @@ public partial class StationQueuePage : Page
         Header.Changed += RefreshAsync;
         Times = new TimeEditor(shell, hasQuantity: true, (client, id, edit) => client.EditTaskTimeAsync(id, edit));
         Times.Changed += RefreshAsync;
+        PrintQuestion = new Printing.SheetQuestion(shell, Show);
     }
 
     /// <summary>The Time Worked list of the task and "Edit Time Worked" (OP-TIME-01, #10). Always permitted at a station.</summary>
@@ -56,6 +57,9 @@ public partial class StationQueuePage : Page
 
     /// <summary>The Job Detail panel: the job of the selected line and the edits of its header.</summary>
     public JobHeaderEditor Header { get; }
+
+    /// <summary>The question "Print the job sheet?" after a Complete of this screen (BR-SYS-02, D-13).</summary>
+    public Printing.SheetQuestion PrintQuestion { get; }
 
     // The labels that name the station (UI-08: the date label shows the process of the screen, not "Brake Date").
     public string DetailTitle => $"{Station} Detail";
@@ -141,6 +145,7 @@ public partial class StationQueuePage : Page
         Queue.Clear();
         ClearTask(keepMessage: false);
         Header.OnServerChanged();
+        PrintQuestion.Offer = null;
     }
 
     /// <param name="keepMessage">True when the line left the list (for example a complete): its message stays.</param>
@@ -285,6 +290,7 @@ public partial class StationQueuePage : Page
     private void AskComplete()
     {
         Message = null; // the question takes its place
+        PrintQuestion.Offer = null;
         IsConfirmingComplete = true;
     }
 
@@ -294,6 +300,7 @@ public partial class StationQueuePage : Page
     {
         if (Shell.Client is not { } client || TaskDetail is not { } task || IsWorking) return;
         IsConfirmingComplete = false;
+        PrintQuestion.Offer = null;
         if (Shell.SelectedOperator is not { } person)
         {
             Show("Select an operator first.", refusal: true);
@@ -305,6 +312,7 @@ public partial class StationQueuePage : Page
         {
             var result = await client.RunTaskAsync(action, task.TaskId, new TaskCommand(task.Version, person.Id));
             Show($"Job {task.JobId}, {task.ProductId}: {task.ProcessId} {doneText}.", refusal: false);
+            PrintQuestion.Offer = result.PrintOffer; // only a Complete has one
             if (TaskDetail?.TaskId == task.TaskId) await ShowTaskAsync(client, result, null);
         }
         catch (TaskRefusedException e)

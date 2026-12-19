@@ -68,6 +68,7 @@ app.MapProductApi();
 app.MapJobStatusApi();
 app.MapStationApi();
 app.MapTimeApi();
+app.MapJobSheetApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
 app.Run();
 return 0;

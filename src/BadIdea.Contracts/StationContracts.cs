@@ -94,7 +94,7 @@ public record StationPanel(string? ProfileId, string? ProfileDescription, string
 /// <param name="ActualSeconds">BR-TIME-07: the sum of the closed time entries.</param>
 /// <param name="AverageSeconds">BR-TIME-06: the average time per part of the product for this process (#10).</param>
 /// <param name="EstimatedSeconds">BR-TIME-08: the average x the quantity of the line; null without an average (#10).</param>
-public record StationTask(
+public partial record StationTask(
     long TaskId,
     int Version,
     int JobId,

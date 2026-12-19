@@ -44,6 +44,9 @@ public partial class MainViewModel : ObservableObject
     /// <summary>The connection to the current server. Null while the client connects.</summary>
     public ShopClient? Client { get; private set; }
 
+    /// <summary>The job sheets of this client (UI-11): a PDF file for each request, opened in the PDF program.</summary>
+    public Printing.JobSheetPrinter Printer { get; } = new();
+
     // Connection
     [ObservableProperty] public partial string ConnectionText { get; set; } = "No server is set. Type the address of your server in Settings.";
     [ObservableProperty] public partial bool IsConnected { get; set; }

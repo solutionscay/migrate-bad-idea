@@ -183,6 +183,14 @@
                     <Button Classes="action" Content="No" Command="{Binding CancelCompleteCommand}" />
                   </UniformGrid>
                 </StackPanel>
+                <!-- BR-SYS-02, D-13: one question after a Complete of this screen -->
+                <StackPanel IsVisible="{Binding PrintQuestion.IsAsking}" Spacing="6">
+                  <TextBlock Text="{Binding PrintQuestion.Text}" TextWrapping="Wrap" AutomationProperties.Name="Print question" />
+                  <UniformGrid Rows="1">
+                    <Button Classes="action" Content="Yes, print" Command="{Binding PrintQuestion.PrintCommand}" />
+                    <Button Classes="action" Content="No, thanks" Command="{Binding PrintQuestion.DeclineCommand}" />
+                  </UniformGrid>
+                </StackPanel>
               </StackPanel>
             </Grid>
           </Border>
