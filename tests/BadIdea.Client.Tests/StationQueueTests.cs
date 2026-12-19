@@ -49,6 +49,37 @@ public class StationQueueTests
     });
 
     /// <summary>
+    /// The gate of the shared parts: the page frame and rows, the record toolbar on the main list, the filter block,
+    /// Job Detail with the header edits, the shared Time Worked panel of #16, the image panel, and each list a ListTable.
+    /// </summary>
+    [Fact]
+    public Task The_station_queue_uses_the_shared_parts() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, _) = await OpenAsync(server);
+        var page = await OpenStationAsync(model, Stations.Weld);
+        await SelectAsync(page, 1007, "BRENT2");
+        UiSession.Settle(window);
+        var view = View(window);
+        var parts = view.GetLogicalDescendants().ToList();
+
+        Assert.IsType<PageFrame>(window.Content);
+        Assert.Single(parts.OfType<PageRows>());
+        Assert.Same(page.Queue, Assert.Single(parts.OfType<Records.RecordToolbar>()).DataContext);
+        Assert.Equal("Weld Queue", Assert.Single(parts.OfType<FilterBlock>()).Title);
+        Assert.Same(page.Header, Assert.Single(parts.OfType<JobDetailPanel>()).DataContext);
+        Assert.Equal(page.Header.Job?.JobId, page.TaskDetail?.JobId);
+        Assert.Same(page.TaskDetail!.Times, Assert.Single(parts.OfType<TimeWorkedPanel>()).Entries);
+        var image = Assert.Single(parts.OfType<ImagePanel>());
+        Assert.Equal(("Weld Image", true), (image.Title, image.Source is not null));
+        var lists = parts.OfType<ListBox>().Where(l => l.IsEffectivelyVisible).ToList();
+        Assert.Equal(["Items on order", "Station items", "Station queue", "Time worked", "Weld specs"],
+            lists.Select(l => AutomationProperties.GetName(l)).Order(StringComparer.Ordinal));
+        Assert.All(lists, l => Assert.True(ListTable.GetFillWidth(l), $"{AutomationProperties.GetName(l)} is not a ListTable."));
+        window.Close();
+    });
+
+    /// <summary>
     /// T-06-05: a button shows only when the server permits the action. Complete asks first, with the process and the
     /// part. A line at a different station shows where it is, and no button. An old version is refused with a message.
     /// </summary>
