@@ -52,7 +52,8 @@ public static class LaserEndpoints
             throw;
         }
         log.LogInformation("Job {JobId} {Action}: done by operator {OperatorId}.", jobId, action, command.OperatorId);
-        return (await queries.JobAsync(jobId))!;
+        var job = (await queries.JobAsync(jobId))!;
+        return action == LaserActions.Complete ? job with { PrintOffer = PrintOffer.For(jobId) } : job; // D-13, one offer
     }
 
     private static RefusedException JobNotFound(int jobId) => Refusals.NotFound($"Job {jobId} does not exist.");

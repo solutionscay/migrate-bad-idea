@@ -87,7 +87,7 @@ public record StationPanel(string? ProfileId, string? ProfileDescription, string
 /// <param name="Version">The version of the task (sub_job_task.row_version). A command sends it, not the job version.</param>
 /// <param name="LineAt">The process of the open task of the line, or null when the line is complete.</param>
 /// <param name="ActualSeconds">BR-TIME-07: the sum of the closed time entries.</param>
-public record StationTask(
+public partial record StationTask(
     long TaskId,
     int Version,
     int JobId,
