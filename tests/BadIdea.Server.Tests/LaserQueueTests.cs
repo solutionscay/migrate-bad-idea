@@ -151,7 +151,8 @@ public sealed class LaserQueueTests : IDisposable
         await Run(jobId, LaserActions.Resume);
         var completed = await Run(jobId, LaserActions.Complete);
         Assert.Equal((TaskStates.Completed, JobStates.Completed), (completed.LaserStatus, completed.JobStatusId));
-        Assert.Empty(completed.AllowedActions); // a completed job: no laser command, no status change, no cancel
+        // A completed job: no laser command, no status change, no cancel. Only the time editor (#10).
+        Assert.Equal([TimeActions.EditTimes], completed.AllowedActions);
         Assert.All(Tasks(jobId), t => Assert.Equal(TaskStates.Completed, t.TaskStatusId));
         Assert.All(_server.Scoped(db => db.SubJobs.Where(s => s.JobId == jobId).ToList()), line => Assert.NotNull(line.CompletedAt));
         Assert.Equal(0, _server.Scoped(db => db.Lasers.Single(l => l.LaserId == "Ventis 1").JobInWork ?? 0)); // the laser is free

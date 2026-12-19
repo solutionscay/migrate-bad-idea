@@ -39,8 +39,12 @@ public static class TaskErrorCodes
 }
 
 /// <summary>A time record: a laser run, or a time entry of a station task. The Time Worked list shows both.</summary>
+/// <summary>A time record: a laser run or a time entry of a station task. Id and Version are for the editor (OP-TIME-01).</summary>
 public interface ITimeEntry
 {
+    long Id { get; }
+    int Version { get; }
+    int? Quantity => null; // a laser run has no quantity
     DateTime TimeStart { get; }
     DateTime? TimeStop { get; }
     double? ElapsedSeconds { get; }
@@ -62,8 +66,8 @@ public record StationQueueRow(
     DateOnly? DueDate);
 
 /// <summary>A time entry of a station task (task_times). The quantity is that of the line on a start, and empty on a resume.</summary>
-public record TaskTimeEntry(long Id, DateTime TimeStart, DateTime? TimeStop, double? ElapsedSeconds, int? Quantity, string? RecordedBy)
-    : ITimeEntry;
+public record TaskTimeEntry(long Id, DateTime TimeStart, DateTime? TimeStop, double? ElapsedSeconds, int? Quantity, string? RecordedBy,
+    int Version) : ITimeEntry;
 
 /// <summary>A line of the job (Items on Order of a station): Status is the process where the line is, or "Completed".</summary>
 public record StationLine(int? PartQuantity, string ProductId, string? ProductDescription, string Status);
@@ -87,6 +91,8 @@ public record StationPanel(string? ProfileId, string? ProfileDescription, string
 /// <param name="Version">The version of the task (sub_job_task.row_version). A command sends it, not the job version.</param>
 /// <param name="LineAt">The process of the open task of the line, or null when the line is complete.</param>
 /// <param name="ActualSeconds">BR-TIME-07: the sum of the closed time entries.</param>
+/// <param name="AverageSeconds">BR-TIME-06: the average time per part of the product for this process (#10).</param>
+/// <param name="EstimatedSeconds">BR-TIME-08: the average x the quantity of the line; null without an average (#10).</param>
 public record StationTask(
     long TaskId,
     int Version,
@@ -102,7 +108,9 @@ public record StationTask(
     IReadOnlyList<TaskTimeEntry> Times,
     IReadOnlyList<StationLine> Lines,
     StationPanel Panel,
-    IReadOnlyList<string> AllowedActions);
+    IReadOnlyList<string> AllowedActions,
+    double? AverageSeconds,
+    double? EstimatedSeconds);
 
 /// <param name="Version">The task version (row_version) that the operator saw.</param>
 /// <param name="OperatorId">The operator from the picker. There is no sign-in in this demo.</param>

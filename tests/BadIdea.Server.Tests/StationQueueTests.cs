@@ -96,12 +96,12 @@ public sealed class StationQueueTests : IDisposable
     {
         var id = TaskId(1014, "BRENT2", "Brake");
         var ready = await Task(id);
-        Assert.Equal([TaskActions.Start], ready.AllowedActions);
+        Assert.Equal([TaskActions.Start], ready.AllowedActions.Except([TimeActions.EditTimes]));
         Assert.Equal((6, "Brake Profile 2", "Second Test Brake Profile"), (ready.PartQuantity, ready.Panel.ProfileId, ready.Panel.ProfileDescription));
 
         var started = await Run(id, TaskActions.Start, operatorId: 2);
         Assert.Equal((TaskStates.InWork, "Brake"), (started.TaskStatus, started.LineAt));
-        Assert.Equal([TaskActions.Pause, TaskActions.Complete], started.AllowedActions);
+        Assert.Equal([TaskActions.Pause, TaskActions.Complete], started.AllowedActions.Except([TimeActions.EditTimes]));
         Assert.True(started.Version > ready.Version);
         var entry = Assert.Single(started.Times);
         Assert.Equal((6, null, null, "Operator 2"), (entry.Quantity, entry.TimeStop, entry.ElapsedSeconds, entry.RecordedBy));
@@ -111,7 +111,7 @@ public sealed class StationQueueTests : IDisposable
 
         var paused = await Run(id, TaskActions.Pause);
         Assert.Equal(TaskStates.Paused, paused.TaskStatus);
-        Assert.Equal([TaskActions.Resume], paused.AllowedActions);
+        Assert.Equal([TaskActions.Resume], paused.AllowedActions.Except([TimeActions.EditTimes]));
         var closed = Assert.Single(paused.Times);
         Assert.NotNull(closed.TimeStop);
         Assert.Equal((closed.TimeStop!.Value - closed.TimeStart).TotalSeconds, closed.ElapsedSeconds!.Value, 6);
@@ -148,7 +148,7 @@ public sealed class StationQueueTests : IDisposable
         var weld = TaskId(1014, "BRENT2", "Weld");
         var waiting = await Task(weld);
         Assert.Equal(("Brake", TaskStates.Waiting), (waiting.LineAt, waiting.TaskStatus));
-        Assert.Empty(waiting.AllowedActions);
+        Assert.Empty(waiting.AllowedActions.Except([TimeActions.EditTimes]));
         var at = await AssertRefused(await Post(weld, TaskActions.Start, waiting.Version), ErrorCodes.InvalidTaskState);
         Assert.Equal("The line BRENT2 of job 1014 is at Brake, not at Weld.", at.Detail);
 
@@ -163,7 +163,7 @@ public sealed class StationQueueTests : IDisposable
             await db.SaveChangesAsync();
         });
         var onHold = await Task(id);
-        Assert.Empty(onHold.AllowedActions);
+        Assert.Empty(onHold.AllowedActions.Except([TimeActions.EditTimes]));
         var state = await AssertRefused(await Post(id, TaskActions.Start, onHold.Version), ErrorCodes.InvalidJobState);
         Assert.Equal("Job 1014 cannot start at Brake: its status is \"On Hold\", not \"In Progress\".", state.Detail);
 
@@ -189,7 +189,7 @@ public sealed class StationQueueTests : IDisposable
         });
         var noEntry = await AssertRefused(await Post(id, TaskActions.Pause, (await Task(id)).Version), TaskErrorCodes.NoOpenEntry);
         Assert.Equal("The Brake task of BRENT2 in job 1014 has no open time entry.", noEntry.Detail);
-        Assert.Empty((await Task(id)).AllowedActions);
+        Assert.Empty((await Task(id)).AllowedActions.Except([TimeActions.EditTimes]));
     }
 
     /// <summary>T-05-11: two starts of one task at the same time give one winner and one open time entry.</summary>
@@ -242,7 +242,7 @@ public sealed class StationQueueTests : IDisposable
         await Run(brake, TaskActions.Start);
         var done = await Run(brake, TaskActions.Complete);
         Assert.Equal((TaskStates.Completed, "Weld"), (done.TaskStatus, done.LineAt));
-        Assert.Empty(done.AllowedActions);
+        Assert.Empty(done.AllowedActions.Except([TimeActions.EditTimes]));
         Assert.NotNull(Assert.Single(done.Times).TimeStop);
         Assert.Equal(0, OpenEntries(1014, "BRENT2", "Brake"));
         Assert.Equal("Weld", done.Lines.Single(l => l.ProductId == "BRENT2").Status);
