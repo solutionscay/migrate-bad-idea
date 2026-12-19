@@ -111,7 +111,7 @@ public record LaserRun(
     DateTime TimeStart,
     DateTime? TimeStop,
     double? ElapsedSeconds,
-    string? RecordedBy);
+    string? RecordedBy) : ITimeEntry;
 
 /// <summary>A command that the job state permits, but that the server refuses now.</summary>
 public record BlockedAction(string Action, string Code, string Detail);
