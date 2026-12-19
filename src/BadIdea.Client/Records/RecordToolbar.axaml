@@ -5,34 +5,38 @@
              x:DataType="records:RecordList">
   <UserControl.Styles>
     <Style Selector="Button">
-      <Setter Property="Height" Value="26" />
-      <Setter Property="Padding" Value="8,0" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="Padding" Value="{DynamicResource ToolPadding}" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
     <Style Selector="Button:disabled /template/ ContentPresenter">
       <Setter Property="Background" Value="#C3CDD6" />
       <Setter Property="Foreground" Value="#EEF3F6" />
     </Style>
-    <Style Selector="Button > PathIcon"><Setter Property="Width" Value="11" /><Setter Property="Height" Value="11" /></Style>
+    <Style Selector="Button > PathIcon">
+      <Setter Property="Width" Value="{DynamicResource SmallIconSize}" />
+      <Setter Property="Height" Value="{DynamicResource SmallIconSize}" />
+    </Style>
     <Style Selector="TextBox">
-      <Setter Property="MinHeight" Value="26" />
-      <Setter Property="Height" Value="26" />
-      <Setter Property="Padding" Value="6,3" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinHeight" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
     </Style>
     <Style Selector="TextBlock"><Setter Property="Foreground" Value="#2F4A5C" /></Style>
+    <Style Selector="StackPanel > TextBlock"><Setter Property="FontSize" Value="{DynamicResource TableTextSize}" /></Style>
     <Style Selector="Rectangle">
       <Setter Property="Width" Value="1" />
       <Setter Property="Height" Value="20" />
       <Setter Property="Fill" Value="#A9B8C5" />
-      <Setter Property="Margin" Value="8,0" />
+      <Setter Property="Margin" Value="{DynamicResource ToolRuleMargin}" />
     </Style>
   </UserControl.Styles>
 
   <Border Background="#EEF3F6" BorderBrush="#B3C0CA" BorderThickness="0,0,0,1" Padding="20,4">
     <DockPanel>
-      <TextBox x:Name="QuickFindBox" DockPanel.Dock="Right" Width="210" Text="{Binding QuickFind}"
+      <TextBox x:Name="QuickFindBox" DockPanel.Dock="Right" Width="210" MaxWidth="{DynamicResource QuickFindWidth}" Text="{Binding QuickFind}"
                PlaceholderText="Quick find" ToolTip.Tip="Searches all columns of the list (Ctrl+F)" AutomationProperties.Name="Quick find" />
       <StackPanel Orientation="Horizontal" Spacing="4">
         <Button Command="{Binding FirstCommand}" ToolTip.Tip="First record" AutomationProperties.Name="First record">

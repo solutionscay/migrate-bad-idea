@@ -121,33 +121,6 @@
     </Style>
 
     <Style Selector="Button.sort"><Setter Property="FontSize" Value="{DynamicResource TableTextSize}" /></Style>
-
-    <!-- The sizes of a bar that sits directly in the frame. The class in the selector gives these values priority
-         over the sizes in the bar itself. -->
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Button">
-      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
-      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
-      <Setter Property="Padding" Value="{DynamicResource ToolPadding}" />
-    </Style>
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) StackPanel > TextBlock">
-      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
-    </Style>
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Rectangle">
-      <Setter Property="Margin" Value="{DynamicResource ToolRuleMargin}" />
-    </Style>
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) DockPanel > TextBox">
-      <Setter Property="MaxWidth" Value="{DynamicResource QuickFindWidth}" />
-    </Style>
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) Button > PathIcon">
-      <Setter Property="Width" Value="{DynamicResource SmallIconSize}" />
-      <Setter Property="Height" Value="{DynamicResource SmallIconSize}" />
-    </Style>
-    <Style Selector="app|PageFrame.page Grid > Panel > :is(UserControl) TextBox">
-      <Setter Property="MinHeight" Value="{DynamicResource ToolHeight}" />
-      <Setter Property="Height" Value="{DynamicResource ToolHeight}" />
-      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
-      <Setter Property="Padding" Value="6,1" />
-    </Style>
   </Window.Styles>
   <app:PageFrame>
 
