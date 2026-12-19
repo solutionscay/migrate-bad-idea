@@ -25,11 +25,18 @@
     <Style Selector="WrapPanel Button:disabled">
       <Setter Property="ToolTip.Tip" Value="Not in this demo yet" />
     </Style>
+    <!-- A screen that is not in the demo has the same background and dim text. Only the button of the open page
+         looks different: a lighter background of its own would look like a second mark. -->
     <Style Selector="WrapPanel Button:disabled /template/ ContentPresenter">
-      <Setter Property="Background" Value="#4C6073" />
-      <Setter Property="Foreground" Value="#A9B8C5" />
+      <Setter Property="Background" Value="#6C8CA3" />
+      <Setter Property="Foreground" Value="#B4C3CF" />
     </Style>
     <Style Selector="WrapPanel Button.current /template/ ContentPresenter, WrapPanel Button.current:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D8DDE4" />
+      <Setter Property="Foreground" Value="#2F4A5C" />
+    </Style>
+    <!-- On Settings no screen button is marked: the gear is. -->
+    <Style Selector="Button.flat.current /template/ ContentPresenter, Button.flat.current:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="#D8DDE4" />
       <Setter Property="Foreground" Value="#2F4A5C" />
     </Style>

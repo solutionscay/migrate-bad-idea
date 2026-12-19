@@ -1,3 +1,4 @@
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
@@ -72,6 +73,47 @@ public class PageTests
         }
         window.Close();
     });
+
+    /// <summary>
+    /// The button of the open page is the only one that looks different. An enabled button of a page that is not open
+    /// looks like the others. On Settings no screen button is marked, only the gear.
+    /// </summary>
+    [Fact]
+    public Task Only_the_button_of_the_open_page_looks_marked() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, _) = await UiSession.OpenAsync(server);
+        var buttons = window.GetLogicalDescendants().OfType<NavigationBar>().Single().PageButtons.ToList();
+        var gear = buttons.Single(b => (string)b.CommandParameter! == PageKeys.Settings);
+        var screens = buttons.Where(b => b != gear).ToList();
+        var gearNormal = Look(gear);
+
+        foreach (var open in buttons.Where(b => b.IsEffectivelyEnabled).ToList())
+        {
+            UiSession.Click(window, open);
+            UiSession.Settle(window);
+            var key = (string)open.CommandParameter!;
+            Assert.Equal(key, model.CurrentPageKey);
+            var usual = screens.GroupBy(Look).OrderByDescending(g => g.Count()).First().Key;
+            var marked = screens.Where(b => Look(b) != usual).Select(b => (string)b.CommandParameter!).ToList();
+            if (key == PageKeys.Settings)
+            {
+                Assert.Empty(marked);
+                Assert.NotEqual(gearNormal, Look(gear));
+            }
+            else
+            {
+                Assert.Equal([key], marked);
+                Assert.Equal(gearNormal, Look(gear));
+            }
+        }
+        window.Close();
+    });
+
+    /// <summary>The background that the button shows.</summary>
+    private static string Look(Button button) =>
+        button.GetVisualDescendants().OfType<ContentPresenter>().First(p => p.Name == "PART_ContentPresenter").Background
+            is Avalonia.Media.ISolidColorBrush brush ? brush.Color.ToString() : "none";
 
     [Fact]
     public Task Settings_and_back_keeps_the_filter_and_the_selected_job_of_the_laser_queue() => UiSession.RunAsync(async () =>
