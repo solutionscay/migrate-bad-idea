@@ -193,13 +193,11 @@
 
     <app:SettingsView Grid.Row="3" Grid.RowSpan="2" IsVisible="{Binding IsSettingsOpen}" />
 
-    <!-- The last row of the grid. A grid puts a part with a too high row number in its last row. -->
     <app:PageRows Grid.Row="4" Shares="3,5" Minimums="180,400">
     <!-- Title, filters and queue -->
-    <Border Grid.Row="3" IsVisible="{Binding !IsSettingsOpen}" Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
-      <Grid ColumnDefinitions="170,290,*" Height="206">
-        <!-- Columns and height: see MainWindow.axaml.cs -->
-        <Grid x:Name="QueueFilters" ColumnDefinitions="Auto,*" RowDefinitions="Auto,*,*,*,*" Width="{DynamicResource FilterWidth}" Margin="0,0,16,0">
+    <Border IsVisible="{Binding !IsSettingsOpen}" Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,*,*,*,*" Width="{DynamicResource FilterWidth}" Margin="0,0,16,0">
           <TextBlock Grid.ColumnSpan="2" Text="Laser Queue" FontSize="{DynamicResource PageTitleSize}" FontWeight="Bold" Foreground="#2F4A5C" HorizontalAlignment="Center" />
           <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="Task Complete" IsChecked="{Binding ShowCompleted}" Padding="5,0,0,0" />
           <Button Grid.Row="1" Grid.Column="1" Content="Reset" Padding="6,5" Command="{Binding ResetCommand}" HorizontalAlignment="Right" />
@@ -211,7 +209,7 @@
           <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding FilterStatus}" VerticalAlignment="Center"
                     HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status" />
         </Grid>
-        <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
         <Grid RowDefinitions="Auto,*" MinWidth="880" Width="{Binding $parent[ScrollViewer].Viewport.Width}">
           <Grid ColumnDefinitions="60,85,*,72,80,95,90,73,90,80" Margin="9,0,9,4">
             <Button Classes="sort" DataContext="{Binding Queue.Columns[0]}" />
@@ -250,11 +248,16 @@
     </Border>
 
     <!-- The panels scroll when the window is too low for them -->
-    <ScrollViewer Grid.Row="4" IsVisible="{Binding !IsSettingsOpen}" Margin="14">
-    <Grid ColumnDefinitions="*,*,*" MinHeight="460" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+    <ScrollViewer IsVisible="{Binding !IsSettingsOpen}" Margin="14">
+    <Grid MinHeight="360" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition MinWidth="376" />
+        <ColumnDefinition MinWidth="392" />
+        <ColumnDefinition />
+      </Grid.ColumnDefinitions>
 
       <!-- Job detail and items -->
-      <Grid x:Name="JobPanels" RowDefinitions="Auto,*" Margin="6">
+      <Grid RowDefinitions="Auto,*" Margin="6">
         <Border Classes="panel">
           <Grid ColumnDefinitions="Auto,*,Auto,1.25*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
             <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
