@@ -10,7 +10,12 @@
       <TextBlock Text="Settings" FontSize="{DynamicResource PageTitleSize}" FontWeight="Bold" Foreground="#2F4A5C" />
     </Border>
 
-    <Grid Grid.Row="1" ColumnDefinitions="3*,2*" Margin="14">
+    <!-- The panels have the size of their contents: in a large window they do not fill the page with empty space -->
+    <Grid Grid.Row="1" Margin="14" VerticalAlignment="Top">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" MaxWidth="960" />
+        <ColumnDefinition Width="2*" MaxWidth="640" />
+      </Grid.ColumnDefinitions>
       <Border Classes="panel" Margin="6" Padding="20">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Classes="title" Text="Server" />

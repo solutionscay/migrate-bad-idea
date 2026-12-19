@@ -9,10 +9,13 @@ public abstract partial class ListColumn(string name) : ObservableObject
     public string Name => name;
 
     /// <summary>Null when the list is not sorted by this column.</summary>
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(HeaderText))]
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HeaderText), nameof(Arrow))]
     public partial bool? IsDescending { get; set; }
 
     public string HeaderText => IsDescending switch { null => Name, false => Name + " ▲", true => Name + " ▼" };
+
+    /// <summary>The arrow of the sort direction, or empty. The header shows it apart from the name, so it is never cut off.</summary>
+    public string Arrow => IsDescending switch { null => "", false => "▲", true => "▼" };
 
     internal Action<ListColumn>? SortRequested { get; set; }
 

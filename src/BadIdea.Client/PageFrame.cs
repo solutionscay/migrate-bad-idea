@@ -44,6 +44,8 @@ public class PageFrame : Decorator
         Set("RowHeight", 26 * control);
         Set("ControlHeight", 32 * control);
         Set("ToolHeight", 26 * control);
+        // A filter row is not higher than this, so the fields stay together in a large window. It grows slower than the fields.
+        Set("FilterRowMaxHeight", 64 * (1 + (control - 1) * 0.25));
         Set("BarButtonHeight", 34 * text); // two lines of text
         Set("BarHeight", 34 * text + 6);
         Set("ActionHeight", 64 * (fit > 1 ? text : fit));

@@ -9,7 +9,8 @@ namespace BadIdea.Client.Shared;
 /// <summary>
 /// The block at the left of a list screen, as on the FileMaker layouts: the title of the screen, "Task Complete",
 /// Reset, and the filter fields of the screen. The content is a Grid with the columns "Auto,*" and one row for each
-/// field; the rows share the height with the "Task Complete" row. The look is in Styles/Shared.axaml.
+/// field; the rows share the height with the "Task Complete" row, up to the resource FilterRowMaxHeight each, so in a
+/// large window the fields stay together at the top. The look is in Styles/Shared.axaml.
 /// </summary>
 public class FilterBlock : ContentControl
 {
@@ -64,11 +65,13 @@ public class FilterBlock : ContentControl
         if (change.Property == ContentProperty) ShareHeight();
     }
 
-    /// <summary>Each field row gets the same height as the "Task Complete" row.</summary>
+    /// <summary>Each field row gets the same height as the "Task Complete" row, and no row is higher than FilterRowMaxHeight.</summary>
     private void ShareHeight()
     {
         if (_grid is null || _grid.RowDefinitions.Count < 3) return;
         var rows = Math.Max((Content as Grid)?.RowDefinitions.Count ?? 1, 1);
         _grid.RowDefinitions[2].Height = new GridLength(rows, GridUnitType.Star);
+        _grid.RowDefinitions[1].Bind(RowDefinition.MaxHeightProperty, this.GetResourceObservable("FilterRowMaxHeight"));
+        _grid.RowDefinitions[2].Bind(RowDefinition.MaxHeightProperty, this.GetResourceObservable("FilterRowMaxHeight", v => (double)v! * rows));
     }
 }

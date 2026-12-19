@@ -6,7 +6,8 @@ namespace BadIdea.Client;
 
 /// <summary>
 /// Puts the parts of a page below each other at the full width, and divides the full height between them.
-/// When the height is less than the minimums, the last part gets the rest. It must scroll.
+/// When the height is less than the minimums (the smallest window with the connection notice), each part gets less than
+/// its minimum in proportion to it, so that no part loses much.
 /// </summary>
 public class PageRows : Panel
 {
@@ -37,6 +38,12 @@ public class PageRows : Panel
         if (double.IsInfinity(total)) return Minimums.ToArray();
         var (rest, shares) = (total, Shares.Sum());
         var minimumsBelow = Minimums.Sum();
+        if (total < minimumsBelow)
+        {
+            for (var i = 0; i < heights.Length - 1; i++) rest -= heights[i] = Math.Round(Minimums[i] * total / minimumsBelow);
+            heights[^1] = rest;
+            return heights;
+        }
         for (var i = 0; i < heights.Length; i++)
         {
             minimumsBelow -= Minimums[i];
