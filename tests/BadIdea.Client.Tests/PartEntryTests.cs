@@ -16,11 +16,15 @@ using BadIdea.Contracts;
 namespace BadIdea.Client.Tests;
 
 /// <summary>UI-03 Part Entry and the dialogs UI-04 and UI-05 in the real window, against a real server, with clicks where a person clicks.</summary>
-public class PartEntryTests
+public partial class PartEntryTests
 {
     private const string Brent = "BRENT"; // Brake, Weld, Blast, Finishing; Brake Profile 2 (one step, with image); BlastProfile1; an image
     private const string Plain = "10002"; // no routing, no profile, no image
     private const string Brent3 = "HR11GA-48X120-BRENT3";
+    private const string Brent2 = "BRENT2";
+
+    private static readonly int[] AllTabs =
+        [PartEntryPage.LaserTab, PartEntryPage.BrakeTab, PartEntryPage.WeldTab, PartEntryPage.BlastTab, PartEntryPage.TapTab, PartEntryPage.FinishingTab];
 
     [Fact]
     public Task The_navigation_button_opens_the_screen_marks_it_current_and_the_screen_uses_the_shared_parts() => UiSession.RunAsync(async () =>
@@ -45,7 +49,7 @@ public class PartEntryTests
         Select(page, Brent);
         await UiSession.WaitForAsync(() => page.Part?.ProductId == Brent && page.Steps.Count == 1, "BRENT");
         var lists = new List<string>();
-        foreach (var tab in new[] { PartEntryPage.LaserTab, PartEntryPage.BrakeTab, PartEntryPage.BlastTab })
+        foreach (var tab in AllTabs)
         {
             UiSession.Click(window, Tab(window, tab));
             Assert.Equal(tab, page.SelectedTab);
@@ -55,8 +59,10 @@ public class PartEntryTests
                 lists.Add(AutomationProperties.GetName(list)!);
             }
         }
-        Assert.Equal(["Brake steps", "Cut sheets of the part", "Parts", "Parts on the selected cut sheet", "Parts with this blast profile"],
-            lists.Distinct().Order());
+        Assert.Equal(["Brake steps", "Cut sheets of the part", "Finishing images", "Images of the tap tooling", "Images of the weld profile", "Parts",
+                "Parts on the selected cut sheet", "Parts with this blast profile", "Specifications of the weld profile", "Tap tooling of the part",
+                "Weld profiles of the part"],
+            lists.Distinct().Order(StringComparer.Ordinal));
 
         // Away and back: the same page and view, with the selected part.
         UiSession.Click(window, Nav(window, PageKeys.LaserQueue));
@@ -335,8 +341,16 @@ public class PartEntryTests
         page.IsConflict = true;
         Assert.Equal(new Size(width, height), window.ClientSize);
 
-        foreach (var tab in new[] { PartEntryPage.LaserTab, PartEntryPage.BrakeTab, PartEntryPage.BlastTab })
+        foreach (var tab in AllTabs)
         {
+            if (tab == PartEntryPage.WeldTab)
+            {
+                // BRENT2 has each row of the Weld, Tap and Finishing tabs: four weld profiles, two tap tooling, notes and an image.
+                Select(page, Brent2);
+                await UiSession.WaitForAsync(() => page.Part?.ProductId == Brent2 && TabImagesShown(page), "BRENT2 with its images");
+                page.Message = "A different client changed a specification of weld profile BrentWeldProfile1. Your text stays: Save again to keep it, or Undo.";
+                page.IsMessageRefusal = true;
+            }
             page.SelectedTab = tab;
             UiSession.Settle(window);
             var view = View(window);
@@ -350,6 +364,17 @@ public class PartEntryTests
             Assert.InRange(panels.Min(p => p.Left), 0, Layout.MaxGap);
         }
 
+        page.SelectedTab = PartEntryPage.WeldTab;
+        UiSession.Settle(window);
+        var welds = Named<ListBox>(window, "Weld profiles of the part");
+        Assert.True(welds.Bounds.Height >= welds.GetRealizedContainers().First().Bounds.Height * 3, "Three weld profiles show.");
+        var weldImage = Named<ListBox>(window, "Images of the weld profile").GetVisualDescendants().OfType<Image>().First();
+        Assert.True(weldImage.Bounds.Width >= 100 && weldImage.Bounds.Height >= 60, $"A weld image is {weldImage.Bounds.Size}.");
+
+        var imageOfBrent2 = page.PartImage.Image;
+        Select(page, Brent);
+        await UiSession.WaitForAsync(() => page.Part?.ProductId == Brent && page.PartImage.Image is { } shown && shown != imageOfBrent2
+            && page.Steps.All(s => s.Image.Image is not null), "BRENT again");
         page.SelectedTab = PartEntryPage.BrakeTab;
         UiSession.Settle(window);
         var steps = Named<ListBox>(window, "Brake steps");

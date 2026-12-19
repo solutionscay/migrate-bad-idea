@@ -8,8 +8,8 @@
              x:Class="BadIdea.Client.Pages.PartEntryView"
              x:DataType="pages:PartEntryPage">
   <!-- UI-03, after the FileMaker layout 42 "Parts Entry" (screenshot gmvd): title, filters and the part list on top;
-       below, Part Detail and Part Image at the left, the tabs Laser, Brake and Blast at the right (#5 adds Weld, Tap and
-       Finishing). UI-04 and UI-05, the profile dialogs, lie over the page. -->
+       below, Part Detail and Part Image at the left, the tabs Laser, Brake, Weld, Blast, Tap and Finishing at the right.
+       UI-04 and UI-05, the profile dialogs, lie over the page. -->
   <UserControl.Styles>
     <!-- Parts have no "Task Complete": the filter block shows only Reset. -->
     <Style Selector="shared|FilterBlock /template/ CheckBox"><Setter Property="IsVisible" Value="False" /></Style>
@@ -36,6 +36,22 @@
       <Setter Property="Margin" Value="0,0,6,0" />
       <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
     </Style>
+    <Style Selector="ListBox.rows ComboBox">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+      <Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Grid.add ComboBox">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Grid.add TextBox"><Setter Property="MinWidth" Value="0" /></Style>
     <Style Selector="Grid.form TextBox, Grid.form ComboBox">
       <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
       <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
@@ -332,6 +348,128 @@
                     </Grid>
                   </TabItem>
 
+                  <!-- Weld: the weld profiles of the part in their order; the specs and images of the selected one (OP-PROD-04) -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Weld" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid ColumnDefinitions="2*,1*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="6" IsEnabled="{Binding CanAct}">
+                      <Grid RowDefinitions="Auto,*,Auto">
+                        <Grid ColumnDefinitions="40,110,140,72" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Seq." ToolTip.Tip="The order of the weld profiles" />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Weld Profile" />
+                          <TextBlock Classes="head" Grid.Column="2" Text="Description" />
+                        </Grid>
+                        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Welds}" SelectedItem="{Binding SelectedWeld}" AutomationProperties.Name="Weld profiles of the part">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:WeldLinkRow">
+                              <Grid ColumnDefinitions="40,110,140,72">
+                                <TextBox Text="{Binding SequenceText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
+                                         AutomationProperties.Name="{Binding Data.WeldProfileId, StringFormat='Sequence of {0}'}">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBlock Grid.Column="1" Text="{Binding Data.WeldProfileId}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2" Text="{Binding Data.Description}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                                <Button Grid.Column="3" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                                <Button Grid.Column="3" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Data.WeldProfileId, StringFormat='Remove {0}'}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="The part has no weld profile. Add one below." HorizontalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding ShowNoWelds}" />
+                        <Grid Grid.Row="2" Classes="add" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanLinkWeld}">
+                          <TextBox Text="{Binding NewWeldSequence}" MinWidth="52" PlaceholderText="Seq." HorizontalContentAlignment="Right"
+                                   AutomationProperties.Name="Sequence of the new weld profile" />
+                          <ComboBox Grid.Column="1" ItemsSource="{Binding WeldProfiles}" SelectedItem="{Binding NewWeldProfile}" PlaceholderText="Add Weld Profile"
+                                    AutomationProperties.Name="Weld profile to add">
+                            <ComboBox.ItemTemplate>
+                              <DataTemplate x:DataType="api:Choice"><TextBlock Text="{Binding Id}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                          </ComboBox>
+                          <Button Grid.Column="2" Classes="tool" Content="Add" Command="{Binding LinkWeldCommand}" AutomationProperties.Name="Add the weld profile"
+                                  ToolTip.Tip="Puts the weld profile on the part. New weld profiles are made on the reference screen." />
+                        </Grid>
+                      </Grid>
+
+                      <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto">
+                        <TextBlock Classes="head" Margin="9,0,9,2" FontWeight="SemiBold"
+                                   Text="{Binding SelectedWeld.Data.WeldProfileId, StringFormat='Specifications of {0}', FallbackValue='Specifications', TargetNullValue='Specifications'}" TextTrimming="CharacterEllipsis" />
+                        <Grid Grid.Row="1" ColumnDefinitions="84,52,64,64,72" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Welder" />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Amps" />
+                          <TextBlock Classes="head" Grid.Column="2" Text="Wire" />
+                          <TextBlock Classes="head" Grid.Column="3" Text="Gas" />
+                        </Grid>
+                        <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding SelectedWeld.Specs, FallbackValue={x:Null}}" AutomationProperties.Name="Specifications of the weld profile">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:WeldSpecRow">
+                              <Grid ColumnDefinitions="84,52,64,64,72">
+                                <ComboBox ItemsSource="{Binding Welders}" SelectedItem="{Binding WelderText}" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Welder" />
+                                <TextBox Grid.Column="1" Text="{Binding AmperageText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Amperage">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBox Grid.Column="2" Text="{Binding WireText}" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Wire">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBox Grid.Column="3" Text="{Binding GasText}" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Gas">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <Button Grid.Column="4" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                                <Button Grid.Column="4" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Stretch" AutomationProperties.Name="Remove the specification" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="2" Text="Select a weld profile above." HorizontalAlignment="Center" IsVisible="{Binding !HasSelectedWeld}" />
+                        <Grid Grid.Row="3" Classes="add" ColumnDefinitions="4*,3*,3*,3*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanAddSpec}">
+                          <ComboBox ItemsSource="{Binding Welders}" SelectedItem="{Binding NewSpecWelder}" PlaceholderText="Welder" AutomationProperties.Name="Welder of the new specification" />
+                          <TextBox Grid.Column="1" Text="{Binding NewSpecAmperage}" PlaceholderText="Amps" HorizontalContentAlignment="Right" AutomationProperties.Name="Amperage of the new specification" />
+                          <TextBox Grid.Column="2" Text="{Binding NewSpecWire}" PlaceholderText="Wire" AutomationProperties.Name="Wire of the new specification" />
+                          <TextBox Grid.Column="3" Text="{Binding NewSpecGas}" PlaceholderText="Gas" AutomationProperties.Name="Gas of the new specification" />
+                          <Button Grid.Column="4" Classes="tool" Content="Add" Command="{Binding AddSpecCommand}" AutomationProperties.Name="Add the specification"
+                                  ToolTip.Tip="Adds the specification to the selected weld profile. Each part with this profile shows it." />
+                        </Grid>
+                      </Grid>
+
+                      <Grid Grid.Column="1" Grid.RowSpan="2" RowDefinitions="Auto,Auto,*,Auto">
+                        <TextBlock Classes="head" Margin="9,0,9,2" FontWeight="SemiBold"
+                                   Text="{Binding SelectedWeld.Data.WeldProfileId, StringFormat='Images of {0}', FallbackValue='Images', TargetNullValue='Images'}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Row="1" Text="{Binding WeldUsedByText}" Margin="9,0,9,4" TextWrapping="Wrap" Foreground="#7A4B00"
+                                   IsVisible="{Binding WeldUsedByText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding SelectedWeld.Images, FallbackValue={x:Null}}" AutomationProperties.Name="Images of the weld profile">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:ImageRow">
+                              <Grid ColumnDefinitions="*">
+                                <Border Background="White" BorderBrush="#B3C0CA" BorderThickness="1" Margin="0,3"
+                                        Height="{Binding $parent[ListBox].Bounds.Width, Converter={x:Static pages:PartEntryView.ImageRowHeight}}">
+                                  <Image Source="{Binding Image.Image}" />
+                                </Border>
+                                <Button Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,4,0" AutomationProperties.Name="Remove image" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="2" Text="No images." HorizontalAlignment="Center" IsVisible="{Binding SelectedWeld.ShowNoImages, FallbackValue=False}" />
+                        <Button Grid.Row="3" Classes="tool" Content="Add Image..." Command="{Binding AddWeldImageCommand}" IsEnabled="{Binding CanAddWeldImage}"
+                                HorizontalAlignment="Right" Margin="0,6,0,0" AutomationProperties.Name="Add an image to the weld profile"
+                                ToolTip.Tip="Choose an image for the selected weld profile: PNG or JPEG, at most 20 MB" />
+                      </Grid>
+                    </Grid>
+                  </TabItem>
+
                   <!-- Blast: the blast profile of the part (OP-PROD-03) -->
                   <TabItem>
                     <TabItem.Header><TextBlock Text="Blast" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
@@ -366,6 +504,119 @@
                           <DataTemplate x:DataType="x:String"><Grid ColumnDefinitions="*"><TextBlock Text="{Binding}" /></Grid></DataTemplate>
                         </ListBox.ItemTemplate>
                       </ListBox>
+                    </Grid>
+                  </TabItem>
+
+                  <!-- Tap: the tap tooling of the part in their order; the images of the selected one (OP-PROD-04, BR-PROD-05) -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Tap" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid ColumnDefinitions="2*,1*" ColumnSpacing="10" IsEnabled="{Binding CanAct}">
+                      <Grid RowDefinitions="Auto,*,Auto">
+                        <Grid ColumnDefinitions="40,100,150,72" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Seq." ToolTip.Tip="The order of the tap tooling. FileMaker labeled it Qty." />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Tap Tooling" />
+                          <TextBlock Classes="head" Grid.Column="2" Text="Description and Notes" />
+                        </Grid>
+                        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Taps}" SelectedItem="{Binding SelectedTap}" AutomationProperties.Name="Tap tooling of the part">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:TapLinkRow">
+                              <Grid ColumnDefinitions="40,100,150,72">
+                                <TextBox Text="{Binding SequenceText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
+                                         AutomationProperties.Name="{Binding Data.TapToolingId, StringFormat='Sequence of {0}'}">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBlock Grid.Column="1" Text="{Binding Data.TapToolingId}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Grid.Column="2" Margin="0,2,6,2" VerticalAlignment="Center">
+                                  <TextBlock Text="{Binding Data.Description}" TextTrimming="CharacterEllipsis" />
+                                  <TextBlock Text="{Binding Data.Notes}" TextTrimming="CharacterEllipsis" Foreground="#4C6073" FontSize="{DynamicResource SmallTextSize}"
+                                             IsVisible="{Binding Data.Notes, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+                                <Button Grid.Column="3" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                                <Button Grid.Column="3" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Data.TapToolingId, StringFormat='Remove {0}'}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="The part has no tap tooling. Add one below." HorizontalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding ShowNoTaps}" />
+                        <Grid Grid.Row="2" Classes="add" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanLinkTap}">
+                          <TextBox Text="{Binding NewTapSequence}" MinWidth="52" PlaceholderText="Seq." HorizontalContentAlignment="Right"
+                                   AutomationProperties.Name="Sequence of the new tap tooling" />
+                          <ComboBox Grid.Column="1" ItemsSource="{Binding TapToolingChoices}" SelectedItem="{Binding NewTapTooling}" PlaceholderText="Add Tap Tooling"
+                                    AutomationProperties.Name="Tap tooling to add">
+                            <ComboBox.ItemTemplate>
+                              <DataTemplate x:DataType="api:Choice"><TextBlock Text="{Binding Id}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                          </ComboBox>
+                          <Button Grid.Column="2" Classes="tool" Content="Add" Command="{Binding LinkTapCommand}" AutomationProperties.Name="Add the tap tooling"
+                                  ToolTip.Tip="Puts the tap tooling on the part. New tooling is made on the reference screen." />
+                        </Grid>
+                      </Grid>
+
+                      <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto">
+                        <TextBlock Classes="head" Margin="9,0,9,2" FontWeight="SemiBold"
+                                   Text="{Binding SelectedTap.Data.TapToolingId, StringFormat='Images of {0}', FallbackValue='Images', TargetNullValue='Images'}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Row="1" Text="{Binding TapUsedByText}" Margin="9,0,9,4" TextWrapping="Wrap" Foreground="#7A4B00"
+                                   IsVisible="{Binding TapUsedByText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding SelectedTap.Images, FallbackValue={x:Null}}" AutomationProperties.Name="Images of the tap tooling">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:ImageRow">
+                              <Grid ColumnDefinitions="*">
+                                <Border Background="White" BorderBrush="#B3C0CA" BorderThickness="1" Margin="0,3"
+                                        Height="{Binding $parent[ListBox].Bounds.Width, Converter={x:Static pages:PartEntryView.ImageRowHeight}}">
+                                  <Image Source="{Binding Image.Image}" />
+                                </Border>
+                                <Button Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,4,0" AutomationProperties.Name="Remove image" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="2" Text="No images." HorizontalAlignment="Center" IsVisible="{Binding SelectedTap.ShowNoImages, FallbackValue=False}" />
+                        <Button Grid.Row="3" Classes="tool" Content="Add Image..." Command="{Binding AddTapImageCommand}" IsEnabled="{Binding CanAddTapImage}"
+                                HorizontalAlignment="Right" Margin="0,6,0,0" AutomationProperties.Name="Add an image to the tap tooling"
+                                ToolTip.Tip="Choose an image for the selected tap tooling: PNG or JPEG, at most 20 MB" />
+                      </Grid>
+                    </Grid>
+                  </TabItem>
+
+                  <!-- Finishing: the finishing notes of the part (saved with the part) and its finishing images (OP-PROD-04) -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Finishing" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid ColumnDefinitions="2*,3*" ColumnSpacing="10" IsEnabled="{Binding CanAct}">
+                      <Grid RowDefinitions="Auto,*,Auto">
+                        <TextBlock Classes="head" Margin="9,0,9,4" FontWeight="SemiBold" Text="Finishing Notes" />
+                        <TextBox Grid.Row="1" Text="{Binding EditFinishingNotes}" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                                 IsEnabled="{Binding ShowForm}" AutomationProperties.Name="Finishing notes" />
+                        <StackPanel Grid.Row="2" Classes="buttons" HorizontalAlignment="Right" Margin="0,6,0,0" IsVisible="{Binding IsDirty}">
+                          <Button Classes="tool" Content="Save" Command="{Binding SaveCommand}" AutomationProperties.Name="Save the part"
+                                  ToolTip.Tip="The notes are saved with the part" />
+                          <Button Classes="tool" Content="Undo" Command="{Binding UndoCommand}" AutomationProperties.Name="Undo the typed text" />
+                        </StackPanel>
+                      </Grid>
+                      <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+                        <TextBlock Classes="head" Margin="9,0,9,4" FontWeight="SemiBold" Text="Finishing Images" />
+                        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding FinishingImages}" AutomationProperties.Name="Finishing images">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:ImageRow">
+                              <Grid ColumnDefinitions="*">
+                                <Border Background="White" BorderBrush="#B3C0CA" BorderThickness="1" Margin="0,3"
+                                        Height="{Binding $parent[ListBox].Bounds.Width, Converter={x:Static pages:PartEntryView.ImageRowHeight}}">
+                                  <Image Source="{Binding Image.Image}" />
+                                </Border>
+                                <Button Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,4,0" AutomationProperties.Name="Remove image" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button Grid.Row="2" Classes="tool" Content="Add Image..." Command="{Binding AddFinishingImageCommand}" IsEnabled="{Binding CanAddFinishingImage}"
+                                HorizontalAlignment="Right" Margin="0,6,0,0" AutomationProperties.Name="Add a finishing image"
+                                ToolTip.Tip="Choose a finishing image of the part: PNG or JPEG, at most 20 MB" />
+                      </Grid>
                     </Grid>
                   </TabItem>
                 </TabControl>

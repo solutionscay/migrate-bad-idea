@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 namespace BadIdea.Server.Products;
 
 /// <summary>
-/// The commands of Part Entry (OP-PROD-01 to OP-PROD-03). Each one runs in <see cref="CommandRunner"/>: one transaction
+/// The commands of Part Entry (OP-PROD-01 to OP-PROD-03; OP-PROD-04 is in ProductCommands.Tabs.cs). Each one runs in <see cref="CommandRunner"/>: one transaction
 /// that starts with BEGIN IMMEDIATE. An edit sends the version that the client read (row_version). The brake and blast
 /// profile commands reach the profile through the product: New and Edit work on exactly the profile of this part (D-08).
 /// </summary>
-public class ProductCommands(ShopDb db, CommandRunner runner)
+public partial class ProductCommands(ShopDb db, CommandRunner runner)
 {
     public async Task<long> CreateAsync(NewProduct body)
     {
@@ -36,7 +36,7 @@ public class ProductCommands(ShopDb db, CommandRunner runner)
     }
 
     /// <summary>
-    /// Description, cost, price and the routing (BR-PROD-02). The product id cannot change. The tasks of released jobs
+    /// Description, cost, price, the finishing notes and the routing (BR-PROD-02). The product id cannot change. The tasks of released jobs
     /// stay: a job copied the routing when it was released, and this command changes no job.
     /// </summary>
     public Task EditAsync(long id, ProductEdit body) => RunOnProductAsync(id, async (product, changes) =>
@@ -48,6 +48,7 @@ public class ProductCommands(ShopDb db, CommandRunner runner)
         product.Description = ProductRules.Clean(body.Description);
         product.UnitCost = body.UnitCost;
         product.UnitPrice = body.UnitPrice;
+        if (body.FinishingNotes is { } notes) product.FinishingNotes = ProductRules.Clean(notes);
         var old = await db.ProductProcesses.Where(p => p.ProductId == product.ProductId).ToListAsync();
         db.RemoveRange(old.Where(p => !routing.Contains(p.ProcessId)));
         foreach (var process in routing.Where(r => old.All(p => p.ProcessId != r)))

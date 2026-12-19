@@ -19,7 +19,7 @@ namespace BadIdea.Client.Pages;
 /// </summary>
 public partial class PartEntryPage : Page
 {
-    public const int LaserTab = 0, BrakeTab = 1, BlastTab = 2;
+    public const int LaserTab = 0, BrakeTab = 1, WeldTab = 2, BlastTab = 3, TapTab = 4, FinishingTab = 5;
 
     private readonly SemaphoreSlim _refreshLock = new(1);
 
@@ -43,6 +43,8 @@ public partial class PartEntryPage : Page
         shell.PropertyChanged += OnShellChanged;
         Sheets.CollectionChanged += (_, _) => OnPropertyChanged(nameof(ShowNoSheets));
         Steps.CollectionChanged += (_, _) => OnPropertyChanged(nameof(ShowNoSteps));
+        Welds.CollectionChanged += (_, _) => OnPropertyChanged(nameof(ShowNoWelds));
+        Taps.CollectionChanged += (_, _) => OnPropertyChanged(nameof(ShowNoTaps));
     }
 
     public override string Title => "Part Entry";
@@ -131,7 +133,7 @@ public partial class PartEntryPage : Page
     [ObservableProperty, NotifyPropertyChangedFor(nameof(IsAsking), nameof(StripText), nameof(IsStripWarning))]
     public partial BrakeStepRow? StepToRemove { get; private set; }
 
-    public bool IsAsking => SheetToRemove is not null || StepToRemove is not null;
+    public bool IsAsking => SheetToRemove is not null || StepToRemove is not null || TabRemoval is not null;
 
     /// <summary>One strip below the form: the question before a removal, else the result of the last command.</summary>
     public string? StripText => RemovalQuestion ?? Message;
@@ -141,7 +143,7 @@ public partial class PartEntryPage : Page
     public string? RemovalQuestion =>
         SheetToRemove is { } sheet ? $"Remove {Part?.ProductId} from cut sheet {sheet.Data.CutSheetId}? The program files of the sheet stay."
         : StepToRemove is { } step ? $"Remove step {step.Data.Step} from brake profile {Part?.Brake?.BrakeProfileId}? Each part with this profile loses the step."
-        : null;
+        : TabRemoval?.Question;
 
     // Result of the last command
     [ObservableProperty, NotifyPropertyChangedFor(nameof(StripText))] public partial string? Message { get; set; }
@@ -192,7 +194,7 @@ public partial class PartEntryPage : Page
     /// <summary>The form differs from the part it is based on.</summary>
     public bool IsDirty => IsNew || _base is { } part
         && (EditDescription != Text(part.Description) || EditCost != Money(part.UnitCost) || EditPrice != Money(part.UnitPrice)
-            || !CheckedProcesses().SequenceEqual(part.Processes));
+            || EditFinishingNotes != Text(part.FinishingNotes) || !CheckedProcesses().SequenceEqual(part.Processes));
 
     private bool Allows(string action) => HasPart && Part!.AllowedActions.Contains(action);
 
@@ -214,6 +216,9 @@ public partial class PartEntryPage : Page
         BrakeProfiles.Clear();
         BlastProfiles.Clear();
         CutSheets.Clear();
+        WeldProfiles.Clear();
+        TapToolingChoices.Clear();
+        Welders.Clear();
         Routing.Clear();
         IsNew = false;
         Dialog = null;
@@ -250,6 +255,7 @@ public partial class PartEntryPage : Page
         Replace(BrakeProfiles, [new Choice("", "(none)"), .. choices.BrakeProfiles]);
         Replace(BlastProfiles, [new Choice("", "(none)"), .. choices.BlastProfiles]);
         Replace(CutSheets, choices.CutSheets);
+        LoadTabChoices(choices);
         if (!Routing.Select(r => r.Process).SequenceEqual(choices.Processes))
         {
             var checkedNow = CheckedProcesses();
@@ -322,6 +328,7 @@ public partial class PartEntryPage : Page
             if (EditDescription == Text(before.Description)) EditDescription = Text(part.Description);
             if (EditCost == Money(before.UnitCost)) EditCost = Money(part.UnitCost);
             if (EditPrice == Money(before.UnitPrice)) EditPrice = Money(part.UnitPrice);
+            if (EditFinishingNotes == Text(before.FinishingNotes)) EditFinishingNotes = Text(part.FinishingNotes);
             if (CheckedProcesses().SequenceEqual(before.Processes)) SetRouting(part.Processes);
         }
         _filling = true;
@@ -330,6 +337,7 @@ public partial class PartEntryPage : Page
         Merge(Sheets, part.Sheets, s => s.Id, s => new PartSheetRow(this, s), (row, s) => row.Update(s));
         Merge(Steps, part.Brake?.Steps ?? [], s => s.Id, s => new BrakeStepRow(this, s), (row, s) => row.Update(s));
         foreach (var step in Steps) await step.Image.ShowAsync(client, step.Data.FileId);
+        await ShowTabsAsync(client, part, same);
         if (SheetToRemove is { } sheet && !Sheets.Contains(sheet)) SheetToRemove = null;
         if (StepToRemove is { } removed && !Steps.Contains(removed)) StepToRemove = null;
         if (SelectedSheetRow is { } selected && !Sheets.Contains(selected)) SelectedSheetRow = null;
@@ -351,6 +359,7 @@ public partial class PartEntryPage : Page
         EditDescription = Text(part?.Description);
         EditCost = Money(part?.UnitCost);
         EditPrice = Money(part?.UnitPrice);
+        EditFinishingNotes = Text(part?.FinishingNotes);
         SetRouting(part?.Processes ?? []);
         NotifyForm();
     }
@@ -373,23 +382,8 @@ public partial class PartEntryPage : Page
             OnPropertyChanged(name);
     }
 
-    /// <summary>The rows keep their objects, so a row with typed text keeps the text and the focus.</summary>
     private static void Merge<TRow, TData>(ObservableCollection<TRow> rows, IReadOnlyList<TData> data, Func<TData, long> id,
-        Func<TData, TRow> create, Action<TRow, TData> update) where TRow : IRow
-    {
-        var existing = rows.ToDictionary(r => r.Id);
-        for (var i = 0; i < data.Count; i++)
-        {
-            if (existing.TryGetValue(id(data[i]), out var row))
-            {
-                update(row, data[i]);
-                var at = rows.IndexOf(row);
-                if (at != i) rows.Move(at, i);
-            }
-            else rows.Insert(i, create(data[i]));
-        }
-        while (rows.Count > data.Count) rows.RemoveAt(rows.Count - 1);
-    }
+        Func<TData, TRow> create, Action<TRow, TData> update) where TRow : IRow => PartEntryRows.Merge(rows, data, id, create, update);
 
     private void ClearPart()
     {
@@ -397,6 +391,7 @@ public partial class PartEntryPage : Page
         FillForm(null);
         Sheets.Clear();
         Steps.Clear();
+        ClearTabs();
         SelectedSheetRow = null;
         SheetToRemove = null;
         StepToRemove = null;
@@ -479,7 +474,7 @@ public partial class PartEntryPage : Page
         if (Part is not { } part || _base is not { } form) return;
         await RunAsync(async () =>
         {
-            var saved = await client.EditProductAsync(part.Id, new ProductEdit(form.Version, EditDescription, cost, price, CheckedProcesses()));
+            var saved = await client.EditProductAsync(part.Id, new ProductEdit(form.Version, EditDescription, cost, price, CheckedProcesses(), EditFinishingNotes));
             FillForm(saved);
             await ShowPartAsync(client, saved, rebaseForm: true);
             return $"Part {saved.ProductId} is saved.";
@@ -549,6 +544,7 @@ public partial class PartEntryPage : Page
 
     internal void AskRemove(PartSheetRow row)
     {
+        TabRemoval = null;
         StepToRemove = null;
         SheetToRemove = row;
         Message = null;
@@ -620,6 +616,7 @@ public partial class PartEntryPage : Page
 
     internal void AskRemove(BrakeStepRow row)
     {
+        TabRemoval = null;
         SheetToRemove = null;
         StepToRemove = row;
         Message = null;
@@ -641,6 +638,12 @@ public partial class PartEntryPage : Page
                 StepToRemove = null;
                 return (await client.RemoveBrakeStepAsync(part.Id, step.Id, step.Data.Version), $"Step {step.Data.Step} is removed.");
             });
+        if (TabRemoval is { } removal)
+            return OnPartAsync(async (client, part) =>
+            {
+                TabRemoval = null;
+                return await removal.Run(client, part);
+            });
         return Task.CompletedTask;
     }
 
@@ -649,6 +652,7 @@ public partial class PartEntryPage : Page
     {
         SheetToRemove = null;
         StepToRemove = null;
+        TabRemoval = null;
     }
 
     // The profile dialogs (UI-04, UI-05) -----------------------------------------------------------------------------
