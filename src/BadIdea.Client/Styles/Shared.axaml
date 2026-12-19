@@ -70,7 +70,16 @@
   <Style Selector="Ellipse.state.good"><Setter Property="Fill" Value="#5BC47A" /></Style>
   <Style Selector="Ellipse.state.bad"><Setter Property="Fill" Value="#FF6B5E" /></Style>
   <Style Selector="Button.sort" x:DataType="records:ListColumn">
-    <Setter Property="Content" Value="{Binding HeaderText}" />
+    <Setter Property="Content" Value="{Binding}" />
+    <!-- The name is shortened with "..." when the column is narrow; the sort arrow always shows in full -->
+    <Setter Property="ContentTemplate">
+      <DataTemplate x:DataType="records:ListColumn">
+        <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="1" Text="{Binding Arrow}" Margin="2,0,0,0" IsVisible="{Binding IsDescending, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </DataTemplate>
+    </Setter>
     <Setter Property="Command" Value="{Binding SortCommand}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="#3D5366" />
