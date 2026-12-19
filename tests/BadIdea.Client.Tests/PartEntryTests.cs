@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -123,7 +124,7 @@ public class PartEntryTests
         Assert.True(a.IsNew);
         Field(windowA, "Product ID").Text = "TEST-PART-1";
         Field(windowA, "Description").Text = "Made by the test";
-        Field(windowA, "Cost").Text = "12.50";
+        Field(windowA, "Cost").Text = 12.50m.ToString("0.00", CultureInfo.CurrentCulture); // as a person of this culture types it
         Field(windowA, "Price").Text = "30";
         UiSession.Click(windowA, Box(windowA, "Brake"));
         UiSession.Click(windowA, Box(windowA, "Finishing"));
@@ -172,7 +173,7 @@ public class PartEntryTests
         Assert.Same(dialog, page.Dialog); // the dialog and its text stay
         Assert.Equal("BlastProfile3", Field(window, "Blast Profile ID").Text);
 
-        Field(window, "Blast Cost").Text = "7.25";
+        Field(window, "Blast Cost").Text = 7.25m.ToString(CultureInfo.CurrentCulture); // as a person of this culture types it
         UiSession.Click(window, DialogButton(window, "Save"));
         await UiSession.WaitForAsync(() => page.Dialog is null && page.Part?.Blast?.BlastProfileId == "BlastProfile3", "the new profile on the part");
         Assert.Equal(("Glass bead, fine", 7.25m), (page.Part!.Blast!.Description, page.Part.Blast.BlastCost));
