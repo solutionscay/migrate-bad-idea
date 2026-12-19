@@ -15,6 +15,8 @@ public partial class SettingsPage(MainViewModel shell) : Page(shell, PageKeys.Se
     [ObservableProperty] public partial string? AddressResult { get; set; }
     [ObservableProperty] public partial bool IsAddressResultBad { get; set; }
 
+    private int _testRuns;
+
     /// <summary>Each time Settings opens, it shows the saved address.</summary>
     public override void OnShown()
     {
@@ -22,15 +24,19 @@ public partial class SettingsPage(MainViewModel shell) : Page(shell, PageKeys.Se
         AddressResult = null;
     }
 
-    /// <summary>Tells if the typed address answers. The connection and the saved address do not change.</summary>
-    [RelayCommand]
+    /// <summary>
+    /// Tells if the typed address answers. The connection and the saved address do not change. The button stays enabled
+    /// while the test runs, so it keeps the focus: Esc and Tab work after the test (#15). Only the result of the last
+    /// test for the typed text shows.
+    /// </summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task TestAddressAsync()
     {
         if (ReadTypedAddress() is not { } server) return;
-        var typed = ServerAddress;
+        var (typed, run) = (ServerAddress, ++_testRuns);
         ShowAddressResult("Testing...", bad: false);
         var reason = await ShopClient.TestAsync(server);
-        if (typed == ServerAddress) ShowAddressResult(reason ?? $"The server at {server} answers.", bad: reason is not null);
+        if (typed == ServerAddress && run == _testRuns) ShowAddressResult(reason ?? $"The server at {server} answers.", bad: reason is not null);
     }
 
     [RelayCommand(AllowConcurrentExecutions = true)]
