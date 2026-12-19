@@ -4,6 +4,7 @@ using BadIdea.Server.CutSheets;
 using BadIdea.Server.Data;
 using BadIdea.Server.Laser;
 using BadIdea.Server.Jobs;
+using BadIdea.Server.Products;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +27,7 @@ builder.Services.AddScoped<CommandRunner>();
 builder.Services.AddScoped<LaserQueries>();
 builder.Services.AddScoped<LaserCommands>();
 builder.Services.AddCutSheetApi();
+builder.Services.AddProductApi();
 builder.Services.AddScoped<JobQueries>();
 builder.Services.AddScoped<JobCommands>();
 // A body that is not valid JSON goes to ProblemMiddleware as bad_request, not as an empty 400.
@@ -55,6 +57,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapLaserApi();
 app.MapCutSheetApi();
 app.MapJobApi();
+app.MapProductApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
 app.Run();
 return 0;

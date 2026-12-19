@@ -1,0 +1,426 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:records="using:BadIdea.Client.Records"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Pages.PartEntryView"
+             x:DataType="pages:PartEntryPage">
+  <!-- UI-03, after the FileMaker layout 42 "Parts Entry" (screenshot gmvd): title, filters and the part list on top;
+       below, Part Detail and Part Image at the left, the tabs Laser, Brake and Blast at the right (#5 adds Weld, Tap and
+       Finishing). UI-04 and UI-05, the profile dialogs, lie over the page. -->
+  <UserControl.Styles>
+    <!-- Parts have no "Task Complete": the filter block shows only Reset. -->
+    <Style Selector="shared|FilterBlock /template/ CheckBox"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="Button.small">
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox.rows Button.small"><Setter Property="Padding" Value="4,0" /></Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Height" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox.rows TextBox">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="FontSize" Value="{DynamicResource TableTextSize}" />
+    </Style>
+    <Style Selector="Grid.form TextBox, Grid.form ComboBox">
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="Margin" Value="0,1" />
+    </Style>
+    <Style Selector="Grid.form CheckBox">
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="Padding" Value="3,0,0,0" />
+      <Setter Property="FontSize" Value="{DynamicResource SmallTextSize}" />
+    </Style>
+    <Style Selector="StackPanel.buttons">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+    </Style>
+    <!-- The tabs of FileMaker are small: the content keeps the room. -->
+    <Style Selector="TabControl.tabs TabItem">
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0,0,2,0" />
+      <Setter Property="Background" Value="#6C8CA3" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="TabControl.tabs TabItem:selected">
+      <Setter Property="Background" Value="#EEF2F5" />
+      <Setter Property="Foreground" Value="#1E2B36" />
+    </Style>
+    <Style Selector="TabControl.tabs TabItem:selected /template/ Border#PART_SelectedPipe"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="TabControl.tabs"><Setter Property="Padding" Value="0,6,0,0" /></Style>
+    <Style Selector="Border.dialog">
+      <Setter Property="Background" Value="#EEF2F5" />
+      <Setter Property="BorderBrush" Value="#4C6073" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="18,14" />
+      <Setter Property="BoxShadow" Value="0 6 24 0 #66000000" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <Grid RowDefinitions="Auto,*" IsEnabled="{Binding IsPageEnabled}" x:Name="PageContent">
+      <records:RecordToolbar DataContext="{Binding Parts}" />
+
+      <app:PageRows Grid.Row="1" Shares="1,2" Minimums="160,340">
+        <!-- Title, filters and list -->
+        <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="Auto,*">
+            <shared:FilterBlock Title="Part Entry" ResetCommand="{Binding ResetCommand}">
+              <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*">
+                <TextBlock Classes="label" Text="Description" />
+                <TextBox Grid.Column="1" Text="{Binding FilterDescription}" VerticalAlignment="Center" AutomationProperties.Name="Filter by description" />
+                <TextBlock Grid.Row="1" Classes="label" Text="Product ID" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterProductId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product ID" />
+              </Grid>
+            </shared:FilterBlock>
+            <Grid Grid.Column="1" RowDefinitions="Auto,*">
+              <Grid ColumnDefinitions="240,*,280" Margin="9,0,9,4">
+                <Button Classes="sort" DataContext="{Binding Parts.Columns[0]}" />
+                <Button Classes="sort" Grid.Column="1" DataContext="{Binding Parts.Columns[1]}" />
+                <Button Classes="sort" Grid.Column="2" DataContext="{Binding Parts.Columns[2]}" />
+              </Grid>
+              <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Parts.Items}" SelectedItem="{Binding Parts.Selected}" AutomationProperties.Name="Parts">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="api:ProductRow">
+                    <Grid ColumnDefinitions="240,*,280">
+                      <TextBlock Text="{Binding ProductId}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="1" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <ItemsControl Grid.Column="2" ItemsSource="{Binding Processes}" ClipToBounds="True">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                      </ItemsControl>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Grid.Row="1" Text="{Binding Parts.EmptyText}" HorizontalAlignment="Center" />
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- The panels scroll only when the window is lower than the design allows -->
+        <ScrollViewer Margin="14">
+          <Grid MinHeight="330" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="2*" MinWidth="420" />
+              <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid RowDefinitions="Auto,Auto,*">
+              <!-- Part Detail: the form of the part -->
+              <Border Classes="panel" Margin="6">
+                <Grid Classes="form" ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" IsEnabled="{Binding CanAct}">
+                  <StackPanel Grid.ColumnSpan="3" Classes="buttons" VerticalAlignment="Top">
+                    <Button Classes="small" Content="New Part" Command="{Binding StartNewCommand}" IsVisible="{Binding CanStartNew}" />
+                    <Button Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsDirty}" />
+                    <Button Classes="small" Content="Undo" Command="{Binding UndoCommand}" IsVisible="{Binding IsDirty}"
+                            ToolTip.Tip="Goes back to the saved values" IsEnabled="{Binding !IsNew}" />
+                    <Button Classes="small" Content="Cancel" Command="{Binding CancelNewCommand}" IsVisible="{Binding IsNew}" />
+                  </StackPanel>
+                  <TextBlock Classes="title" Grid.Column="2" Grid.ColumnSpan="2" Text="Part Detail" />
+
+                  <TextBlock Classes="label" Grid.Row="1" Text="Product ID" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditProductId}" IsVisible="{Binding IsNew}"
+                           PlaceholderText="Type the ID of the new part" AutomationProperties.Name="Product ID" />
+                  <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding EditProductId}"
+                                  IsVisible="{Binding IsIdReadOnly}" ToolTip.Tip="The ID of a saved part cannot change." />
+                  <TextBlock Classes="label" Grid.Row="2" Text="Cost" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding EditCost}" IsEnabled="{Binding ShowForm}" HorizontalContentAlignment="Right"
+                           AutomationProperties.Name="Cost" />
+                  <TextBlock Classes="label" Grid.Row="2" Grid.Column="2" Text="Price" />
+                  <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding EditPrice}" IsEnabled="{Binding ShowForm}" HorizontalContentAlignment="Right"
+                           AutomationProperties.Name="Price" />
+                  <TextBlock Classes="label" Grid.Row="3" Text="Processes" />
+                  <ItemsControl Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" ItemsSource="{Binding Routing}" IsEnabled="{Binding ShowForm}"
+                                ToolTip.Tip="Laser is always the first step. The order is fixed: Laser, Brake, Weld, Blast, Tap, Finishing.">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="pages:RoutingOption">
+                        <CheckBox Content="{Binding Process}" IsChecked="{Binding IsChecked}" AutomationProperties.Name="{Binding Process}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Classes="label" Grid.Row="4" Text="Description" />
+                  <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditDescription}" IsEnabled="{Binding ShowForm}"
+                           AutomationProperties.Name="Description" />
+                </Grid>
+              </Border>
+
+              <!-- The result of the last command, or the question before a removal -->
+              <Border Grid.Row="1" Classes="message" Classes.refusal="{Binding IsStripWarning}" Margin="6,0"
+                      IsVisible="{Binding StripText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Right" Classes="buttons" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <Button Classes="small" Content="Reload" Command="{Binding ReloadCommand}" IsVisible="{Binding IsConflict}"
+                            ToolTip.Tip="Discards your text and shows the part as it is now" />
+                    <Button Classes="small" Content="Remove" Command="{Binding ConfirmRemoveCommand}" IsVisible="{Binding IsAsking}" />
+                    <Button Classes="small" Content="Keep" Command="{Binding CancelRemoveCommand}" IsVisible="{Binding IsAsking}" />
+                  </StackPanel>
+                  <TextBlock Text="{Binding StripText}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </DockPanel>
+              </Border>
+
+              <Panel Grid.Row="2" Margin="6">
+                <shared:ImagePanel Title="Part Image" Source="{Binding PartImage.Image}" />
+                <Button Classes="small" Content="Change Image..." Command="{Binding ChangeImageCommand}" IsVisible="{Binding HasPart}"
+                        IsEnabled="{Binding CanSetImage}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10"
+                        ToolTip.Tip="Choose a PNG or JPEG image of at most 20 MB. Save or undo your typed text first." />
+              </Panel>
+            </Grid>
+
+            <!-- The tabs of the processes -->
+            <Border Classes="panel" Grid.Column="1" Margin="6">
+              <Panel>
+                <TabControl Classes="tabs" SelectedIndex="{Binding SelectedTab}" IsEnabled="{Binding HasPart}" AutomationProperties.Name="Processes of the part">
+                  <!-- Laser: the cut sheets that carry the part; the parts and the image of the selected sheet -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Laser" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid ColumnDefinitions="3*,2*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="8" IsEnabled="{Binding CanAct}">
+                      <Grid RowDefinitions="Auto,*,Auto">
+                        <Grid ColumnDefinitions="44,*,44,72" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Qty" />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Cut Sheet" />
+                        </Grid>
+                        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheetRow}"
+                                 AutomationProperties.Name="Cut sheets of the part">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:PartSheetRow">
+                              <Grid ColumnDefinitions="44,*,44,72">
+                                <TextBox Text="{Binding QuantityText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
+                                         AutomationProperties.Name="{Binding Data.CutSheetId, StringFormat='Quantity on {0}'}">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBlock Grid.Column="1" Text="{Binding Data.CutSheetId}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                                <Button Grid.Column="2" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                                <Button Grid.Column="3" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Stretch" Margin="4,0,0,0" AutomationProperties.Name="{Binding Data.CutSheetId, StringFormat='Remove from {0}'}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="The part is on no cut sheet." HorizontalAlignment="Center" IsVisible="{Binding ShowNoSheets}" />
+                        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanAddToSheet}">
+                          <TextBox Text="{Binding NewSheetQuantity}" MinWidth="52" PlaceholderText="Qty" HorizontalContentAlignment="Right"
+                                   AutomationProperties.Name="Quantity on the new cut sheet" />
+                          <ComboBox Grid.Column="1" ItemsSource="{Binding CutSheets}" SelectedItem="{Binding NewSheet}" PlaceholderText="Add Part to Cut Sheet"
+                                    HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Cut sheet to add the part to">
+                            <ComboBox.ItemTemplate>
+                              <DataTemplate x:DataType="api:SheetChoice"><TextBlock Text="{Binding CutSheetId}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                          </ComboBox>
+                          <Button Grid.Column="2" Classes="tool" Content="Add" Command="{Binding AddToSheetCommand}" ToolTip.Tip="Puts the part on the cut sheet" />
+                        </Grid>
+                      </Grid>
+
+                      <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*">
+                        <TextBlock Classes="head" Margin="9,0,9,2" FontWeight="SemiBold"
+                                   Text="{Binding SelectedSheet.CutSheetId, StringFormat='Parts on {0}', FallbackValue='Parts on the selected cut sheet', TargetNullValue='Parts on the selected cut sheet'}" />
+                        <Grid Grid.Row="1" ColumnDefinitions="48,110,*" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Qty" />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Product" />
+                          <TextBlock Classes="head" Grid.Column="2" Text="Description" />
+                        </Grid>
+                        <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding SelectedSheet.Parts, FallbackValue={x:Null}}" AutomationProperties.Name="Parts on the selected cut sheet">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="api:CutSheetPart">
+                              <Grid ColumnDefinitions="48,110,*">
+                                <TextBlock Text="{Binding Quantity}" HorizontalAlignment="Right" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding ProductId}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                      </Grid>
+
+                      <shared:ImagePanel Grid.Column="1" Grid.RowSpan="2" Title="Cut Sheet Detail" Source="{Binding SheetImage.Image}" />
+                    </Grid>
+                  </TabItem>
+
+                  <!-- Brake: the brake profile of the part and its step images (OP-PROD-02) -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Brake" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" IsEnabled="{Binding CanAct}">
+                      <Grid Classes="form" ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Classes="label" Text="Brake Profile" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding BrakeProfiles}" SelectedItem="{Binding SelectedBrakeProfile}" IsEnabled="{Binding CanSetBrake}"
+                                  HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Brake profile"
+                                  ToolTip.Tip="The steps stay with their profile. Save or undo your typed text first.">
+                          <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="api:Choice"><TextBlock Text="{Binding Id}" /></DataTemplate>
+                          </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <StackPanel Grid.Column="2" Classes="buttons" Margin="6,0,0,0">
+                          <Button Classes="small" Content="New Brake Profile..." Command="{Binding NewBrakeProfileCommand}" IsEnabled="{Binding CanNewBrake}" x:Name="NewBrakeButton" />
+                          <Button Classes="small" Content="Edit Brake Profile..." Command="{Binding EditBrakeProfileCommand}" IsVisible="{Binding CanEditBrake}" x:Name="EditBrakeButton" />
+                        </StackPanel>
+                      </Grid>
+                      <TextBlock Grid.Row="1" Text="{Binding BrakeText}" Margin="4,4,0,0" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasBrake}" />
+                      <TextBlock Grid.Row="2" Text="{Binding BrakeUsedByText}" Margin="4,2,0,4" TextTrimming="CharacterEllipsis" Foreground="#7A4B00"
+                                 IsVisible="{Binding BrakeUsedByText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      <Grid Grid.Row="3" RowDefinitions="Auto,*" Margin="0,4,0,0">
+                        <Grid ColumnDefinitions="44,72,2*,40,72,80" Margin="9,0,9,4">
+                          <TextBlock Classes="head" Text="Step" />
+                          <TextBlock Classes="head" Grid.Column="1" Text="Image" />
+                          <TextBlock Classes="head" Grid.Column="2" Text="Description" />
+                        </Grid>
+                        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Steps}" AutomationProperties.Name="Brake steps">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="pages:BrakeStepRow">
+                              <Grid ColumnDefinitions="44,72,2*,40,72,80">
+                                <TextBox Text="{Binding StepText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
+                                         AutomationProperties.Name="{Binding Data.Step, StringFormat='Number of step {0}'}">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <Border Grid.Column="1" Background="White" BorderBrush="#B3C0CA" BorderThickness="1" Height="56" Margin="0,2,6,2">
+                                  <Image Source="{Binding Image.Image}" AutomationProperties.Name="{Binding ImageName}" />
+                                </Border>
+                                <TextBox Grid.Column="2" Text="{Binding DescriptionText}" IsEnabled="{Binding CanEdit}"
+                                         AutomationProperties.Name="{Binding Data.Step, StringFormat='Description of step {0}'}">
+                                  <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+                                    <KeyBinding Gesture="Escape" Command="{Binding UndoCommand}" />
+                                  </TextBox.KeyBindings>
+                                </TextBox>
+                                <Button Grid.Column="3" Classes="small" Content="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsChanged}" HorizontalAlignment="Stretch" />
+                                <Button Grid.Column="4" Classes="small" Content="Image..." Command="{Binding ChangeImageCommand}" IsVisible="{Binding CanEdit}"
+                                        HorizontalAlignment="Stretch" Margin="4,0,0,0" ToolTip.Tip="Choose a new image for this step"
+                                        AutomationProperties.Name="{Binding Data.Step, StringFormat='Change the image of step {0}'}" />
+                                <Button Grid.Column="5" Classes="small" Content="Remove" Command="{Binding AskRemoveCommand}" IsVisible="{Binding CanRemove}"
+                                        HorizontalAlignment="Stretch" Margin="4,0,0,0" AutomationProperties.Name="{Binding Data.Step, StringFormat='Remove step {0}'}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="No steps." HorizontalAlignment="Center" IsVisible="{Binding ShowNoSteps}" />
+                        <TextBlock Grid.Row="1" Text="The part has no brake profile. Select one, or make a new one." HorizontalAlignment="Center" TextWrapping="Wrap"
+                                   IsVisible="{Binding !HasBrake}" />
+                      </Grid>
+                      <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,6,0,0" IsEnabled="{Binding CanAddStep}">
+                        <TextBox Text="{Binding NewStepNumber}" MinWidth="52" PlaceholderText="Step" HorizontalContentAlignment="Right"
+                                 AutomationProperties.Name="Number of the new step" />
+                        <TextBox Grid.Column="1" Text="{Binding NewStepDescription}" PlaceholderText="Description of the new step"
+                                 AutomationProperties.Name="Description of the new step" />
+                        <Button Grid.Column="2" Classes="tool" Content="Add Step..." Command="{Binding AddStepCommand}"
+                                ToolTip.Tip="Choose the image of the step: PNG or JPEG, at most 20 MB" />
+                      </Grid>
+                    </Grid>
+                  </TabItem>
+
+                  <!-- Blast: the blast profile of the part (OP-PROD-03) -->
+                  <TabItem>
+                    <TabItem.Header><TextBlock Text="Blast" FontSize="{DynamicResource SmallTextSize}" /></TabItem.Header>
+                    <Grid Classes="form" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" IsEnabled="{Binding CanAct}">
+                      <TextBlock Classes="label" Text="Blast Profile" />
+                      <ComboBox Grid.Column="1" ItemsSource="{Binding BlastProfiles}" SelectedItem="{Binding SelectedBlastProfile}" IsEnabled="{Binding CanSetBlast}"
+                                HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Blast profile"
+                                ToolTip.Tip="Save or undo your typed text first.">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate x:DataType="api:Choice"><TextBlock Text="{Binding Id}" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                      <StackPanel Grid.Column="2" Classes="buttons" Margin="6,0,0,0">
+                        <Button Classes="small" Content="New Blast Profile..." Command="{Binding NewBlastProfileCommand}" IsEnabled="{Binding CanNewBlast}" x:Name="NewBlastButton" />
+                        <Button Classes="small" Content="Edit Blast Profile..." Command="{Binding EditBlastProfileCommand}" IsVisible="{Binding CanEditBlast}" x:Name="EditBlastButton" />
+                      </StackPanel>
+                      <TextBlock Classes="label" Grid.Row="1" Text="Description" IsVisible="{Binding HasBlast}" />
+                      <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Content="{Binding Part.Blast.Description, FallbackValue={x:Null}}" IsVisible="{Binding HasBlast}" />
+                      <TextBlock Classes="label" Grid.Row="2" Text="Blast Cost" IsVisible="{Binding HasBlast}" />
+                      <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Content="{Binding Part.Blast.BlastCost, FallbackValue={x:Null}, StringFormat='0.00'}" IsVisible="{Binding HasBlast}" />
+                      <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Text="{Binding BlastUsedByText}" Margin="4,6,0,0" TextWrapping="Wrap" Foreground="#7A4B00"
+                                 IsVisible="{Binding BlastUsedByText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      <TextBlock Grid.Row="4" Grid.ColumnSpan="3" Text="The part has no blast profile. Select one, or make a new one." Margin="4,10,0,0"
+                                 TextWrapping="Wrap" IsVisible="{Binding !HasBlast}" />
+                      <!-- The parts that share the profile: an edit changes it for each of them -->
+                      <Grid Grid.Row="5" Grid.ColumnSpan="3" ColumnDefinitions="*" Margin="9,10,9,4" IsVisible="{Binding HasBlast}">
+                        <TextBlock Classes="head" Text="Parts with this blast profile" />
+                      </Grid>
+                      <ListBox Grid.Row="6" Grid.ColumnSpan="3" Classes="rows" ItemsSource="{Binding Part.Blast.UsedBy, FallbackValue={x:Null}}" IsVisible="{Binding HasBlast}"
+                               AutomationProperties.Name="Parts with this blast profile">
+                        <ListBox.ItemTemplate>
+                          <DataTemplate x:DataType="x:String"><Grid ColumnDefinitions="*"><TextBlock Text="{Binding}" /></Grid></DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                    </Grid>
+                  </TabItem>
+                </TabControl>
+                <TextBlock Text="Save the new part first. Then add its cut sheets and profiles." HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" IsVisible="{Binding IsNew}" />
+              </Panel>
+            </Border>
+          </Grid>
+        </ScrollViewer>
+      </app:PageRows>
+    </Grid>
+
+    <!-- UI-04 and UI-05: the dialog of a profile. The page behind it is disabled; Tab stays inside; Esc cancels. -->
+    <Panel IsVisible="{Binding IsDialogOpen}" Background="#66000000">
+      <Border Classes="dialog" DataContext="{Binding Dialog}" x:DataType="pages:ProfileDialog" x:Name="DialogBox"
+              Width="460" HorizontalAlignment="Center" VerticalAlignment="Center"
+              KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.Name="{Binding Title, FallbackValue={x:Null}}">
+        <Border.KeyBindings>
+          <KeyBinding Gesture="Escape" Command="{Binding CancelCommand, FallbackValue={x:Null}}" />
+        </Border.KeyBindings>
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding Title, FallbackValue={x:Null}}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <Grid Classes="form" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" IsEnabled="{Binding IsEditing, FallbackValue=False}">
+            <TextBlock Classes="label" Text="{Binding IdLabel, FallbackValue={x:Null}}" />
+            <TextBox Grid.Column="1" Text="{Binding IdText, FallbackValue={x:Null}}" IsVisible="{Binding IsNewProfile, FallbackValue=False}" x:Name="DialogFirstField"
+                     AutomationProperties.Name="{Binding IdLabel, FallbackValue={x:Null}}" />
+            <ContentControl Classes="field" Grid.Column="1" Content="{Binding IdText, FallbackValue={x:Null}}" IsVisible="{Binding IsIdReadOnly, FallbackValue=False}"
+                            ToolTip.Tip="The ID of a saved profile cannot change." />
+            <TextBlock Classes="label" Grid.Row="1" Text="Description" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DescriptionText, FallbackValue={x:Null}}" x:Name="DialogDescription"
+                     AutomationProperties.Name="Profile description" />
+            <TextBlock Classes="label" Grid.Row="2" Text="{Binding CostLabel, FallbackValue={x:Null}}" />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CostText, FallbackValue={x:Null}}" HorizontalContentAlignment="Right"
+                     AutomationProperties.Name="{Binding CostLabel, FallbackValue={x:Null}}" />
+          </Grid>
+          <TextBlock Text="{Binding SharedText, FallbackValue={x:Null}}" TextWrapping="Wrap" Foreground="#7A4B00"
+                     IsVisible="{Binding SharedText, FallbackValue={x:Null}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <Border Classes="message refusal" IsVisible="{Binding HasMessage, FallbackValue=False}">
+            <TextBlock Text="{Binding Message, FallbackValue={x:Null}}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+          </Border>
+          <StackPanel Classes="buttons" HorizontalAlignment="Right" IsVisible="{Binding IsEditing, FallbackValue=False}">
+            <Button Classes="tool" Content="Save" Command="{Binding SaveCommand, FallbackValue={x:Null}}" IsDefault="True" />
+            <Button Classes="tool" Content="Cancel" Command="{Binding CancelCommand, FallbackValue={x:Null}}" />
+          </StackPanel>
+          <Border Classes="message refusal" IsVisible="{Binding IsAskingDiscard, FallbackValue=False}">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Classes="buttons" Margin="8,0,0,0" VerticalAlignment="Center">
+                <Button Classes="small" Content="Discard" Command="{Binding DiscardCommand, FallbackValue={x:Null}}" x:Name="DiscardButton" />
+                <Button Classes="small" Content="Keep Editing" Command="{Binding KeepEditingCommand, FallbackValue={x:Null}}" />
+              </StackPanel>
+              <TextBlock Text="Discard the text you typed in this dialog?" TextWrapping="Wrap" FontWeight="SemiBold" />
+            </DockPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+    </Panel>
+  </Panel>
+</UserControl>

@@ -63,7 +63,7 @@ public class PageTests
             var key = (string)button.CommandParameter!;
             Assert.Equal(model.HasPage(key), button.IsEffectivelyEnabled);
         }
-        Assert.Equal([PageKeys.CutSheetEntry, PageKeys.JobEntry, PageKeys.LaserQueue, PageKeys.Settings], buttons.Where(b => b.IsEffectivelyEnabled).Select(b => (string)b.CommandParameter!).Order());
+        Assert.Equal([PageKeys.CutSheetEntry, PageKeys.JobEntry, PageKeys.PartEntry, PageKeys.LaserQueue, PageKeys.Settings], buttons.Where(b => b.IsEffectivelyEnabled).Select(b => (string)b.CommandParameter!).Order());
         foreach (var button in buttons.Where(b => b.IsEffectivelyEnabled))
         {
             UiSession.Click(window, button);
