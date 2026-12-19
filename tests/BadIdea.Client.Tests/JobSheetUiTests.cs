@@ -10,12 +10,12 @@ using BadIdea.Contracts;
 namespace BadIdea.Client.Tests;
 
 /// <summary>
-/// "Print job sheet" on UI-01, UI-07 and UI-08 (UI-11). The tests replace the opener of each client: no PDF program
-/// opens, and nothing goes to a printer.
+/// "Print job sheet" on UI-01, UI-07 and UI-08, and the one question after Complete (UI-11, BR-SYS-02, D-13). The
+/// tests replace the opener of each client: no PDF program opens, and nothing goes to a printer.
 /// </summary>
 public sealed class JobSheetUiTests : IDisposable
 {
-    private const string Print = "Print job sheet";
+    private const string Print = "Print job sheet", Yes = "Yes, print", No = "No, thanks";
     private readonly string _folder = Directory.CreateTempSubdirectory("badidea-sheets-").FullName;
 
     public void Dispose() => Directory.Delete(_folder, recursive: true);
@@ -53,6 +53,92 @@ public sealed class JobSheetUiTests : IDisposable
         Assert.False(page.IsMessageRefusal, page.Message);
         Assert.Equal($"The job sheet of job 1006 (1 page) is open in the PDF program. Print it from there. File: {opened[0]}", page.Message);
         Assert.True(File.Exists(opened[0]));
+        window.Close();
+    });
+
+    /// <summary>
+    /// T-06-10, T-07-35 and the gates of #12: after a laser Complete, exactly one question in the client that completed
+    /// the job, none in the other client; Yes prints one time; No prints nothing. The question fits at 1024x700.
+    /// </summary>
+    [Fact]
+    public Task After_a_laser_Complete_one_question_in_that_client_prints_one_time() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (windowA, modelA, laserA) = await OpenLaserAsync(server, 1024, 700);
+        var (windowB, modelB, laserB) = await OpenLaserAsync(server, 1400, 860);
+        var opened = NoProgram(modelA);
+        var openedB = NoProgram(modelB);
+        modelA.SelectedOperator = modelA.Operators.First();
+        await SelectAsync(laserA, 1018);
+        await SelectAsync(laserB, 1018); // client B shows the same job
+        await laserA.StartCommand.ExecuteAsync(null);
+        Assert.False(laserA.PrintQuestion.IsAsking); // Start has no question
+
+        var view = View<LaserQueueView>(windowA);
+        UiSession.Click(windowA, Button(view, "Complete"));
+        UiSession.Click(windowA, Button(view, "Yes, complete"));
+        await UiSession.WaitForAsync(() => laserA.PrintQuestion.IsAsking, "the question in client A");
+        await UiSession.WaitForAsync(() => laserB.Queue.Items.All(r => r.JobId != 1018), "client B reads the change");
+        UiSession.Settle(windowA);
+        UiSession.Settle(windowB);
+        Assert.Equal("Print the job sheet of job 1018?", laserA.PrintQuestion.Text);
+        Assert.Single(Questions(view));
+        Assert.False(laserB.PrintQuestion.IsAsking);
+        Assert.Empty(Questions(View<LaserQueueView>(windowB)));
+        AssertFits(windowA, view, Yes, No);
+
+        UiSession.Click(windowA, Button(view, Yes));
+        await UiSession.WaitForAsync(() => opened.Count == 1 && laserA.Message?.StartsWith("The job sheet of job 1018") == true, "the sheet of 1018");
+        UiSession.Settle(windowA);
+        Assert.False(laserA.PrintQuestion.IsAsking);
+        Assert.Empty(Questions(view));
+        await Task.Delay(300);
+        Assert.Single(opened); // one question, one print
+        Assert.Equal(1018, modelA.Printer.LastSheet!.JobId);
+        Assert.Empty(openedB);
+
+        // No: the question closes and nothing prints.
+        await SelectAsync(laserA, 1021);
+        await laserA.StartCommand.ExecuteAsync(null);
+        await laserA.CompleteCommand.ExecuteAsync(null);
+        Assert.Equal("Print the job sheet of job 1021?", laserA.PrintQuestion.Text);
+        UiSession.Click(windowA, Button(view, No));
+        Assert.False(laserA.PrintQuestion.IsAsking);
+        await Task.Delay(1500); // time for a print that must not come
+        Assert.Single(opened);
+        Assert.Equal("Job 1021: The laser step is complete.", laserA.Message);
+        windowA.Close();
+        windowB.Close();
+    });
+
+    /// <summary>T-06-10 on a station (UI-08): after Complete, one question for the job of the task; it fits at 1024x700.</summary>
+    [Fact]
+    public Task After_a_station_Complete_one_question_prints_the_sheet_of_its_job() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, _) = await OpenLaserAsync(server, 1024, 700);
+        var opened = NoProgram(model);
+        model.SelectedOperator = model.Operators.First();
+        var finishing = await OpenStationAsync(model, Stations.Finishing);
+        await SelectAsync(finishing, 1006, "BRENT");
+        await finishing.StartCommand.ExecuteAsync(null);
+        Assert.False(finishing.PrintQuestion.IsAsking);
+
+        var view = View<StationQueueView>(window);
+        UiSession.Click(window, Button(view, "Complete"));
+        UiSession.Click(window, Button(view, "Yes, complete"));
+        await UiSession.WaitForAsync(() => finishing.PrintQuestion.IsAsking, "the question");
+        UiSession.Settle(window);
+        Assert.Equal("Print the job sheet of job 1006?", finishing.PrintQuestion.Text);
+        Assert.Single(Questions(view));
+        AssertFits(window, view, Yes, No);
+
+        UiSession.Click(window, Button(view, Yes));
+        await UiSession.WaitForAsync(() => opened.Count == 1 && finishing.Message?.StartsWith("The job sheet of job 1006") == true, "the sheet of 1006");
+        Assert.Equal(1006, model.Printer.LastSheet!.JobId);
+        Assert.False(finishing.PrintQuestion.IsAsking);
+        // The sheet has the task that was just completed.
+        Assert.Equal(TaskStates.Completed, model.Printer.LastSheet.Tasks.Single(t => t.ProcessId == Stations.Finishing).TaskStatusId);
         window.Close();
     });
 
@@ -127,6 +213,12 @@ public sealed class JobSheetUiTests : IDisposable
         await UiSession.WaitForAsync(() => page.Job?.JobId == jobId && page.Sheet.CanPrint, $"job {jobId}");
     }
 
+    private static async Task SelectAsync(LaserQueuePage laser, int jobId)
+    {
+        laser.Queue.Selected = laser.Queue.Items.Single(r => r.JobId == jobId);
+        await UiSession.WaitForAsync(() => laser.Job?.JobId == jobId && laser.Header.Job?.JobId == jobId, $"job {jobId}");
+    }
+
     private static async Task SelectAsync(StationQueuePage page, int jobId, string part)
     {
         page.Queue.Selected = page.Queue.Items.Single(r => r.JobId == jobId && r.ProductId == part);
@@ -141,6 +233,26 @@ public sealed class JobSheetUiTests : IDisposable
     {
         UiSession.Settle((Window)TopLevel.GetTopLevel(view)!);
         return view.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == text && b.IsEffectivelyVisible);
+    }
+
+    private static List<TextBlock> Questions(Control view) => view.GetVisualDescendants().OfType<TextBlock>()
+        .Where(t => AutomationProperties.GetName(t) == "Print question" && t.IsEffectivelyVisible).ToList();
+
+    /// <summary>The question and its buttons show in full, inside the window, and no panel scrolls.</summary>
+    private static void AssertFits(Window window, Control view, params string[] buttons)
+    {
+        UiSession.Settle(window);
+        var cut = LayoutCheck.CutOff(window, view);
+        Assert.True(cut.Count == 0, string.Join("\n", cut));
+        foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>().Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not (ListBox or TextBox)))
+            Assert.True(scroll.Extent.Height <= scroll.Viewport.Height + 0.5, $"A scroll viewer scrolls: extent {scroll.Extent}, viewport {scroll.Viewport}.");
+        foreach (var text in buttons)
+        {
+            var box = LayoutCheck.Box(window, Button(view, text));
+            Assert.True(box.Bottom <= window.ClientSize.Height && box.Right <= window.ClientSize.Width, $"{text} is outside the window: {box}");
+        }
+        var question = LayoutCheck.Box(window, Assert.Single(Questions(view)));
+        Assert.True(question.Bottom <= window.ClientSize.Height, "the question is below the window");
     }
 
     /// <summary>
