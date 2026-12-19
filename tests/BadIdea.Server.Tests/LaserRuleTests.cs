@@ -24,7 +24,8 @@ public sealed class LaserRuleTests : IDisposable
     public LaserRuleTests()
     {
         _server = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(host => host.UseSetting("Database:Path", Path.Combine(_folder, "test.db")));
+            .WithWebHostBuilder(host => host.UseSetting("Database:Path", Path.Combine(_folder, "test.db"))
+                .UseSetting("Seed:DemoStations", "false")); // #13: the tests count the jobs of the export and of the laser demo
         _http = _server.CreateClient();
     }
 

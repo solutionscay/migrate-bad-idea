@@ -30,6 +30,7 @@ public sealed class TestHost : IDisposable
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(host =>
         {
             host.UseSetting("Database:Path", DatabasePath);
+            host.UseSetting("Seed:DemoStations", "false"); // #13: the tests count the jobs of the export and of the laser demo
             foreach (var (key, value) in settings) host.UseSetting(key, value);
             host.ConfigureLogging(logging => logging.AddProvider(new Collector(Log)));
             configure?.Invoke(host);

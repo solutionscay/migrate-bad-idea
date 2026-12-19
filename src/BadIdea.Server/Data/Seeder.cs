@@ -39,6 +39,8 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
         await LoadJobsAsync();
         if (config.GetValue("Seed:DemoQueue", true))
             await AddDemoJobsAsync();
+        if (config.GetValue("Seed:DemoStations", true))
+            await DemoData.AddAsync(db); // #13: a job in Entry and work at each station
         await transaction.CommitAsync();
         log.LogInformation("Load complete: {Jobs} jobs, {Tasks} tasks, {Runs} laser runs. {Skipped} rows skipped, {Repaired} repaired, {Added} added.",
             await db.Jobs.CountAsync(), await db.SubJobTasks.CountAsync(), await db.LaserRuns.CountAsync(),
