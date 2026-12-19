@@ -23,7 +23,7 @@ public class SchemaMismatchException(string message) : Exception(message);
 public static class SchemaCheck
 {
     /// <summary>Add 1 to this number for each change of the tables, the columns or the indexes.</summary>
-    public const int Version = 2;
+    public const int Version = 3;
 
     public static async Task<DatabaseState> CheckAsync(ShopDb db, string path)
     {

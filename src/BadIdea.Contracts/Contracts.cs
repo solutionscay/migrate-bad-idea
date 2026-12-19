@@ -45,6 +45,9 @@ public static class JobStates
     public const string InQueue = "In Queue";
     public const string InProgress = "In Progress";
     public const string Completed = "Completed";
+    public const string Canceled = "Canceled";
+    public const string OnHold = "On Hold";
+    public const string Pending = "Pending";
 }
 
 /// <summary>The four laser commands. The value is also the last part of the URL.</summary>

@@ -25,6 +25,7 @@ public class LaserQueries(ShopDb db)
                 .Select(g => g.Key);
 
         var jobs = db.Jobs.AsNoTracking().Where(j => jobIds.Contains(j.JobId));
+        jobs = jobs.Where(j => j.JobStatusId != JobStates.Canceled); // canceled jobs leave all queues (BR-JOB-11)
         if (!string.IsNullOrWhiteSpace(status)) jobs = jobs.Where(j => j.JobStatusId == status);
         if (!string.IsNullOrWhiteSpace(laserId)) jobs = jobs.Where(j => j.LaserId == laserId);
         if (!string.IsNullOrWhiteSpace(q)) jobs = jobs.Where(j => j.JobId.ToString().Contains(q.Trim()));

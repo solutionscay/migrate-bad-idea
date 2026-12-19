@@ -30,7 +30,7 @@ public sealed class JobEntryTests : IDisposable
         var first = await Create();
         Assert.Equal((1024, JobStates.Entry, DateOnly.FromDateTime(DateTime.Now), 1),
             (first.JobId, first.JobStatusId, first.StartDate, first.Version)); // D-24: the demo jobs end at 1023
-        Assert.Equal([JobActions.Update, JobActions.ChangePart], first.AllowedActions);
+        Assert.Equal([JobActions.Update, JobActions.ChangePart, JobActions.ChangeStatus, JobActions.Cancel], first.AllowedActions);
         Assert.Equal("Job 1024 has no product. Select a product first.", first.ReleaseNote);
         Assert.Equal(1025, (await Create()).JobId);
 
@@ -115,7 +115,7 @@ public sealed class JobEntryTests : IDisposable
 
         var released = await Release(job);
         Assert.Equal(JobStates.InQueue, released.JobStatusId);
-        Assert.Equal([JobActions.Update], released.AllowedActions); // no second release, no change of the part
+        Assert.Equal([JobActions.Update, JobActions.ChangeStatus, JobActions.Cancel], released.AllowedActions); // no second release, no change of the part
         Assert.Equal([("BRENT", 8), ("BRENT2", 12), ("KC0012", 16), ("KC0016", 24)], released.Lines.Select(l => (l.ProductId, l.PartQuantity ?? 0)));
 
         var (lines, tasks, routing, sequences) = await _server.Scoped(async db => (
@@ -306,7 +306,7 @@ public sealed class JobEntryTests : IDisposable
         Assert.Equal(demo.Order(), now.Order());
         var demoJob = await Job(1018);
         Assert.Equal(JobStates.InQueue, demoJob.JobStatusId);
-        Assert.Equal([JobActions.Update], demoJob.AllowedActions);
+        Assert.Equal([JobActions.Update, JobActions.ChangeStatus, JobActions.Cancel], demoJob.AllowedActions);
 
         static async Task<List<string>> Rows(ShopDb db, int jobId) =>
         [
