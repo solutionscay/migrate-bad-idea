@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
-    Args = args,
+    Args = ResetCommand.ServerArgs(args),
     // appsettings.json and the seed folder are next to the program, also when the start folder is different.
     ContentRootPath = AppContext.BaseDirectory,
 });
@@ -40,6 +40,10 @@ builder.Services.ConfigureHttpJsonOptions(options => ApiJson.Configure(options.S
 builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(options.PayloadSerializerOptions));
 
 var app = builder.Build();
+if (ResetCommand.IsAsked(args))
+    return await ResetCommand.RunAsync(app, args); // #13: "BadIdea.Server reset" deletes and loads the data, then ends
+if (!DatabaseLock.TakeForServer(app))
+    return 1; // #13: one server for each database file, and no reset while it runs
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
