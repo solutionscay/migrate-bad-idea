@@ -442,13 +442,15 @@ public class PartEntryTests
             {
                 if (!control.IsEffectivelyVisible || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) continue;
                 if (control is not (TextBlock or Button or TextBox or ComboBox or CheckBox or Image) && !control.Classes.Contains("field")) continue;
-                if (control.FindAncestorOfType<ListBoxItem>() is not null || control.FindAncestorOfType<ScrollBar>() is not null) continue;
+                if (control.FindAncestorOfType<ScrollBar>() is not null) continue;
                 if (control.TemplatedParent is TextBox or ComboBox) continue; // the parts of a box: the box itself is checked
+                // A row of a list can scroll out of view; the text in it must still fit (the next check).
+                var inRow = control.FindAncestorOfType<ListBoxItem>() is not null;
                 var box = Box(window, control);
                 var visible = box.Intersect(shown);
                 foreach (var parent in control.GetVisualAncestors().OfType<Visual>())
                     if (parent.ClipToBounds && parent != window) visible = visible.Intersect(Box(window, parent));
-                if (visible.Width < box.Width - 0.5 || visible.Height < box.Height - 0.5)
+                if (!inRow && (visible.Width < box.Width - 0.5 || visible.Height < box.Height - 0.5))
                     problems.Add($"{Describe(control)} at {box} shows only {visible}");
                 // An empty box shows its whole placeholder: the text that says what to type.
                 if (control is TextBox { Text: null or "", PlaceholderText.Length: > 0 } empty

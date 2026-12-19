@@ -281,7 +281,7 @@
                       <TextBlock Grid.Row="2" Text="{Binding BrakeUsedByText}" Margin="4,2,0,4" TextTrimming="CharacterEllipsis" Foreground="#7A4B00"
                                  IsVisible="{Binding BrakeUsedByText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                       <Grid Grid.Row="3" RowDefinitions="Auto,*" Margin="0,4,0,0">
-                        <Grid ColumnDefinitions="44,76,3*,44,60,68" Margin="9,0,9,4">
+                        <Grid ColumnDefinitions="44,72,2*,40,72,80" Margin="9,0,9,4">
                           <TextBlock Classes="head" Text="Step" />
                           <TextBlock Classes="head" Grid.Column="1" Text="Image" />
                           <TextBlock Classes="head" Grid.Column="2" Text="Description" />
@@ -289,7 +289,7 @@
                         <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Steps}" AutomationProperties.Name="Brake steps">
                           <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="pages:BrakeStepRow">
-                              <Grid ColumnDefinitions="44,76,3*,44,60,68">
+                              <Grid ColumnDefinitions="44,72,2*,40,72,80">
                                 <TextBox Text="{Binding StepText}" HorizontalContentAlignment="Right" IsEnabled="{Binding CanEdit}"
                                          AutomationProperties.Name="{Binding Data.Step, StringFormat='Number of step {0}'}">
                                   <TextBox.KeyBindings>
