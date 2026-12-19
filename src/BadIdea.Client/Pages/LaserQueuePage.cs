@@ -24,7 +24,12 @@ public partial class LaserQueuePage : Page
         Header.Changed += RefreshAsync;
         Times = new TimeEditor(shell, hasQuantity: false, (client, id, edit) => client.EditLaserRunAsync(id, edit));
         Times.Changed += RefreshAsync;
+        Schedule = new LaserScheduleEditor(shell);
+        Schedule.Changed += RefreshAsync;
     }
+
+    /// <summary>The laser and the laser date of the job (OP-SCHED-01, #11), while the server permits the edit.</summary>
+    public LaserScheduleEditor Schedule { get; }
 
     /// <summary>The laser runs of the job and "Edit Time Worked" (OP-TIME-01, #10): after the laser step is complete.</summary>
     public TimeEditor Times { get; }
@@ -98,6 +103,7 @@ public partial class LaserQueuePage : Page
         Queue.Clear();
         ClearJob(keepMessage: false);
         Header.OnServerChanged();
+        Schedule.OnServerChanged();
     }
 
     /// <param name="keepMessage">True when the job left the list (for example a complete or a cancel): its message stays.</param>
@@ -106,6 +112,7 @@ public partial class LaserQueuePage : Page
         Job = null;
         Header.Show(null, keepTyped: false);
         Times.Clear();
+        Schedule.Clear();
         CutSheetImage.Clear();
         if (!keepMessage) Message = null;
     }
@@ -176,6 +183,7 @@ public partial class LaserQueuePage : Page
         Job = job;
         Header.Show(job, keepTyped: true);
         Times.Show(job.LaserRuns, job.AllowedActions.Contains(TimeActions.EditTimes), keepTyped: sameJob);
+        await Schedule.ShowAsync(client, job, keepTyped: sameJob);
         await CutSheetImage.ShowAsync(client, job.CutSheetImageFileId);
     }
 

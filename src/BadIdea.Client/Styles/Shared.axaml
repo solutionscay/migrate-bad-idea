@@ -104,6 +104,31 @@
   <Style Selector="ListBox.rows ListBoxItem Grid"><Setter Property="app:ListTable.FillWidth" Value="True" /></Style>
   <Style Selector="ListBox.rows ListBoxItem:nth-child(even)"><Setter Property="Background" Value="#D8DFE6" /></Style>
   <Style Selector="ListBox.rows ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="#B2D6F0" /></Style>
+  <!-- #11: an edit field in a panel, as high as a read-only field (the laser and the dates of the schedule) -->
+  <Style Selector="TextBox.edit, ComboBox.edit">
+    <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+    <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="Padding" Value="5,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="White" />
+  </Style>
+  <!-- #11: a read-only field whose text wraps to a second line in a narrow panel (a long id) -->
+  <Style Selector="Border.wrap">
+    <Setter Property="Background" Value="White" />
+    <Setter Property="BorderBrush" Value="#B3C0CA" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Padding" Value="5,2" />
+    <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+    <Setter Property="Margin" Value="0,1" />
+  </Style>
+  <Style Selector="Border.wrap > TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.edit"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+  <Style Selector="ComboBox.edit"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
   <Style Selector="Border.message">
     <Setter Property="Background" Value="#DDF0E0" />
     <Setter Property="BorderBrush" Value="#2E7D46" />
