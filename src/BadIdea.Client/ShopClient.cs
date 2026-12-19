@@ -12,7 +12,7 @@ public class RefusedException(string message, JobDetail? current) : Exception(me
 }
 
 /// <summary>One connection to one server: HTTP for data and commands, SignalR for change events.</summary>
-public sealed class ShopClient : IAsyncDisposable
+public sealed partial class ShopClient : IAsyncDisposable
 {
     private readonly HttpClient _http;
     private readonly HubConnection _hub;
