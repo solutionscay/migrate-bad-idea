@@ -69,13 +69,13 @@
       <ScrollViewer Margin="14">
         <Grid MinHeight="360" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
           <Grid.ColumnDefinitions>
-            <ColumnDefinition MinWidth="376" />
+            <ColumnDefinition MinWidth="420" /> <!-- Job Detail: the edit fields need the width at 1024x700 -->
             <ColumnDefinition MinWidth="392" />
             <ColumnDefinition />
           </Grid.ColumnDefinitions>
 
           <Grid RowDefinitions="Auto,*" Margin="6">
-            <shared:JobDetailPanel DataContext="{Binding Job}" />
+            <shared:JobDetailPanel DataContext="{Binding Header}" />
             <shared:ItemsOnOrderPanel Grid.Row="1" Margin="0,12,0,0" DataContext="{Binding Job}" />
           </Grid>
 
@@ -157,7 +157,17 @@
             </Grid>
           </Border>
 
-          <shared:ImagePanel Grid.Column="2" Margin="6" Title="Cut Sheet Image" Source="{Binding CutSheetImage.Image}" />
+          <!-- The cut sheet image, and under it the notes of the sheet (read-only here, OD-06-12). -->
+          <Grid Grid.Column="2" Margin="6" RowDefinitions="*,Auto">
+            <shared:ImagePanel Title="Cut Sheet Image" Source="{Binding CutSheetImage.Image}" />
+            <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="title" Text="Cut Sheet Notes" />
+                <TextBlock Text="{Binding Job.CutSheetNotes, TargetNullValue='No notes.'}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"
+                           AutomationProperties.Name="Cut sheet notes" Margin="2,0" />
+              </StackPanel>
+            </Border>
+          </Grid>
         </Grid>
       </ScrollViewer>
     </app:PageRows>

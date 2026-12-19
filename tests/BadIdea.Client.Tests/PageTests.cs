@@ -38,7 +38,8 @@ public class PageTests
         Assert.Single(parts.OfType<RecordToolbar>());
         var filter = Assert.Single(parts.OfType<FilterBlock>());
         Assert.Equal("Laser Queue", filter.Title);
-        Assert.Equal(laser.Job, Assert.Single(parts.OfType<JobDetailPanel>()).DataContext);
+        Assert.Same(laser.Header, Assert.Single(parts.OfType<JobDetailPanel>()).DataContext);
+        Assert.Equal(laser.Job, laser.Header.Job);
         Assert.Equal(laser.Job, Assert.Single(parts.OfType<ItemsOnOrderPanel>()).DataContext);
         var image = Assert.Single(parts.OfType<ImagePanel>());
         Assert.Equal("Cut Sheet Image", image.Title);

@@ -1,31 +1,59 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="using:BadIdea.Client"
-             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:shared="using:BadIdea.Client.Shared"
              x:Class="BadIdea.Client.Shared.JobDetailPanel"
-             x:DataType="api:JobDetail">
-  <!-- The Job Detail panel of the queue screens. DataContext: the selected job, or null for empty fields. -->
+             x:DataType="shared:JobHeaderEditor">
+  <!-- The Job Detail panel of the queue screens (UI-07). DataContext: the JobHeaderEditor of the screen. Status, Shipping,
+       Priority and Due Date can change while the server permits it (allowed_actions); the other fields are read-only. -->
+  <UserControl.Styles>
+    <Style Selector="Border.panel TextBox, Border.panel ComboBox">
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Border.panel TextBox"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+    <Style Selector="Border.panel ComboBox"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+  </UserControl.Styles>
   <Border Classes="panel">
-    <Grid ColumnDefinitions="Auto,*,Auto,1.25*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+    <Grid ColumnDefinitions="Auto,1.4*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
       <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
       <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
-      <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding JobId}" />
-      <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Customer" />
-      <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Customer}" />
-      <TextBlock Classes="label" Grid.Row="2" Text="Description" />
-      <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Description}" />
-      <TextBlock Classes="label" Grid.Row="3" Text="Status" />
-      <ContentControl Classes="field" Grid.Row="3" Grid.Column="1" Content="{Binding JobStatusId}" />
-      <TextBlock Classes="label" Grid.Row="3" Grid.Column="2" Text="Shipping" />
-      <ContentControl Classes="field" Grid.Row="3" Grid.Column="3" Content="{Binding ShippingId}" />
-      <TextBlock Classes="label" Grid.Row="4" Text="Priority" />
-      <ContentControl Classes="field" Grid.Row="4" Grid.Column="1" Content="{Binding Priority}" />
-      <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Due Date" />
-      <ContentControl Classes="field" Grid.Row="4" Grid.Column="3" Content="{Binding DueDate, Converter={x:Static app:Format.Date}}" />
-      <TextBlock Classes="label" Grid.Row="5" Text="Product ID" />
-      <ContentControl Classes="field" Grid.Row="5" Grid.Column="1" Content="{Binding ProductId}" />
-      <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Quantity" />
-      <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding QuantityOrdered}" />
+      <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
+      <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Start Date" />
+      <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.StartDate, Converter={x:Static app:Format.Date}}" />
+      <TextBlock Classes="label" Grid.Row="2" Text="Customer" />
+      <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.Customer}" />
+      <TextBlock Classes="label" Grid.Row="3" Text="Description" />
+      <ContentControl Classes="field" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.Description}" />
+      <TextBlock Classes="label" Grid.Row="4" Text="Status" />
+      <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
+                IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
+                ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
+      <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Shipping" />
+      <ComboBox Grid.Row="4" Grid.Column="3" ItemsSource="{Binding ShippingChoices}" SelectedItem="{Binding ShippingId}"
+                IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Shipping" />
+      <TextBlock Classes="label" Grid.Row="5" Text="Priority" />
+      <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding PriorityChoices}" SelectedItem="{Binding Priority}"
+                IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Priority" />
+      <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Due Date" />
+      <TextBox x:Name="DueDateBox" Grid.Row="5" Grid.Column="3" Text="{Binding DueDate}" IsEnabled="{Binding CanEdit}"
+               AutomationProperties.Name="Due date" ToolTip.Tip="A date. It saves when you press Enter or leave the box. Empty: no due date." />
+      <TextBlock Classes="label" Grid.Row="6" Text="Product ID" />
+      <ContentControl Classes="field" Grid.Row="6" Grid.Column="1" Content="{Binding Job.ProductId}" />
+      <TextBlock Classes="label" Grid.Row="6" Grid.Column="2" Text="Quantity" />
+      <ContentControl Classes="field" Grid.Row="6" Grid.Column="3" Content="{Binding Job.QuantityOrdered}" />
+      <!-- "Canceled" in the status list asks here; the screen has no separate Cancel Job button (UI-07). -->
+      <Border Grid.Row="7" Grid.ColumnSpan="4" Margin="0,4,0,0" Classes="message" Classes.refusal="{Binding IsMessageRefusal}"
+              IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive"
+                   AutomationProperties.Name="Job detail message" />
+      </Border>
+      <pages:JobCancelPanel Grid.Row="8" Grid.ColumnSpan="4" Margin="0,4,0,0" DataContext="{Binding Status}" ShowsButton="False" />
     </Grid>
   </Border>
 </UserControl>
