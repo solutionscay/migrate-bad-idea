@@ -170,6 +170,7 @@ public class TimeEditorTests
         Assert.StartsWith("The start must be a date and a time, for example ", brake.Times.Message);
         Assert.Equal(record.Version, (await TaskAsync(server, brake.TaskDetail.TaskId)).Times[1].Version);
 
+        await brake.RefreshAsync(model.Client!); // no refresh still runs: it could read the new version below
         await SqlAsync(server, "UPDATE task_times SET row_version = row_version + 1 WHERE id = " + record.Id);
         var typed = TimeEditor.Text(record.TimeStart.AddSeconds(-90));
         Box(window, "Edit start").Text = typed;

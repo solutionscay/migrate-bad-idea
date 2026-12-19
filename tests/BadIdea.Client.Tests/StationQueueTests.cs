@@ -128,6 +128,9 @@ public class StationQueueTests
         brake.ShowCompleted = false;
         await UiSession.WaitForAsync(() => brake.Queue.Items.Any(r => r.JobId == 1015 && r.ProductId == "BRENT2"), "the open queue");
         await SelectAsync(brake, 1015, "BRENT2");
+        // A refresh of the page that still runs (Task Complete off) could read the task after the change below, and
+        // the start would then send the new version. RefreshAsync waits for it, so the screen shows the old version.
+        await brake.RefreshAsync(model.Client!);
         var version = brake.TaskDetail!.Version;
         await SqlAsync(server, "UPDATE sub_job_task SET row_version = row_version + 1 WHERE id = " + brake.TaskDetail.TaskId);
         UiSession.Click(window, VisibleButton(window, "Start"));
