@@ -105,12 +105,14 @@
           <!-- Job Detail, Item Detail -->
           <Grid RowDefinitions="Auto,*" Margin="6">
             <Border Classes="panel" IsEnabled="{Binding CanEdit}">
-              <Grid ColumnDefinitions="Auto,*,Auto,1.1*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+              <Grid ColumnDefinitions="Auto,*,Auto,1.1*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                 <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
                 <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
                 <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
                 <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Status" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.JobStatusId}" FontWeight="SemiBold" />
+                <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding Status.Choices}" SelectedItem="{Binding Status.SelectedStatus}"
+                          IsEnabled="{Binding Status.CanChange}" FontWeight="SemiBold" AutomationProperties.Name="Job status"
+                          ToolTip.Tip="The statuses of this screen. Canceled asks for a reason first." />
                 <TextBlock Classes="label" Grid.Row="2" Text="Customer" />
                 <TextBox x:Name="CustomerBox" Classes="saves" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Customer}" AutomationProperties.Name="Customer" />
                 <TextBlock Classes="label" Grid.Row="3" Text="Description" />
@@ -124,6 +126,7 @@
                          ToolTip.Tip="A date, for example 1/15/2027. Empty: no due date." />
                 <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Start Date" />
                 <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.StartDate, Converter={x:Static app:Format.Date}}" />
+                <pages:JobCancelPanel Grid.Row="6" Grid.ColumnSpan="4" Margin="0,4,0,0" DataContext="{Binding Status}" />
               </Grid>
             </Border>
 

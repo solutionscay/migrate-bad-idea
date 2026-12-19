@@ -33,7 +33,14 @@ public partial class JobEntryPage : Page
         Jobs.ClearingFilters += ClearFilterFields;
         Jobs.SelectionChanged += OnJobSelectionChanged;
         shell.PropertyChanged += OnShellChanged;
+        // The status list of Job Entry (BR-JOB-10) and Cancel Job, with OP-JOB-04 and OP-JOB-05.
+        Status = new JobStatusEditor(shell, StatusScreens.Entry);
+        Status.Done += _ => RefreshAsync();
+        Status.Message += Show;
+        Status.Refused += RefreshAsync;
     }
+
+    public JobStatusEditor Status { get; }
 
     public override string Title => "Job Entry";
     public override IReadOnlySet<string> Scopes { get; } = new HashSet<string> { ChangeScopes.Jobs };
@@ -133,6 +140,7 @@ public partial class JobEntryPage : Page
         Products.Clear();
         Shipping.Clear();
         Priorities.Clear();
+        Status.OnServerChanged();
         ClearJob();
     }
 
@@ -159,6 +167,7 @@ public partial class JobEntryPage : Page
         try
         {
             if (Products.Count == 0) await LoadChoicesAsync(client);
+            if (Status.Choices.Count == 0) await Status.LoadChoicesAsync(client);
             string key;
             List<JobListRow> rows;
             do
@@ -259,6 +268,7 @@ public partial class JobEntryPage : Page
                 ?? (job?.CutSheetId is { } sheet ? new CutSheetChoice(sheet, job.CutSheetDescription) : null);
         if (!typed.Contains(nameof(LaserId))) LaserId = job?.LaserId;
         _showingJob = false;
+        Status.Show(job?.JobId, job?.Version ?? 0, job?.JobStatusId, job?.AllowedActions ?? []);
     }
 
     /// <summary>The fields whose value is not the value of the job.</summary>

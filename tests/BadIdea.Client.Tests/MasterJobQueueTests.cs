@@ -218,6 +218,50 @@ public class MasterJobQueueTests
         windowB.Close();
     });
 
+    /// <summary>T-06-08 on Job Entry: its own status list (OP-JOB-04), and a refused status shows the reason.</summary>
+    [Fact]
+    public Task Job_Entry_has_the_status_list_of_its_screen() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, _, _) = await OpenAsync(server);
+        model.OpenPage(PageKeys.JobEntry);
+        var entry = (JobEntryPage)model.CurrentPage!;
+        await UiSession.WaitForAsync(() => entry.Job is not null && entry.Status.Choices.Count > 0, "Job Entry");
+        UiSession.Settle(window);
+        var view = window.GetLogicalDescendants().OfType<JobEntryView>().Single();
+        var status = Combo(view, "Job status");
+
+        entry.Jobs.Selected = entry.Jobs.Items.Single(r => r.JobId == 1018);
+        await UiSession.WaitForAsync(() => entry.Job?.JobId == 1018 && entry.Status.Choices.Count == 5, "job 1018");
+        Assert.Equal(EntryStatuses, status.Items.Cast<string>());
+        Assert.True(status.IsEffectivelyEnabled);
+
+        // A released job cannot go back to Entry: the server refuses, and the list shows the status again.
+        status.SelectedItem = JobStates.Entry;
+        await UiSession.WaitForAsync(() => entry.IsMessageRefusal, "the refusal");
+        Assert.Contains("cannot go back to \"Entry\"", entry.Message);
+        await UiSession.WaitForAsync(() => Equals(status.SelectedItem, JobStates.InQueue), "In Queue again");
+
+        // A permitted status saves at once.
+        entry.AnyStatus = true;
+        await UiSession.WaitForAsync(() => entry.Jobs.Items.Count == 17, "all jobs");
+        status.SelectedItem = JobStates.OnHold;
+        await UiSession.WaitForAsync(() => entry.Job?.JobStatusId == JobStates.OnHold
+            && entry.Jobs.Items.Single(r => r.JobId == 1018).JobStatusId == JobStates.OnHold, "On Hold");
+        Assert.Equal("Job 1018 is now \"On Hold\".", entry.Message);
+
+        // A job without lines: the Master Job Queue says "Not released yet.".
+        model.OpenPage(PageKeys.MasterJobQueue);
+        var master = (MasterJobQueuePage)model.CurrentPage!;
+        master.AnyStatus = true;
+        await UiSession.WaitForAsync(() => master.Jobs.Items.Any(r => r.JobId == 1017), "1017");
+        await SelectJobAsync(master, 1017);
+        UiSession.Settle(window);
+        var masterView = window.GetLogicalDescendants().OfType<MasterJobQueueView>().Single();
+        Assert.Equal(2, masterView.GetVisualDescendants().OfType<TextBlock>().Count(t => t.Text == "Not released yet." && t.IsEffectivelyVisible));
+        window.Close();
+    });
+
     [Theory]
     [InlineData(1024, 700)]
     [InlineData(1400, 860)]
