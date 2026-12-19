@@ -68,6 +68,7 @@ public sealed class LoadTests : IDisposable
                 ("CutSheet", LoadAction.Skipped, 1),
                 ("LaserTaskTimes", LoadAction.Repaired, 13),
                 ("ProductOnSheet", LoadAction.Skipped, 3),
+                ("SubJobTask", LoadAction.Skipped, 31),
                 ("TapToolingDetail", LoadAction.Added, 2),
             ],
             notes.Select(n => (n.Key.Table, n.Key.Action, n.Value.Count)).Order());
@@ -81,6 +82,41 @@ public sealed class LoadTests : IDisposable
         var lines = _server.Log.Where(line => line.StartsWith("Load ") && line.Contains(" row ")).ToList();
         Assert.Equal(report.Notes.Count, lines.Count);
         Assert.Contains(lines, line => line.StartsWith("Load BrakeProfiles row 36: skipped, because all its fields are empty."));
+    }
+
+    /// <summary>
+    /// #9: the load removes the "Completed" pseudo-tasks (BR-STATION-08). A line whose pseudo-task was Ready or Completed
+    /// gets sub_job.completed_at. Jobs 1008 and 1012 have only complete lines, but they keep the status of the export.
+    /// </summary>
+    [Fact]
+    public async Task The_load_removes_the_Completed_pseudo_tasks_and_completes_their_lines()
+    {
+        await _server.Http.GetAsync("/health");
+        var report = _server.Services.GetRequiredService<LoadReport>();
+        var skipped = report.Notes.Where(n => n.Table == "SubJobTask").ToList();
+        Assert.All(skipped, n => Assert.StartsWith("the \"Completed\" pseudo-task is not carried over", n.Reason));
+        Assert.Equal(15, skipped.Count(n => n.Reason.EndsWith("so the line gets a completion time.")));
+
+        await _server.WithDbAsync(async db =>
+        {
+            Assert.False(await db.SubJobTasks.AnyAsync(t => t.ProcessId == Process.CompletedMarker));
+            var lines = await db.SubJobs.ToListAsync();
+            Assert.Equal(
+                ["1006 KC0012", "1006 KC0016", "1007 KC0016", "1008 BRENT", "1008 BRENT2", "1008 KC0016", "1009 BRENT2", "1009 KC0016",
+                 "1010 BRENT2", "1010 KC0016", "1011 FTSPATHOLE", "1012 BRENT2", "1012 FTSPATHOLE", "1013 FTSPATHOLE", "1014 KC0012"],
+                lines.Where(l => l.CompletedAt != null).Select(l => $"{l.JobId} {l.ProductId}").Order(StringComparer.Ordinal));
+            // A complete line has no open task; each line that is not complete has one.
+            var open = await db.SubJobTasks.Where(t => t.TaskStatusId == "Ready" || t.TaskStatusId == "In Work" || t.TaskStatusId == "Paused")
+                .Select(t => new { t.JobId, t.ProductId }).ToListAsync();
+            Assert.All(lines, l => Assert.Equal(l.CompletedAt is null, open.Contains(new { l.JobId, l.ProductId })));
+            // The time is the last stop of the tasks of the line.
+            var line = lines.Single(l => l is { JobId: 1008, ProductId: "BRENT" });
+            Assert.Equal(await db.TaskTimes.Where(t => t.JobId == 1008 && t.ProductId == "BRENT").MaxAsync(t => t.TimeStop), line.CompletedAt);
+
+            Assert.Equal(["In Progress", "In Progress"],
+                await db.Jobs.Where(j => j.JobId == 1008 || j.JobId == 1012).Select(j => j.JobStatusId).ToListAsync());
+            Assert.All(lines.Where(l => l.JobId is 1008 or 1012), l => Assert.NotNull(l.CompletedAt));
+        });
     }
 
     [Fact]
