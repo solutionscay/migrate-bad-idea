@@ -34,6 +34,8 @@ public partial class MainViewModel : ObservableObject
             [PageKeys.JobEntry] = () => new JobEntryPage(this),
             [PageKeys.MasterJobQueue] = () => new MasterJobQueuePage(this),
         };
+        foreach (var station in Stations.All) // UI-08: Queues > Brake, Weld, Blast, Tap and Finishing (D-07, BR-STATION-09)
+            _pageFactories[PageKeys.Queue(Stations.Key(station))] = () => new StationQueuePage(this, station);
     }
 
     public ClientSettings Settings => _settings;
