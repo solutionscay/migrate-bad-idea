@@ -1,0 +1,216 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:records="using:BadIdea.Client.Records"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Pages.StationQueueView"
+             x:DataType="pages:StationQueuePage">
+  <!-- UI-08, after the FileMaker layouts 133 Brake Queue, 146 Weld Queue, 155 Blast Queue, 156 Tap Queue and 157
+       Finishing Queue (screenshots gmqg, gmra, gmrr, gmsj): one screen with the station as a parameter. The list on top;
+       below it Job Detail and Items on Order, the station detail with the commands, and the station images. -->
+  <Grid RowDefinitions="Auto,*">
+    <records:RecordToolbar DataContext="{Binding Queue}" />
+
+    <app:PageRows Grid.Row="1" Shares="3,5" Minimums="180,400">
+      <!-- Title, filters and queue -->
+      <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="Auto,*">
+          <shared:FilterBlock Title="{Binding Title}" ShowCompleted="{Binding ShowCompleted}" ResetCommand="{Binding ResetCommand}">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*,*">
+              <TextBlock Classes="label" Text="Job ID" />
+              <TextBox Grid.Column="1" Text="{Binding FilterJobId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by job ID" />
+              <TextBlock Grid.Row="1" Classes="label" Text="Product" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterProduct}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product" />
+              <TextBlock Grid.Row="2" Classes="label" Text="Status" />
+              <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Shell.OrderStatuses}" SelectedItem="{Binding FilterStatus}" VerticalAlignment="Center"
+                        HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status" />
+            </Grid>
+          </shared:FilterBlock>
+          <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <Grid RowDefinitions="Auto,*" MinWidth="880" Width="{Binding $parent[ScrollViewer].Viewport.Width}">
+              <Grid ColumnDefinitions="60,95,*,72,80,110,90,110,80" Margin="9,0,9,4">
+                <Button Classes="sort" DataContext="{Binding Queue.Columns[0]}" />
+                <Button Classes="sort" Grid.Column="1" DataContext="{Binding Queue.Columns[1]}" />
+                <Button Classes="sort" Grid.Column="2" DataContext="{Binding Queue.Columns[2]}" />
+                <Button Classes="sort" Grid.Column="3" DataContext="{Binding Queue.Columns[3]}" />
+                <Button Classes="sort" Grid.Column="4" DataContext="{Binding Queue.Columns[4]}" />
+                <Button Classes="sort" Grid.Column="5" DataContext="{Binding Queue.Columns[5]}" />
+                <Button Classes="sort" Grid.Column="6" DataContext="{Binding Queue.Columns[6]}" />
+                <Button Classes="sort" Grid.Column="7" DataContext="{Binding Queue.Columns[7]}" />
+                <Button Classes="sort" Grid.Column="8" DataContext="{Binding Queue.Columns[8]}" />
+              </Grid>
+              <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Queue.Items}" SelectedItem="{Binding Queue.Selected}" AutomationProperties.Name="Station queue">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="api:StationQueueRow">
+                    <Grid ColumnDefinitions="60,95,*,72,80,110,90,110,80">
+                      <TextBlock Text="{Binding JobId}" />
+                      <TextBlock Grid.Column="1" Text="{Binding ProductId}" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" />
+                      <TextBlock Grid.Column="2" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="3" Text="{Binding Priority}" />
+                      <TextBlock Grid.Column="4" Text="{Binding Task}" />
+                      <TextBlock Grid.Column="5" Text="{Binding TaskStatus}" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="6" Text="{Binding JobStatusId}" />
+                      <TextBlock Grid.Column="7" Text="{Binding ScheduleDate, Converter={x:Static app:Format.Date}}" />
+                      <TextBlock Grid.Column="8" Text="{Binding DueDate, Converter={x:Static app:Format.Date}}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Grid.Row="1" Text="{Binding Queue.EmptyText}" HorizontalAlignment="Center" />
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- The panels scroll when the window is too low for them -->
+      <ScrollViewer Margin="14">
+        <Grid MinHeight="360" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="420" /> <!-- Job Detail: the edit fields need the width at 1024x700 -->
+            <ColumnDefinition MinWidth="392" />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+
+          <Grid RowDefinitions="Auto,*" Margin="6">
+            <shared:JobDetailPanel DataContext="{Binding Header}" />
+            <!-- Items on Order, with the process where each line is (UI-08) -->
+            <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
+              <Grid RowDefinitions="Auto,Auto,*">
+                <TextBlock Classes="title" Text="Items on Order" />
+                <Grid Grid.Row="1" ColumnDefinitions="28,96,*,72" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Qty" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
+                  <TextBlock Classes="head" Grid.Column="2" Text="Product Description" />
+                  <TextBlock Classes="head" Grid.Column="3" Text="Status" />
+                </Grid>
+                <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding TaskDetail.Lines}" AutomationProperties.Name="Items on order">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:StationLine">
+                      <Grid ColumnDefinitions="28,96,*,72">
+                        <TextBlock Text="{Binding PartQuantity}" />
+                        <TextBlock Grid.Column="1" Text="{Binding ProductId}" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                        <TextBlock Grid.Column="3" Text="{Binding Status}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Station detail and commands -->
+          <Border Classes="panel" Grid.Column="1" Margin="6">
+            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+              <TextBlock Classes="title" Text="{Binding DetailTitle}" />
+
+              <!-- The station data of the part: brake or blast profile, weld profiles or tap tooling, finishing notes -->
+              <Grid Grid.Row="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" IsVisible="{Binding HasProfile}">
+                <TextBlock Classes="label" Text="{Binding ProfileLabel}" />
+                <ContentControl Classes="field" Grid.Column="1" Content="{Binding TaskDetail.Panel.ProfileId}" AutomationProperties.Name="Profile" />
+                <TextBlock Classes="label" Grid.Row="1" Text="Description" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding TaskDetail.Panel.ProfileDescription}" />
+              </Grid>
+              <Grid Grid.Row="1" ColumnDefinitions="Auto,*" IsVisible="{Binding HasItems}">
+                <TextBlock Classes="label" Text="{Binding ItemsLabel}" VerticalAlignment="Top" Margin="0,4,6,0" />
+                <ListBox Grid.Column="1" Classes="rows" ItemsSource="{Binding TaskDetail.Panel.Items}" SelectedItem="{Binding SelectedItem}"
+                         AutomationProperties.Name="Station items" MinHeight="{DynamicResource RowHeight}" MaxHeight="72">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:StationItem">
+                      <Grid ColumnDefinitions="22,120,*">
+                        <TextBlock Text="{Binding Sequence}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Id}" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+              <Grid Grid.Row="1" ColumnDefinitions="Auto,*" IsVisible="{Binding HasNotes}">
+                <TextBlock Classes="label" Text="Notes" VerticalAlignment="Top" />
+                <TextBlock Grid.Column="1" Text="{Binding TaskDetail.Panel.Notes, TargetNullValue='No notes.'}" TextWrapping="Wrap" MaxLines="2"
+                           TextTrimming="CharacterEllipsis" Margin="4,2" AutomationProperties.Name="Finishing notes" />
+              </Grid>
+
+              <!-- The date field takes more of the width: an invariant date (04/17/2024) is wider -->
+              <Grid Grid.Row="2" ColumnDefinitions="Auto,1.4*,Auto,*" RowDefinitions="Auto,Auto">
+                <TextBlock Classes="label" Text="{Binding StatusLabel}" />
+                <ContentControl Classes="field" Grid.Column="1" Content="{Binding TaskDetail.TaskStatus}" FontWeight="SemiBold" AutomationProperties.Name="Task status" />
+                <TextBlock Classes="label" Grid.Column="2" Text="Part Quantity" />
+                <ContentControl Classes="field" Grid.Column="3" Content="{Binding TaskDetail.PartQuantity}" />
+                <TextBlock Classes="label" Grid.Row="1" Text="{Binding DateLabel}" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding TaskDetail.ScheduleDate, Converter={x:Static app:Format.Date}}" />
+                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Actual Time" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding TaskDetail.ActualSeconds, Converter={x:Static app:Format.Duration}}"
+                                AutomationProperties.Name="Actual time" />
+              </Grid>
+
+              <shared:TimeWorkedPanel Grid.Row="3" Margin="0,4" Entries="{Binding TaskDetail.Times}" />
+
+              <StackPanel Grid.Row="4" Spacing="6" Margin="0,0,0,8">
+                <TextBlock Text="{Binding LineNote}" IsVisible="{Binding LineNote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="#7A4B00" FontWeight="SemiBold" AutomationProperties.Name="Line note" />
+                <Border Classes="message" Classes.refusal="{Binding IsMessageRefusal}"
+                        IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+              </StackPanel>
+
+              <StackPanel Grid.Row="5" IsEnabled="{Binding CanAct}">
+                <Button Classes="action" Content="Start" Command="{Binding StartCommand}" IsVisible="{Binding CanStart}" />
+                <Button Classes="action" Content="Resume" Command="{Binding ResumeCommand}" IsVisible="{Binding CanResume}" />
+                <UniformGrid Rows="1">
+                  <Button Classes="action" Content="Pause" Command="{Binding PauseCommand}" IsVisible="{Binding CanPause}" />
+                  <Button Classes="action" Content="Complete" Command="{Binding AskCompleteCommand}" IsVisible="{Binding CanComplete}" />
+                </UniformGrid>
+                <StackPanel IsVisible="{Binding IsConfirmingComplete}" Spacing="6">
+                  <TextBlock Text="{Binding CompleteQuestion}" TextWrapping="Wrap" AutomationProperties.Name="Complete question" />
+                  <UniformGrid Rows="1">
+                    <Button Classes="action" Content="Yes, complete" Command="{Binding CompleteCommand}" />
+                    <Button Classes="action" Content="No" Command="{Binding CancelCompleteCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- Weld: the specifications of the selected profile. Then the image of the station data, one at a time. -->
+          <Grid Grid.Column="2" Margin="6" RowDefinitions="Auto,*,Auto">
+            <Border Classes="panel" Margin="0,0,0,12" IsVisible="{Binding HasSpecs}">
+              <!-- One row for each welder: the text wraps in a narrow column (1024x700) -->
+              <Grid RowDefinitions="Auto,Auto">
+                <TextBlock Classes="title" Text="Weld Specs" />
+                <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Specs}" AutomationProperties.Name="Weld specs"
+                         MinHeight="{DynamicResource RowHeight}" MaxHeight="96">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:StationWeldSpec">
+                      <TextBlock TextWrapping="Wrap">
+                        <TextBlock.Text>
+                          <MultiBinding StringFormat="{}{0}: {1} A, {2}, {3}">
+                            <Binding Path="WelderId" />
+                            <Binding Path="Amperage" />
+                            <Binding Path="Wire" />
+                            <Binding Path="Gas" />
+                          </MultiBinding>
+                        </TextBlock.Text>
+                      </TextBlock>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Border>
+            <shared:ImagePanel Grid.Row="1" Title="{Binding ImageTitle}" Source="{Binding Image.Image}" />
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,6,0,0" IsVisible="{Binding HasMoreImages}">
+              <Button Content="&lt;" Command="{Binding PreviousImageCommand}" AutomationProperties.Name="Previous image" Padding="10,2" />
+              <TextBlock Grid.Column="1" Text="{Binding ImageCaption}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                         HorizontalAlignment="Center" Margin="6,0" AutomationProperties.Name="Image caption" />
+              <Button Grid.Column="2" Content="&gt;" Command="{Binding NextImageCommand}" AutomationProperties.Name="Next image" Padding="10,2" />
+            </Grid>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </app:PageRows>
+  </Grid>
+</UserControl>

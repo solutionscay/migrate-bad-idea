@@ -267,15 +267,27 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
             LaserScheduleDate = Date(r["LaserScheduleDate"]),
         }).ToList();
         db.AddRange(jobs);
-        db.AddRange(Rows("SubJob", r => (r["JobID"], r["ProductID"])).Select(r => new SubJob
+        var lines = Rows("SubJob", r => (r["JobID"], r["ProductID"])).Select(r => new SubJob
         {
             JobId = Int(r["JobID"])!.Value,
             ProductId = r["ProductID"],
             PartQuantity = Int(r["PartQuantity"]),
             SheetQuantity = Int(r["SheetQuantity"]),
             PartsShipped = Int(r["PartsShipped"]),
-        }));
-        var tasks = Rows("SubJobTask", r => (r["JobID"], r["ProductID"], r["ProcessID"]));
+        }).ToList();
+        db.AddRange(lines);
+
+        // BR-STATION-08: the "Completed" pseudo-task of FileMaker is not carried over. In FileMaker it became Ready when
+        // the last real task of the line was complete, so a line whose pseudo-task is Ready or Completed is complete.
+        var completeLines = new HashSet<(int, string)>();
+        var tasks = Rows("SubJobTask", r => (r["JobID"], r["ProductID"], r["ProcessID"]), r =>
+        {
+            if (r["ProcessID"] != Process.CompletedMarker) return null;
+            var complete = r["TaskStatusID"] is TaskStates.Ready or TaskStates.Completed;
+            if (complete) completeLines.Add((Int(r["JobID"])!.Value, r["ProductID"]));
+            return $"the \"Completed\" pseudo-task is not carried over (BR-STATION-08). Its status is \"{r["TaskStatusID"]}\", " +
+                (complete ? "so the line gets a completion time." : "so the line is not complete.");
+        });
         db.AddRange(tasks.Select(r => new SubJobTask
         {
             JobId = Int(r["JobID"])!.Value,
@@ -302,6 +314,13 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
                 TimeStart = Time(r["timeStart"])!.Value, TimeStop = Time(r["timeStop"]), Quantity = Int(r["Quantity"]),
                 FmRecordId = RowId(r),
             }));
+
+        // The export has no completion time: a complete line gets the last stop time of its tasks, or the time of the load.
+        var now = DateTime.UtcNow;
+        var times = db.ChangeTracker.Entries<TaskTime>().Select(e => e.Entity).ToList();
+        foreach (var line in lines.Where(l => completeLines.Contains((l.JobId, l.ProductId))))
+            line.CompletedAt = times.Where(t => t.JobId == line.JobId && t.ProductId == line.ProductId && t.TimeStop != null)
+                .Max(t => t.TimeStop) ?? now;
         await db.SaveChangesAsync();
 
         // An old run has no laser or file of its own. The load copies the current values of its job (plan 03 and 04,

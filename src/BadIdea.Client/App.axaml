@@ -16,5 +16,6 @@
     <DataTemplate DataType="pages:PartEntryPage"><pages:PartEntryView /></DataTemplate>
     <DataTemplate DataType="pages:JobEntryPage"><pages:JobEntryView /></DataTemplate>
     <DataTemplate DataType="pages:MasterJobQueuePage"><pages:MasterJobQueueView /></DataTemplate>
+    <DataTemplate DataType="pages:StationQueuePage"><pages:StationQueueView /></DataTemplate>
   </Application.DataTemplates>
 </Application>

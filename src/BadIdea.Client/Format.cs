@@ -19,8 +19,8 @@ public static class Format
     public static FuncValueConverter<DateTime?, string> LocalTime { get; } =
         new(value => value?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) ?? "running");
 
-    /// <summary>The end of a run. The date shows only when the run ended on a different day than it started.</summary>
-    public static FuncValueConverter<LaserRun?, string> RunStop { get; } =
+    /// <summary>The end of a run or time entry. The date shows only when it ended on a different day than it started.</summary>
+    public static FuncValueConverter<ITimeEntry?, string> RunStop { get; } =
         new(run => run?.TimeStop?.ToLocalTime() is not { } stop ? run is null ? "" : "running"
             : stop.ToString(stop.Date == run.TimeStart.ToLocalTime().Date ? "t" : "g", CultureInfo.CurrentCulture));
 

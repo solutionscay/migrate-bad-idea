@@ -197,7 +197,7 @@ public sealed class JobStatusTests : IDisposable
 
         Assert.DoesNotContain(job.Tasks, t => t.ProcessId == Process.CompletedMarker);
         Assert.Equal(_server.Scoped(db => db.SubJobTasks.Count(t => t.JobId == 1006 && t.ProcessId != Process.CompletedMarker)), job.Tasks.Count);
-        Assert.True(_server.Scoped(db => db.SubJobTasks.Any(t => t.JobId == 1006 && t.ProcessId == Process.CompletedMarker)));
+        Assert.False(_server.Scoped(db => db.SubJobTasks.Any(t => t.ProcessId == Process.CompletedMarker))); // #9: the load removes them
         Assert.Equal(["Laser", "Brake", "Weld", "Blast", "Finishing"], job.Tasks.Where(t => t.ProductId == "BRENT").Select(t => t.ProcessId));
         Assert.Equal(job.Tasks.OrderBy(t => t.ProductId, StringComparer.Ordinal).Select(t => t.ProductId), job.Tasks.Select(t => t.ProductId));
         Assert.Equal([JobActions.Update, JobActions.ChangeStatus, JobActions.Cancel], job.AllowedActions);
