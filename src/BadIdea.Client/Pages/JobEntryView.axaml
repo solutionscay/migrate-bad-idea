@@ -137,7 +137,7 @@
                 <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Priority" />
                 <ComboBox Grid.Row="4" Grid.Column="3" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}" AutomationProperties.Name="Priority" />
                 <TextBlock Classes="label" Grid.Row="5" Text="Due Date" />
-                <TextBox Classes="saves" Grid.Row="5" Grid.Column="1" Text="{Binding DueDate}" AutomationProperties.Name="Due date"
+                <TextBox Classes="saves" Grid.Row="5" Grid.Column="1" Text="{Binding DueDate}" AutomationProperties.Name="Due date" Padding="3,0"
                          ToolTip.Tip="A date, for example 1/15/2027. Empty: no due date." />
                 <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Start Date" />
                 <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.StartDate, Converter={x:Static app:Format.Date}}" />
