@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             x:Class="BadIdea.Client.Pages.JobCancelPanel"
+             x:DataType="pages:JobStatusEditor">
+  <!-- "Cancel Job" (OP-JOB-05) of a screen: the button, then the question with the reason. DataContext: the
+       JobStatusEditor of the screen. -->
+  <UserControl.Styles>
+    <Style Selector="Button.confirm">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="4,0" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="6">
+    <Button Content="Cancel Job" Command="{Binding AskCancelCommand}" IsVisible="{Binding ShowCancelButton}" HorizontalAlignment="Right"
+            ToolTip.Tip="Cancels the job: it leaves all queues, and nothing is deleted" />
+    <StackPanel IsVisible="{Binding IsAskingCancel}" Spacing="6">
+      <TextBlock Text="{Binding CancelQuestion}" TextWrapping="Wrap" FontWeight="SemiBold" />
+      <TextBox Text="{Binding Reason}" PlaceholderText="The reason, for example: the customer canceled the order" AutomationProperties.Name="Cancel reason" />
+      <UniformGrid Rows="1">
+        <Button Classes="confirm" Content="Yes, cancel the job" Command="{Binding ConfirmCancelCommand}" IsEnabled="{Binding CanConfirmCancel}" />
+        <Button Classes="confirm" Content="No" Command="{Binding KeepJobCommand}" />
+      </UniformGrid>
+    </StackPanel>
+  </StackPanel>
+</UserControl>
