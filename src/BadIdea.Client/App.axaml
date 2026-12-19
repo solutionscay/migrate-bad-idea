@@ -15,5 +15,6 @@
     <DataTemplate DataType="pages:CutSheetEntryPage"><pages:CutSheetEntryView /></DataTemplate>
     <DataTemplate DataType="pages:PartEntryPage"><pages:PartEntryView /></DataTemplate>
     <DataTemplate DataType="pages:JobEntryPage"><pages:JobEntryView /></DataTemplate>
+    <DataTemplate DataType="pages:MasterJobQueuePage"><pages:MasterJobQueueView /></DataTemplate>
   </Application.DataTemplates>
 </Application>

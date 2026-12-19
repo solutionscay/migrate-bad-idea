@@ -103,6 +103,7 @@ public static class UiSession
         var window = new MainWindow { DataContext = model, Width = width, Height = height };
         window.Show();
         model.Start();
+        model.OpenPage(PageKeys.LaserQueue); // the first screen is the Master Job Queue (BR-SYS-01)
         var laser = (LaserQueuePage)model.GetPage(PageKeys.LaserQueue);
         await WaitForAsync(() => model.IsConnected && laser.Queue.Items.Count > 0 && laser.Job is not null && laser.CutSheetImage.Image is not null,
             "the laser queue with its first job and its image");

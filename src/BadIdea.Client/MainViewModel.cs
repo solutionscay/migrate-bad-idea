@@ -20,7 +20,7 @@ public partial class MainViewModel : ObservableObject
     private readonly Dictionary<string, Func<Page>> _pageFactories;
     private readonly Dictionary<string, Page> _pages = [];
     private CancellationTokenSource _connecting = new();
-    private string _previousPage = PageKeys.LaserQueue;
+    private string _previousPage = PageKeys.MasterJobQueue;
 
     public MainViewModel(ClientSettings settings)
     {
@@ -33,6 +33,7 @@ public partial class MainViewModel : ObservableObject
             [PageKeys.CutSheetEntry] = () => new CutSheetEntryPage(this),
             [PageKeys.PartEntry] = () => new PartEntryPage(this),
             [PageKeys.JobEntry] = () => new JobEntryPage(this),
+            [PageKeys.MasterJobQueue] = () => new MasterJobQueuePage(this),
         };
     }
 
@@ -104,7 +105,7 @@ public partial class MainViewModel : ObservableObject
 
     public void Start()
     {
-        OpenPage(PageKeys.LaserQueue);
+        OpenPage(PageKeys.MasterJobQueue); // BR-SYS-01: the first screen, as in FileMaker
         if (_settings.IsSaved)
         {
             _ = ConnectToAsync(new Uri(_settings.ServerAddress), closeSettings: false);

@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             x:Class="BadIdea.Client.Pages.JobCancelPanel"
+             x:DataType="pages:JobStatusEditor">
+  <!-- "Cancel Job" (OP-JOB-05) of a screen: the button, then the question with the reason. DataContext: the
+       JobStatusEditor of the screen. -->
+  <UserControl.Styles>
+    <Style Selector="Button.confirm">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="6,0,0,0" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="4">
+    <Button Content="Cancel Job" Command="{Binding AskCancelCommand}" IsVisible="{Binding ShowCancelButton}" HorizontalAlignment="Right"
+            ToolTip.Tip="Cancels the job: it leaves all queues, and nothing is deleted" />
+    <!-- Compact, so that it fits in a narrow Job Detail at 1024x700: the reason and the two answers on one row. -->
+    <StackPanel IsVisible="{Binding IsAskingCancel}" Spacing="4">
+      <TextBlock Text="{Binding CancelQuestion}" TextWrapping="Wrap" FontWeight="SemiBold" />
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBox Text="{Binding Reason}" PlaceholderText="The reason" AutomationProperties.Name="Cancel reason"
+                 ToolTip.Tip="For example: the customer canceled the order. The job keeps the reason." />
+        <Button Classes="confirm" Grid.Column="1" Content="Yes, cancel the job" Command="{Binding ConfirmCancelCommand}" IsEnabled="{Binding CanConfirmCancel}" />
+        <Button Classes="confirm" Grid.Column="2" Content="No" Command="{Binding KeepJobCommand}" />
+      </Grid>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

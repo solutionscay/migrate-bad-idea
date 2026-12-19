@@ -25,7 +25,10 @@ public static class LaserRules
             ?? (job.JobStatusId == JobStates.InQueue ? null : Refuse(ErrorCodes.InvalidJobState,
                 $"Job {job.JobId} cannot start: its status is \"{job.JobStatusId}\", not \"{JobStates.InQueue}\"."))
             ?? CheckLaserIsFree(job, laser),
-        LaserActions.Resume => CheckState(action, laserStatus, TaskStates.Paused) ?? CheckLaserIsFree(job, laser),
+        LaserActions.Resume => CheckState(action, laserStatus, TaskStates.Paused)
+            ?? (job.JobStatusId == JobStates.Canceled ? Refuse(ErrorCodes.InvalidJobState,
+                $"Job {job.JobId} is canceled. A canceled job cannot resume.") : null)
+            ?? CheckLaserIsFree(job, laser),
         LaserActions.Pause or LaserActions.Complete => CheckState(action, laserStatus, TaskStates.InWork)
             ?? (laser?.JobInWork == job.JobId ? null : Refuse(ErrorCodes.InvalidTaskState,
                 $"Laser {job.LaserId} does not run job {job.JobId}.")),

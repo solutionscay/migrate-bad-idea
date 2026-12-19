@@ -124,8 +124,10 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Grid x:Name="PART_Rows" RowDefinitions="Auto,*,*">
-            <TextBlock Text="{TemplateBinding Title}" FontSize="{DynamicResource PageTitleSize}" FontWeight="Bold"
-                       Foreground="#2F4A5C" HorizontalAlignment="Center" />
+            <!-- A long title becomes smaller to fit the block; it never becomes larger. -->
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+              <TextBlock Text="{TemplateBinding Title}" FontSize="{DynamicResource PageTitleSize}" FontWeight="Bold" Foreground="#2F4A5C" />
+            </Viewbox>
             <Panel Grid.Row="1">
               <CheckBox Content="{TemplateBinding CompletedText}" IsChecked="{TemplateBinding ShowCompleted, Mode=TwoWay}" Padding="5,0,0,0" />
               <Button Content="Reset" Padding="6,5" Command="{TemplateBinding ResetCommand}" HorizontalAlignment="Right"

@@ -16,6 +16,12 @@ public static class JobActions
 
     /// <summary>"Move To Job Queue" (OP-JOB-03).</summary>
     public const string Release = "release";
+
+    /// <summary>A new status from the status list of the screen (OP-JOB-04).</summary>
+    public const string ChangeStatus = "change_status";
+
+    /// <summary>"Cancel job" (OP-JOB-05).</summary>
+    public const string Cancel = "cancel";
 }
 
 /// <summary>The refusal codes of the job commands (plan 05, OP-JOB-01 to OP-JOB-03), besides the shared <see cref="ErrorCodes"/>.</summary>

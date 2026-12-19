@@ -281,6 +281,8 @@ public class Job : VersionedRow
     public string? CutSheetId { get; set; }
     public string? LaserId { get; set; }
     public DateOnly? LaserScheduleDate { get; set; }
+    /// <summary>OP-JOB-05: why the job was canceled. The demo has no audit log, so the job keeps it.</summary>
+    public string? CancelReason { get; set; }
 }
 
 public class SubJob : VersionedRow

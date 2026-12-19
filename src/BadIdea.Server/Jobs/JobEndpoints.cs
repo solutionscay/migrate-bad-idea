@@ -4,10 +4,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BadIdea.Server.Jobs;
 
-/// <summary>The API of Job Entry. A refusal of a command (409, 422) carries the job as it is now in "current".</summary>
+/// <summary>
+/// The API of Job Entry and of the Master Job Queue. A refusal of a command (409, 422) carries the job as it is now in
+/// "current".
+/// </summary>
 public static class JobEndpoints
 {
     public const string EntryView = "entry";
+    public const string MasterView = "master";
 
     public static void MapJobApi(this WebApplication app)
     {
@@ -15,9 +19,12 @@ public static class JobEndpoints
 
         api.MapGet("/jobs", (JobQueries queries, string? view, string? status, string? q, string? product,
                 [FromQuery(Name = "any_status")] bool? anyStatus) =>
-            view == EntryView
-                ? queries.ListAsync(status, anyStatus ?? false, q, product)
-                : throw Refusals.BadRequest($"The list needs view={EntryView}."));
+            view switch
+            {
+                EntryView => queries.ListAsync(status, anyStatus ?? false, q, product),
+                MasterView => queries.MasterListAsync(status, anyStatus ?? false, q, product),
+                _ => throw Refusals.BadRequest($"The list needs view={EntryView} or view={MasterView}."),
+            });
 
         api.MapGet("/jobs/entry-choices", (JobQueries queries) => queries.ChoicesAsync());
 
@@ -45,6 +52,47 @@ public static class JobEndpoints
                 var lines = await commands.ReleaseAsync(jobId, command);
                 log.LogInformation("Job {JobId} released with {Lines} lines.", jobId, lines);
             }));
+    }
+
+    /// <summary>The Master Job Queue and the status commands of all screens (OP-JOB-04, OP-JOB-05).</summary>
+    public static void MapJobStatusApi(this WebApplication app)
+    {
+        var api = app.MapGroup(ApiRoutes.Base);
+
+        api.MapGet("/jobs/{jobId:int}/master", async (int jobId, JobQueries queries) =>
+            await queries.MasterJobAsync(jobId) ?? throw Refusals.NotFound($"Job {jobId} does not exist."));
+
+        api.MapGet("/lookups/job-status-transitions", (string? screen, JobStatusCommands commands) => commands.ChoicesAsync(screen));
+
+        api.MapPost("/jobs/{jobId:int}/status", (int jobId, StatusCommand command, JobStatusCommands commands, JobQueries queries,
+                ILogger<JobStatusCommands> log) =>
+            RunMasterAsync(jobId, queries, async () =>
+            {
+                await commands.ChangeAsync(jobId, command);
+                log.LogInformation("Job {JobId}: status {Status} on screen {Screen}.", jobId, command.Status, command.Screen);
+            }));
+
+        api.MapPost("/jobs/{jobId:int}/cancel", (int jobId, CancelCommand command, JobStatusCommands commands, JobQueries queries,
+                ILogger<JobStatusCommands> log) =>
+            RunMasterAsync(jobId, queries, async () =>
+            {
+                await commands.CancelAsync(jobId, command);
+                log.LogInformation("Job {JobId} canceled.", jobId);
+            }));
+    }
+
+    private static async Task<MasterJobDetail> RunMasterAsync(int jobId, JobQueries queries, Func<Task> command)
+    {
+        try
+        {
+            await command();
+        }
+        catch (RefusedException e) when (e.Status is StatusCodes.Status409Conflict or StatusCodes.Status422UnprocessableEntity)
+        {
+            e.Current = await queries.MasterJobAsync(jobId);
+            throw;
+        }
+        return (await queries.MasterJobAsync(jobId))!;
     }
 
     private static async Task<JobEntryDetail> RunAsync(int jobId, JobQueries queries, Func<Task> command)

@@ -30,6 +30,7 @@ builder.Services.AddCutSheetApi();
 builder.Services.AddProductApi();
 builder.Services.AddScoped<JobQueries>();
 builder.Services.AddScoped<JobCommands>();
+builder.Services.AddScoped<JobStatusCommands>();
 // A body that is not valid JSON goes to ProblemMiddleware as bad_request, not as an empty 400.
 builder.Services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.ConfigureHttpJsonOptions(options => ApiJson.Configure(options.SerializerOptions));
@@ -58,6 +59,7 @@ app.MapLaserApi();
 app.MapCutSheetApi();
 app.MapJobApi();
 app.MapProductApi();
+app.MapJobStatusApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
 app.Run();
 return 0;

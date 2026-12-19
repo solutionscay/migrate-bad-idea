@@ -5,25 +5,36 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.Jobs;
 
-/// <summary>Reads for Job Entry: the list (OP-JOB-07, view entry) and one job with its lists and allowed_actions.</summary>
+/// <summary>
+/// Reads for Job Entry and the Master Job Queue: the list (OP-JOB-07, view entry or master) and one job with its lists
+/// and allowed_actions.
+/// </summary>
 public class JobQueries(ShopDb db, LaserQueries laser)
 {
+    /// <summary>BR-JOB-13: the default list of the Master Job Queue, In Queue, Pending and In Progress.</summary>
+    public const int FirstMasterSequence = 1, LastMasterSequence = 3;
+
     /// <summary>
-    /// BR-JOB-12: with no status, the jobs whose status has the sequence 0 or 1 (Entry and In Queue). With a status,
-    /// the jobs of that status. With anyStatus, all jobs (OD-06-13). The job number contains q; the product of the job
-    /// or of one of its lines contains product. Sorted by job number.
+    /// BR-JOB-12 (view entry): with no status, the jobs whose status has the sequence 0 or 1 (Entry and In Queue).
+    /// BR-JOB-13 (view master): the sequences 1 to 3. With a status, the jobs of that status. With anyStatus, all jobs
+    /// (OD-06-13). The job number contains q; the product of the job or of one of its lines contains product. Sorted by
+    /// job number.
     /// </summary>
-    public async Task<List<JobListRow>> ListAsync(string? status, bool anyStatus, string? q, string? product)
+    public Task<List<JobListRow>> ListAsync(string? status, bool anyStatus, string? q, string? product) =>
+        ListAsync(status, anyStatus, q, product, JobRelease.FirstReleaseSequence, JobRelease.LastReleaseSequence);
+
+    public Task<List<JobListRow>> MasterListAsync(string? status, bool anyStatus, string? q, string? product) =>
+        ListAsync(status, anyStatus, q, product, FirstMasterSequence, LastMasterSequence);
+
+    private async Task<List<JobListRow>> ListAsync(string? status, bool anyStatus, string? q, string? product, int first, int last)
     {
         var jobs = db.Jobs.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(status))
             jobs = jobs.Where(j => j.JobStatusId == status.Trim());
         else if (!anyStatus)
         {
-            var releasable = db.OrderStatuses
-                .Where(s => s.Sequence >= JobRelease.FirstReleaseSequence && s.Sequence <= JobRelease.LastReleaseSequence)
-                .Select(s => s.StatusId);
-            jobs = jobs.Where(j => releasable.Contains(j.JobStatusId!));
+            var shown = db.OrderStatuses.Where(s => s.Sequence >= first && s.Sequence <= last).Select(s => s.StatusId);
+            jobs = jobs.Where(j => shown.Contains(j.JobStatusId!));
         }
         if (!string.IsNullOrWhiteSpace(q)) jobs = jobs.Where(j => j.JobId.ToString().Contains(q.Trim()));
         if (!string.IsNullOrWhiteSpace(product))
@@ -74,6 +85,7 @@ public class JobQueries(ShopDb db, LaserQueries laser)
         List<string> actions = [JobActions.Update];
         if (!facts.HasLines) actions.Add(JobActions.ChangePart);
         if (release is null) actions.Add(JobActions.Release);
+        actions.AddRange(JobStatusRules.Actions(job));
 
         return new JobEntryDetail(
             job.JobId, job.RowVersion, job.JobStatusId, job.StartDate, job.Customer, job.Description, job.ShippingId,
@@ -81,6 +93,30 @@ public class JobQueries(ShopDb db, LaserQueries laser)
             job.CutSheetId, view.CutSheetDescription, view.CutSheetImageFileId, job.LaserId, facts.PartsPerSheet, sheetsNeeded,
             view.LaserTimePerSheetSeconds, sheetsNeeded * view.LaserTimePerSheetSeconds, parts, view.Lines, sheets, lasers,
             actions, facts.HasLines ? null : release?.Detail);
+    }
+
+    /// <summary>One job as the Master Job Queue shows it (UI-01).</summary>
+    public async Task<MasterJobDetail?> MasterJobAsync(int jobId)
+    {
+        var job = await db.Jobs.AsNoTracking().SingleOrDefaultAsync(j => j.JobId == jobId);
+        if (job is null) return null;
+        var lines = await (
+            from line in db.SubJobs
+            join product in db.Products on line.ProductId equals product.ProductId
+            where line.JobId == jobId
+            orderby line.ProductId
+            select new MasterLine(line.PartQuantity, line.ProductId, product.Description, line.PartsShipped, product.ImageFileId)).ToListAsync();
+        // BR-STATION-08: the "Completed" pseudo-process is not a task of the screen.
+        var tasks = await (
+            from task in db.SubJobTasks
+            join product in db.Products on task.ProductId equals product.ProductId
+            where task.JobId == jobId && task.ProcessId != Process.CompletedMarker
+            orderby task.ProductId, task.ProcessSequence, task.StatusSequence
+            select new JobTask(task.ProductId, product.Description, task.ProcessId, task.TaskStatusId)).ToListAsync();
+        List<string> actions = [JobActions.Update, .. JobStatusRules.Actions(job)];
+        return new MasterJobDetail(job.JobId, job.RowVersion, job.JobStatusId, job.Customer, job.Description, job.ShippingId,
+            job.Priority, job.DueDate, job.StartDate, job.ProductId, job.QuantityOrdered, job.CutSheetId, job.LaserId,
+            job.CancelReason, lines, tasks, actions);
     }
 
     public async Task<JobEntryChoices> ChoicesAsync() => new(
