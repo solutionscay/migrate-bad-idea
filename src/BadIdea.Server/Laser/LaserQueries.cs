@@ -1,5 +1,6 @@
 using BadIdea.Contracts;
 using BadIdea.Server.Data;
+using BadIdea.Server.Jobs;
 using Microsoft.EntityFrameworkCore;
 
 namespace BadIdea.Server.Laser;
@@ -84,9 +85,14 @@ public class LaserQueries(ShopDb db)
             job.DueDate, job.StartDate, job.Priority, job.ShippingId, laserStatus, job.LaserId, job.LaserScheduleDate,
             job.CutSheetId, sheet?.Description, sheet?.Notes, file, sheet?.MaterialId, sheet?.ImageFileId,
             sheets, average, sheets * average, runs.Sum(r => r.ElapsedSeconds ?? 0), lines, runs,
-            checks.Where(c => c.Refusal is null).Select(c => c.Action).ToList(),
+            // The laser commands, then the header edits of UI-07 (OP-JOB-02, and the status list with cancel of #7).
+            // A completed or canceled job keeps its header here.
+            [.. checks.Where(c => c.Refusal is null).Select(c => c.Action), .. HeaderActions(job)],
             blocked.Refusal is { } refusal ? new BlockedAction(blocked.Action, refusal.Code, refusal.Detail) : null);
     }
+
+    private static IEnumerable<string> HeaderActions(Job job) =>
+        JobStatusRules.CheckCanChange(job) is null ? [JobActions.Update, .. JobStatusRules.Actions(job)] : [];
 
     public async Task<List<LaserRun>> RunsAsync(int jobId)
     {

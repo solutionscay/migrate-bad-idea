@@ -17,8 +17,10 @@
     </Style>
   </UserControl.Styles>
   <StackPanel Spacing="4">
-    <Button Content="Cancel Job" Command="{Binding AskCancelCommand}" IsVisible="{Binding ShowCancelButton}" HorizontalAlignment="Right"
-            ToolTip.Tip="Cancels the job: it leaves all queues, and nothing is deleted" />
+    <Panel IsVisible="{Binding $parent[pages:JobCancelPanel].ShowsButton}">
+      <Button Content="Cancel Job" Command="{Binding AskCancelCommand}" IsVisible="{Binding ShowCancelButton}" HorizontalAlignment="Right"
+              ToolTip.Tip="Cancels the job: it leaves all queues, and nothing is deleted" />
+    </Panel>
     <!-- Compact, so that it fits in a narrow Job Detail at 1024x700: the reason and the two answers on one row. -->
     <StackPanel IsVisible="{Binding IsAskingCancel}" Spacing="4">
       <TextBlock Text="{Binding CancelQuestion}" TextWrapping="Wrap" FontWeight="SemiBold" />

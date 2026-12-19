@@ -19,7 +19,13 @@ public partial class LaserQueuePage : Page
         Queue.ClearingFilters += ClearFilterFields;
         Queue.SelectionChanged += OnQueueSelectionChanged;
         shell.PropertyChanged += OnShellChanged;
+        // Job Detail: Status (the list of the laser screen, BR-JOB-10), Due Date, Priority and Shipping (UI-07).
+        Header = new JobHeaderEditor(shell, StatusScreens.Queue);
+        Header.Changed += RefreshAsync;
     }
+
+    /// <summary>The Job Detail panel: the selected job and the edits of its header.</summary>
+    public JobHeaderEditor Header { get; }
 
     public override string Title => "Laser Queue";
     public override IReadOnlySet<string> Scopes { get; } = new HashSet<string> { ChangeScopes.Laser };
@@ -85,14 +91,17 @@ public partial class LaserQueuePage : Page
     public override void OnServerChanged()
     {
         Queue.Clear();
-        ClearJob();
+        ClearJob(keepMessage: false);
+        Header.OnServerChanged();
     }
 
-    private void ClearJob()
+    /// <param name="keepMessage">True when the job left the list (for example a complete or a cancel): its message stays.</param>
+    private void ClearJob(bool keepMessage)
     {
         Job = null;
+        Header.Show(null, keepTyped: false);
         CutSheetImage.Clear();
-        Message = null;
+        if (!keepMessage) Message = null;
     }
 
     /// <summary>Reads the list and the selected job again. The selection stays.</summary>
@@ -101,6 +110,7 @@ public partial class LaserQueuePage : Page
         await _refreshLock.WaitAsync();
         try
         {
+            await Header.LoadChoicesAsync(client); // before a job shows: its lists must have its values
             var completed = ShowCompleted;
             var rows = await client.LaserQueueAsync(completed);
             if (client != Shell.Client) return;
@@ -122,7 +132,7 @@ public partial class LaserQueuePage : Page
 
     private void OnQueueSelectionChanged(LaserQueueRow? row)
     {
-        if (row is null) ClearJob();
+        if (row is null) ClearJob(keepMessage: true);
         else if (row.JobId != Job?.JobId)
         {
             Message = null;
@@ -157,6 +167,7 @@ public partial class LaserQueuePage : Page
         // The laser became free or got a different job: the old refusal is no longer true.
         if (Job?.Blocked?.Detail is { } reason && reason == Message && reason != job.Blocked?.Detail) Message = null;
         Job = job;
+        Header.Show(job, keepTyped: true);
         await CutSheetImage.ShowAsync(client, job.CutSheetImageFileId);
     }
 

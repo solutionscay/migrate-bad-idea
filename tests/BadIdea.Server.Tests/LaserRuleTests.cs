@@ -66,7 +66,7 @@ public sealed class LaserRuleTests : IDisposable
         var completed = await Run(JobA, LaserActions.Complete);
         Assert.Equal(TaskStates.Completed, completed.LaserStatus);
         Assert.All(completed.LaserRuns, run => Assert.NotNull(run.TimeStop));
-        Assert.Empty(completed.AllowedActions);
+        Assert.DoesNotContain(completed.AllowedActions, a => a is LaserActions.Start or LaserActions.Resume or LaserActions.Pause or LaserActions.Complete);
 
         using var scope = _server.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ShopDb>();
