@@ -30,6 +30,7 @@ public partial class MainViewModel : ObservableObject
         {
             [PageKeys.Settings] = () => new SettingsPage(this),
             [PageKeys.LaserQueue] = () => new LaserQueuePage(this),
+            [PageKeys.CutSheetEntry] = () => new CutSheetEntryPage(this),
         };
     }
 

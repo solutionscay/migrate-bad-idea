@@ -12,5 +12,6 @@
   <Application.DataTemplates>
     <DataTemplate DataType="pages:SettingsPage"><pages:SettingsView /></DataTemplate>
     <DataTemplate DataType="pages:LaserQueuePage"><pages:LaserQueueView /></DataTemplate>
+    <DataTemplate DataType="pages:CutSheetEntryPage"><pages:CutSheetEntryView /></DataTemplate>
   </Application.DataTemplates>
 </Application>
