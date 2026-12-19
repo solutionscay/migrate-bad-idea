@@ -31,9 +31,13 @@ public partial class JobHeaderEditor : ObservableObject
             if (e.PropertyName == nameof(JobStatusEditor.IsAskingCancel) && Status.IsAskingCancel) Message = null; // the question takes its place
         };
         shell.PropertyChanged += OnShellChanged;
+        Sheet = new Printing.JobSheetButton(shell, Show);
     }
 
     public JobStatusEditor Status { get; }
+
+    /// <summary>"Print job sheet" (UI-11, OP-SYS-01) of the job of the panel. Its result shows under the fields.</summary>
+    public Printing.JobSheetButton Sheet { get; }
 
     /// <summary>The result of the last edit, under the fields of the panel. It stays when the job leaves the list (a cancel).</summary>
     [ObservableProperty] public partial string? Message { get; set; }
@@ -94,6 +98,7 @@ public partial class JobHeaderEditor : ObservableObject
         if (job is not null && job.JobId != Job?.JobId) Message = null;
         _showing = true;
         Job = job;
+        Sheet.JobId = job?.JobId;
         // A list must contain the value of the job, or it would clear the selection (and that would save).
         if (job?.ShippingId is { } shipping && !ShippingChoices.Contains(shipping)) ShippingChoices.Add(shipping);
         if (job?.Priority is { } priority && !PriorityChoices.Contains(priority)) PriorityChoices.Add(priority);

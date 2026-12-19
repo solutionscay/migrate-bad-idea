@@ -27,6 +27,27 @@ public sealed class JobSheetPrinter
 
     public JobSheet? LastSheet { get; private set; }
 
+    /// <summary>
+    /// A request of a button or of the question after Complete: shows the result. While one sheet is made, a second
+    /// request does nothing, so one click makes one file and opens it one time.
+    /// </summary>
+    public async Task PrintAsync(ShopClient? client, int jobId, Action<string, bool> show)
+    {
+        if (client is null || _busy) return;
+        _busy = true;
+        try
+        {
+            var result = await PrintAsync(client, jobId);
+            show(result.Text, result.Refusal);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private bool _busy;
+
     public async Task<PrintResult> PrintAsync(ShopClient client, int jobId)
     {
         JobSheet sheet;
