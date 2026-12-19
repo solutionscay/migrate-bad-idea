@@ -131,6 +131,9 @@ public sealed class TestServer : IDisposable
 
     public Uri Address { get; }
 
+    /// <summary>The database file of this server, for a test that changes a row without the API.</summary>
+    public string DatabasePath => Path.Combine(_folder, "test.db");
+
     public void Dispose()
     {
         Task.Run(_factory.Dispose).GetAwaiter().GetResult();

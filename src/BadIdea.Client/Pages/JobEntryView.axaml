@@ -1,0 +1,253 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:BadIdea.Client"
+             xmlns:api="using:BadIdea.Contracts"
+             xmlns:pages="using:BadIdea.Client.Pages"
+             xmlns:records="using:BadIdea.Client.Records"
+             xmlns:shared="using:BadIdea.Client.Shared"
+             x:Class="BadIdea.Client.Pages.JobEntryView"
+             x:DataType="pages:JobEntryPage">
+  <!-- UI-02, after the FileMaker layout 33 "Job Entry" (screenshot gmjl): the list on top, the panels of the selected
+       job below. The fields save themselves: a list when a value is selected, a text box on Enter or when the focus
+       leaves it. -->
+  <UserControl.Styles>
+    <!-- The fields in the panels have the height of the fields of the other screens. -->
+    <Style Selector="Border.panel TextBox, Border.panel ComboBox">
+      <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Height" Value="{DynamicResource FieldHeight}" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Border.panel TextBox"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+    <Style Selector="Border.panel ComboBox"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+    <Style Selector="Button.confirm">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="4,0" />
+    </Style>
+    <Style Selector="Border.panel TextBlock.label"><Setter Property="Margin" Value="4,0,4,0" /></Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*">
+    <records:RecordToolbar DataContext="{Binding Jobs}" />
+
+    <app:PageRows Grid.Row="1" Shares="3,6" Minimums="190,410">
+      <!-- Title, filters, New Job and the job list -->
+      <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="Auto,*">
+          <shared:FilterBlock Title="Job Entry" CompletedText="Any status" ShowCompleted="{Binding AnyStatus}" ResetCommand="{Binding ResetCommand}">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*,*,*">
+              <TextBlock Classes="label" Text="Job ID" />
+              <TextBox Grid.Column="1" Text="{Binding FilterJobId}" VerticalAlignment="Center" AutomationProperties.Name="Filter by job ID" />
+              <TextBlock Grid.Row="1" Classes="label" Text="Product" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FilterProduct}" VerticalAlignment="Center" AutomationProperties.Name="Filter by product" />
+              <TextBlock Grid.Row="2" Classes="label" Text="Status" />
+              <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Shell.OrderStatuses}" SelectedItem="{Binding FilterStatus}" VerticalAlignment="Center"
+                        HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Filter by status"
+                        ToolTip.Tip="Empty: the jobs in Entry and In Queue" />
+              <Button Grid.Row="3" Grid.ColumnSpan="2" Content="New Job" Command="{Binding NewJobCommand}" IsEnabled="{Binding CanAct}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"
+                      MinHeight="0" Padding="6,3"
+                      ToolTip.Tip="Makes a job with the next number, the status Entry and the date of today" />
+            </Grid>
+          </shared:FilterBlock>
+          <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <Grid RowDefinitions="Auto,*" MinWidth="880" Width="{Binding $parent[ScrollViewer].Viewport.Width}">
+              <Grid ColumnDefinitions="58,*,85,62,72,62,85,*,82,80" Margin="9,0,9,4">
+                <Button Classes="sort" DataContext="{Binding Jobs.Columns[0]}" />
+                <Button Classes="sort" Grid.Column="1" DataContext="{Binding Jobs.Columns[1]}" />
+                <Button Classes="sort" Grid.Column="2" DataContext="{Binding Jobs.Columns[2]}" />
+                <Button Classes="sort" Grid.Column="3" DataContext="{Binding Jobs.Columns[3]}" />
+                <Button Classes="sort" Grid.Column="4" DataContext="{Binding Jobs.Columns[4]}" />
+                <Button Classes="sort" Grid.Column="5" DataContext="{Binding Jobs.Columns[5]}" />
+                <Button Classes="sort" Grid.Column="6" DataContext="{Binding Jobs.Columns[6]}" />
+                <Button Classes="sort" Grid.Column="7" DataContext="{Binding Jobs.Columns[7]}" />
+                <Button Classes="sort" Grid.Column="8" DataContext="{Binding Jobs.Columns[8]}" />
+                <Button Classes="sort" Grid.Column="9" DataContext="{Binding Jobs.Columns[9]}" />
+              </Grid>
+              <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Jobs.Items}" SelectedItem="{Binding Jobs.Selected}" AutomationProperties.Name="Jobs">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="api:JobListRow">
+                    <Grid ColumnDefinitions="58,*,85,62,72,62,85,*,82,80">
+                      <TextBlock Text="{Binding JobId}" />
+                      <TextBlock Grid.Column="1" Text="{Binding Description}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="2" Text="{Binding ProductId}" Margin="0,0,4,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="3" Text="{Binding Priority}" />
+                      <TextBlock Grid.Column="4" Text="{Binding MinTask}" />
+                      <TextBlock Grid.Column="5" Text="{Binding TaskStatus}" />
+                      <TextBlock Grid.Column="6" Text="{Binding JobStatusId}" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="7" Text="{Binding Customer}" Margin="0,0,8,0" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="8" Text="{Binding StartDate, Converter={x:Static app:Format.Date}}" />
+                      <TextBlock Grid.Column="9" Text="{Binding DueDate, Converter={x:Static app:Format.Date}}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Grid.Row="1" Text="{Binding Jobs.EmptyText}" HorizontalAlignment="Center" />
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- The panels of the selected job. They scroll when the window is too low for them. -->
+      <ScrollViewer Margin="14">
+        <Grid MinHeight="340" Height="{Binding $parent[ScrollViewer].Viewport.Height}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" MinWidth="350" />
+            <ColumnDefinition Width="1*" MinWidth="370" />
+            <ColumnDefinition Width="1*" MinWidth="240" />
+          </Grid.ColumnDefinitions>
+
+          <!-- Job Detail, Item Detail -->
+          <Grid RowDefinitions="Auto,*" Margin="6">
+            <Border Classes="panel" IsEnabled="{Binding CanEdit}">
+              <Grid ColumnDefinitions="Auto,*,Auto,1.1*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Job Detail" />
+                <TextBlock Classes="label" Grid.Row="1" Text="Job ID" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.JobId}" />
+                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Status" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.JobStatusId}" FontWeight="SemiBold" />
+                <TextBlock Classes="label" Grid.Row="2" Text="Customer" />
+                <TextBox x:Name="CustomerBox" Classes="saves" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Customer}" AutomationProperties.Name="Customer" />
+                <TextBlock Classes="label" Grid.Row="3" Text="Description" />
+                <TextBox Classes="saves" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Description}" AutomationProperties.Name="Job description" />
+                <TextBlock Classes="label" Grid.Row="4" Text="Shipping" />
+                <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding Shipping}" SelectedItem="{Binding ShippingId}" AutomationProperties.Name="Shipping" />
+                <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Priority" />
+                <ComboBox Grid.Row="4" Grid.Column="3" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}" AutomationProperties.Name="Priority" />
+                <TextBlock Classes="label" Grid.Row="5" Text="Due Date" />
+                <TextBox Classes="saves" Grid.Row="5" Grid.Column="1" Text="{Binding DueDate}" AutomationProperties.Name="Due date"
+                         ToolTip.Tip="A date, for example 1/15/2027. Empty: no due date." />
+                <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Start Date" />
+                <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.StartDate, Converter={x:Static app:Format.Date}}" />
+              </Grid>
+            </Border>
+
+            <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
+              <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,*">
+                <TextBlock Classes="title" Grid.ColumnSpan="2" Text="Item Detail" />
+                <TextBlock Classes="label" Grid.Row="1" Text="Product ID" />
+                <ComboBox x:Name="ProductBox" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
+                          IsEnabled="{Binding CanChangePart}" AutomationProperties.Name="Product">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:ProductChoice"><TextBlock Text="{Binding ProductId}" /></DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Classes="label" Grid.Row="2" Text="Description" />
+                <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Content="{Binding Job.ProductDescription}" />
+                <TextBlock Classes="label" Grid.Row="3" Text="Order Quantity" />
+                <TextBox Classes="saves" Grid.Row="3" Grid.Column="1" Text="{Binding Quantity}" IsEnabled="{Binding CanChangePart}"
+                         HorizontalAlignment="Left" Width="90" HorizontalContentAlignment="Right" AutomationProperties.Name="Order quantity" />
+                <Border Grid.Row="4" Grid.ColumnSpan="2" Margin="0,6,0,0" Background="White" BorderBrush="#B3C0CA" BorderThickness="1">
+                  <Image Source="{Binding ProductImage.Image}" Margin="6" AutomationProperties.Name="Product image" />
+                </Border>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Cut Sheet Detail, parts on the sheet, Move To Job Queue -->
+          <Border Classes="panel" Grid.Column="1" Margin="6">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" IsEnabled="{Binding CanChangePart}">
+                <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Cut Sheet Detail" />
+                <TextBlock Classes="label" Grid.Row="1" Text="Cut Sheet" />
+                <ComboBox x:Name="CutSheetBox" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" ItemsSource="{Binding Job.CutSheetChoices}"
+                          SelectedItem="{Binding SelectedCutSheet}" PlaceholderText="{Binding Job.CutSheetChoices.Count, StringFormat='{}{0} cut sheets carry this part'}"
+                          AutomationProperties.Name="Cut sheet">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:CutSheetChoice"><TextBlock Text="{Binding CutSheetId}" /></DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Classes="label" Grid.Row="2" Text="Description" />
+                <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.CutSheetDescription}" />
+                <TextBlock Classes="label" Grid.Row="3" Text="Laser" />
+                <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" ItemsSource="{Binding Job.LaserChoices}" SelectedItem="{Binding LaserId}"
+                          AutomationProperties.Name="Laser" ToolTip.Tip="The lasers that have a program file for the cut sheet" />
+                <TextBlock Classes="label" Grid.Row="4" Text="Parts Per Sheet" />
+                <ContentControl Classes="field" Grid.Row="4" Grid.Column="1" Content="{Binding Job.PartsPerSheet}" />
+                <TextBlock Classes="label" Grid.Row="4" Grid.Column="2" Text="Sheets Needed" />
+                <ContentControl Classes="field" Grid.Row="4" Grid.Column="3" Content="{Binding Job.SheetsNeeded}" FontWeight="SemiBold" />
+                <TextBlock Classes="label" Grid.Row="5" Text="Avg Cut Time" />
+                <ContentControl Classes="field" Grid.Row="5" Grid.Column="1" Content="{Binding Job.LaserTimePerSheetSeconds, Converter={x:Static app:Format.Duration}}"
+                                ToolTip.Tip="The average time of a laser run of this cut sheet and program file" />
+                <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Est. Cut Time" />
+                <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" />
+              </Grid>
+
+              <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="0,8">
+                <Grid ColumnDefinitions="34,96,*" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Qty" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
+                  <TextBlock Classes="head" Grid.Column="2" Text="Product Description" />
+                </Grid>
+                <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Job.PartsOnSheet}" AutomationProperties.Name="Parts on this cut sheet">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:SheetPart">
+                      <Grid ColumnDefinitions="34,96,*">
+                        <TextBlock Text="{Binding Quantity}" />
+                        <TextBlock Grid.Column="1" Text="{Binding ProductId}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+
+              <StackPanel Grid.Row="3" Spacing="6">
+                <TextBlock Text="{Binding ReleaseNote}" IsVisible="{Binding ReleaseNote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="#7A4B00" TextWrapping="Wrap" />
+                <Border Classes="message" Classes.refusal="{Binding IsMessageRefusal}"
+                        IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+                <StackPanel IsEnabled="{Binding CanAct}" Spacing="6">
+                  <Button Classes="action" Content="Move To Job Queue" Command="{Binding AskReleaseCommand}" IsVisible="{Binding CanRelease}"
+                          ToolTip.Tip="Makes a line for each part on the cut sheet and the tasks of each line" />
+                  <StackPanel IsVisible="{Binding IsConfirmingRelease}" Spacing="6">
+                    <TextBlock Text="{Binding ReleaseQuestion}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <UniformGrid Rows="1">
+                      <Button Classes="confirm" Content="Yes, release" Command="{Binding ReleaseCommand}" />
+                      <Button Classes="confirm" Content="No" Command="{Binding CancelReleaseCommand}" />
+                    </UniformGrid>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- Cut sheet image, Job Queue (the lines after the release) -->
+          <Grid Grid.Column="2" RowDefinitions="3*,2*" Margin="6">
+            <shared:ImagePanel Title="Cut Sheet Image" Source="{Binding CutSheetImage.Image}" />
+            <Border Classes="panel" Grid.Row="1" Margin="0,12,0,0">
+              <Grid RowDefinitions="Auto,Auto,*">
+                <TextBlock Classes="title" Text="Job Queue" />
+                <Grid Grid.Row="1" ColumnDefinitions="34,96,*" Margin="9,0,9,4">
+                  <TextBlock Classes="head" Text="Qty" />
+                  <TextBlock Classes="head" Grid.Column="1" Text="Product ID" />
+                  <TextBlock Classes="head" Grid.Column="2" Text="Product Description" />
+                </Grid>
+                <ListBox Grid.Row="2" Classes="rows" ItemsSource="{Binding Job.Lines}" AutomationProperties.Name="Job queue lines">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="api:JobLine">
+                      <Grid ColumnDefinitions="34,96,*">
+                        <TextBlock Text="{Binding PartQuantity}" />
+                        <TextBlock Grid.Column="1" Text="{Binding ProductId}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding ProductDescription}" TextTrimming="CharacterEllipsis" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Text="Not in the job queue yet." HorizontalAlignment="Center" Foreground="#3D5366"
+                           IsVisible="{Binding IsNotReleased}" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </app:PageRows>
+  </Grid>
+</UserControl>
