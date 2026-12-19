@@ -1,6 +1,7 @@
 using BadIdea.Contracts;
 using BadIdea.Server.Data;
 using BadIdea.Server.Jobs;
+using BadIdea.Server.Scheduling;
 using BadIdea.Server.Times;
 using Microsoft.EntityFrameworkCore;
 
@@ -57,10 +58,6 @@ public class LaserQueries(ShopDb db)
 
         var laser = await db.Lasers.AsNoTracking().SingleOrDefaultAsync(l => l.LaserId == job.LaserId);
         var sheet = await db.CutSheets.AsNoTracking().SingleOrDefaultAsync(s => s.CutSheetId == job.CutSheetId);
-        var file = await db.CutSheetFiles.Where(f => f.CutSheetId == job.CutSheetId && f.LaserId == job.LaserId)
-            .Select(f => f.CutSheetFileId).SingleOrDefaultAsync();
-        var perSheet = await db.ProductsOnSheets.Where(p => p.CutSheetId == job.CutSheetId && p.ProductId == job.ProductId)
-            .Select(p => p.Quantity).SingleOrDefaultAsync();
         var tasks = await db.SubJobTasks.AsNoTracking().Where(t => t.JobId == jobId).ToListAsync();
         var lines = await (
             from line in db.SubJobs
@@ -70,11 +67,7 @@ public class LaserQueries(ShopDb db)
             select new JobLine(line.PartQuantity, line.ProductId, product.Description, line.PartsShipped)).ToListAsync();
         var runs = await RunsAsync(jobId);
 
-        // BR-JOB-03, BR-TIME-02, BR-TIME-03, BR-TIME-04. Only closed runs count (D-06).
-        int? sheets = job.QuantityOrdered is { } quantity && perSheet > 0 ? (int)Math.Ceiling(quantity / (double)perSheet) : null;
-        var fileRuns = file is null ? [] : await db.LaserRuns.AsNoTracking()
-            .Where(r => r.CutSheetId == job.CutSheetId && r.CutSheetFileId == file && r.TimeStop != null).ToListAsync();
-        double? average = fileRuns.Count == 0 ? null : fileRuns.Average(r => (r.TimeStop!.Value - r.TimeStart).TotalSeconds);
+        var (file, sheets, average) = await LaserEstimateAsync(job);
 
         var laserStatus = LaserRules.LaserStatus(tasks);
         string[] actions = [LaserActions.Start, LaserActions.Resume, LaserActions.Pause, LaserActions.Complete];
@@ -88,8 +81,28 @@ public class LaserQueries(ShopDb db)
             sheets, average, sheets * average, runs.Sum(r => r.ElapsedSeconds ?? 0), lines, runs,
             // The laser commands, then the header edits of UI-07 (OP-JOB-02, and the status list with cancel of #7).
             // A completed or canceled job keeps its header here.
-            [.. checks.Where(c => c.Refusal is null).Select(c => c.Action), .. HeaderActions(job), .. TimeRules.LaserActions(laserStatus)],
+            [.. checks.Where(c => c.Refusal is null).Select(c => c.Action), .. HeaderActions(job), .. TimeRules.LaserActions(laserStatus),
+                .. ScheduleChecks.JobActions(job, laserStatus)],
             blocked.Refusal is { } refusal ? new BlockedAction(blocked.Action, refusal.Code, refusal.Detail) : null);
+    }
+
+    /// <summary>
+    /// BR-JOB-03, BR-TIME-02, BR-TIME-03, BR-TIME-04: the program file of the sheet and laser, the sheets needed, and the
+    /// average time of a sheet. The estimate is sheets x average. Only closed runs count (D-06). The laser queue and the
+    /// laser schedule (BR-SCHED-01) use it.
+    /// </summary>
+    public async Task<(string? File, int? Sheets, double? Average)> LaserEstimateAsync(Job job)
+    {
+        var file = await db.CutSheetFiles.Where(f => f.CutSheetId == job.CutSheetId && f.LaserId == job.LaserId)
+            .Select(f => f.CutSheetFileId).SingleOrDefaultAsync();
+        var perSheet = await db.ProductsOnSheets.Where(p => p.CutSheetId == job.CutSheetId && p.ProductId == job.ProductId)
+            .Select(p => p.Quantity).SingleOrDefaultAsync();
+        int? sheets = job.QuantityOrdered is { } quantity && perSheet > 0 ? (int)Math.Ceiling(quantity / (double)perSheet) : null;
+        var fileRuns = file is null ? [] : await db.LaserRuns.AsNoTracking()
+            .Where(r => r.CutSheetId == job.CutSheetId && r.CutSheetFileId == file && r.TimeStop != null)
+            .Select(r => new { r.TimeStart, r.TimeStop }).ToListAsync();
+        double? average = fileRuns.Count == 0 ? null : fileRuns.Average(r => (r.TimeStop!.Value - r.TimeStart).TotalSeconds);
+        return (file, sheets, average);
     }
 
     private static IEnumerable<string> HeaderActions(Job job) =>
