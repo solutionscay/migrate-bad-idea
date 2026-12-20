@@ -19,6 +19,8 @@ public class FrameLayoutTests
     [
         PageKeys.MasterJobQueue, PageKeys.JobEntry, PageKeys.CutSheetEntry, PageKeys.PartEntry, PageKeys.LaserQueue,
         .. Stations.All.Select(s => PageKeys.Queue(s.ToLowerInvariant())),
+        PageKeys.LaserScheduling, // #11
+        .. Stations.All.Select(s => PageKeys.Scheduling(s.ToLowerInvariant())),
     ];
 
     /// <summary>At 2560x1440 the filter fields stay together at the top, on each page with a filter block.</summary>
@@ -256,6 +258,54 @@ public class FrameLayoutTests
         await UiSession.WaitForAsync(() => weld.TaskDetail is { JobId: 1006, ProductId: "BRENT2" } && weld.Times.CanOpen, "the time of 1006 BRENT2");
         weld.Times.OpenCommand.Execute(null);
         AssertFitsWithTheNotice(window, model, "weld, time editor", "Save");
+        window.Close();
+    });
+
+    /// <summary>
+    /// At 1024x700 with the notice of a lost connection, the date fields of #11 fit while they are in use: a refused date
+    /// shows the schedule message; on the queues it takes the place of the message of a command, and Pause and Complete show.
+    /// </summary>
+    [Fact]
+    public Task The_schedule_fields_and_their_message_fit_when_the_connection_is_lost_at_1024x700() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, laser) = await UiSession.OpenAsync(server, 1024, 700);
+        ToolTip.SetServiceEnabled(window, false);
+        model.SelectedOperator = model.Operators.First();
+        model.ConnectionText = "The connection to the server is lost. Trying again...";
+        model.HasConnectionProblem = true; // the notice of a lost connection, without a lost connection
+
+        await laser.StartCommand.ExecuteAsync(null); // the message of a command, and Pause and Complete
+        laser.Schedule.LaserDate = "not a date";
+        await laser.Schedule.SaveCommand.ExecuteAsync(null);
+        Assert.True(laser.Schedule.IsMessageRefusal, laser.Schedule.Message);
+        Assert.Null(laser.Message); // one message line: the schedule message took the place of "The laser started"
+        AssertFitsWithTheNotice(window, model, "laser queue, schedule message", "Pause", "Complete");
+
+        var weldKey = PageKeys.Queue("weld");
+        await OpenListPageAsync(window, model, weldKey);
+        var weld = (StationQueuePage)model.GetPage(weldKey);
+        await weld.StartCommand.ExecuteAsync(null);
+        weld.Date.Date = "not a date";
+        await weld.Date.SaveCommand.ExecuteAsync(null);
+        Assert.True(weld.Date.IsMessageRefusal, weld.Date.Message);
+        Assert.Null(weld.Message);
+        AssertFitsWithTheNotice(window, model, "weld queue, schedule message", "Pause", "Complete");
+
+        await OpenListPageAsync(window, model, PageKeys.LaserScheduling);
+        var laserSchedule = (LaserSchedulingPage)model.GetPage(PageKeys.LaserScheduling);
+        laserSchedule.Schedule.LaserDate = "not a date";
+        await laserSchedule.Schedule.SaveCommand.ExecuteAsync(null);
+        Assert.True(laserSchedule.Schedule.IsMessageRefusal, laserSchedule.Schedule.Message);
+        AssertFitsWithTheNotice(window, model, "laser scheduling, schedule message");
+
+        var weldScheduleKey = PageKeys.Scheduling("weld");
+        await OpenListPageAsync(window, model, weldScheduleKey);
+        var weldSchedule = (StationSchedulingPage)model.GetPage(weldScheduleKey);
+        weldSchedule.Date.Date = "not a date";
+        await weldSchedule.Date.SaveCommand.ExecuteAsync(null);
+        Assert.True(weldSchedule.Date.IsMessageRefusal, weldSchedule.Date.Message);
+        AssertFitsWithTheNotice(window, model, "weld scheduling, schedule message");
         window.Close();
     });
 
