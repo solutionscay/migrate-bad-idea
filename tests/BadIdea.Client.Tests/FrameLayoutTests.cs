@@ -209,6 +209,80 @@ public class FrameLayoutTests
         window.Close();
     });
 
+    /// <summary>
+    /// At 1024x700 with the notice of a lost connection, the panels that show only after an action also fit: the print
+    /// question after a Complete (#12) and the open time editor (#10), on the laser and on a station.
+    /// </summary>
+    [Fact]
+    public Task The_print_question_and_the_time_editor_fit_when_the_connection_is_lost_at_1024x700() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer();
+        var (window, model, laser) = await UiSession.OpenAsync(server, 1024, 700);
+        ToolTip.SetServiceEnabled(window, false);
+        model.Printer.Open = _ => Task.FromResult(true); // no PDF program opens
+        model.SelectedOperator = model.Operators.First();
+        model.ConnectionText = "The connection to the server is lost. Trying again...";
+        model.HasConnectionProblem = true; // the notice of a lost connection, without a lost connection
+
+        // The laser: the print question after Complete, then the time editor of the completed job.
+        laser.Queue.Selected = laser.Queue.Items.Single(r => r.JobId == 1018);
+        await UiSession.WaitForAsync(() => laser.Job?.JobId == 1018 && laser.Header.Job?.JobId == 1018, "1018");
+        await laser.StartCommand.ExecuteAsync(null);
+        await laser.CompleteCommand.ExecuteAsync(null);
+        Assert.True(laser.PrintQuestion.IsAsking);
+        AssertFitsWithTheNotice(window, model, "laser, print question", "Yes, print", "No, thanks");
+        laser.PrintQuestion.DeclineCommand.Execute(null);
+        laser.ShowCompleted = true;
+        await UiSession.WaitForAsync(() => laser.Queue.Items.Any(r => r.JobId == 1018), "the completed laser jobs");
+        laser.Queue.Selected = laser.Queue.Items.Single(r => r.JobId == 1018);
+        await UiSession.WaitForAsync(() => laser.Job?.JobId == 1018 && laser.Times.CanOpen, "the time of 1018");
+        laser.Times.OpenCommand.Execute(null);
+        AssertFitsWithTheNotice(window, model, "laser, time editor", "Save");
+
+        // A station: the print question after Complete, then the time editor of the completed task.
+        model.OpenPage(PageKeys.Queue("weld"));
+        var weld = (StationQueuePage)model.GetPage(PageKeys.Queue("weld"));
+        await UiSession.WaitForAsync(() => weld.Queue.Items.Any(r => r.JobId == 1006 && r.ProductId == "BRENT2") && weld.Header.Status.Choices.Count > 0, "the weld queue");
+        weld.Queue.Selected = weld.Queue.Items.Single(r => r.JobId == 1006 && r.ProductId == "BRENT2");
+        await UiSession.WaitForAsync(() => weld.TaskDetail is { JobId: 1006, ProductId: "BRENT2" } && weld.Header.Job?.JobId == 1006, "1006 BRENT2");
+        await weld.StartCommand.ExecuteAsync(null);
+        await weld.CompleteCommand.ExecuteAsync(null);
+        Assert.True(weld.PrintQuestion.IsAsking);
+        AssertFitsWithTheNotice(window, model, "weld, print question", "Yes, print", "No, thanks");
+        weld.PrintQuestion.DeclineCommand.Execute(null);
+        weld.ShowCompleted = true;
+        await UiSession.WaitForAsync(() => weld.Queue.Items.Any(r => r.JobId == 1006 && r.ProductId == "BRENT2"), "the completed weld tasks");
+        weld.Queue.Selected = weld.Queue.Items.Single(r => r.JobId == 1006 && r.ProductId == "BRENT2");
+        await UiSession.WaitForAsync(() => weld.TaskDetail is { JobId: 1006, ProductId: "BRENT2" } && weld.Times.CanOpen, "the time of 1006 BRENT2");
+        weld.Times.OpenCommand.Execute(null);
+        AssertFitsWithTheNotice(window, model, "weld, time editor", "Save");
+        window.Close();
+    });
+
+    /// <summary>With the notice: no panel of the current page scrolls, nothing is cut off, and each button shows in full.</summary>
+    private static void AssertFitsWithTheNotice(Window window, MainViewModel model, string what, params string[] mustShow)
+    {
+        UiSession.Settle(window);
+        Assert.True(model.ShowConnectionNotice);
+        var view = window.GetVisualDescendants().OfType<UserControl>().First(v => v.DataContext == model.CurrentPage && v.IsEffectivelyVisible); // the page, not a panel in it
+        var cut = LayoutCheck.CutOff(window, view);
+        Assert.True(cut.Count == 0, what + ": " + string.Join("\n", cut));
+        foreach (var scroll in view.GetVisualDescendants().OfType<ScrollViewer>()
+                     .Where(s => s.IsEffectivelyVisible && s.TemplatedParent is not (ListBox or TextBox)))
+            Assert.True(scroll.Extent.Height <= scroll.Viewport.Height + 0.5, $"{what}: the panels scroll: extent {scroll.Extent}, viewport {scroll.Viewport}.");
+        var buttons = view.GetVisualDescendants().OfType<Button>()
+            .Where(b => b.IsEffectivelyVisible && b.TemplatedParent is null && b.FindAncestorOfType<ListBoxItem>() is null).ToList();
+        foreach (var text in mustShow) Assert.Contains(buttons, b => b.Content as string == text);
+        foreach (var button in buttons)
+        {
+            var box = Box(window, button);
+            var visible = box.Intersect(new Rect(window.ClientSize));
+            foreach (var parent in button.GetVisualAncestors().OfType<Visual>())
+                if (parent.ClipToBounds && parent != window) visible = visible.Intersect(Box(window, parent));
+            Assert.True(visible.Height >= box.Height - 0.5 && visible.Width >= box.Width - 0.5, $"{what}: the button \"{button.Content}\" at {box} shows only {visible}.");
+        }
+    }
+
     /// <summary>Opens a list page and waits for its rows and the detail of its first row.</summary>
     private static async Task<Control> OpenListPageAsync(Window window, MainViewModel model, string key)
     {
