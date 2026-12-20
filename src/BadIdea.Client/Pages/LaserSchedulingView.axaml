@@ -13,7 +13,7 @@
   <Grid RowDefinitions="Auto,*">
     <records:RecordToolbar DataContext="{Binding Queue}" />
 
-    <app:PageRows Grid.Row="1" Shares="3,5" Minimums="170,334"> <!-- the panels fit at 1024x700 with the lost-connection notice -->
+    <app:PageRows Grid.Row="1" Shares="3,5" Minimums="170,384"> <!-- the panels fit at 1024x700 with the lost-connection notice and the schedule message; the list keeps 170 -->
       <!-- Title, filters and queue -->
       <Border Background="#D8DDE4" Padding="20,10" BorderBrush="White" BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="Auto,*">
@@ -87,7 +87,7 @@
           <Border Classes="panel" Grid.Column="2" Margin="6">
             <Grid RowDefinitions="Auto,Auto,*">
               <!-- The long ids wrap (Classes="wrap") and two short values share a row: the panel is narrow and low at 1024x700 -->
-              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                 <TextBlock Classes="title" Grid.ColumnSpan="4" Text="Laser Details" />
                 <TextBlock Classes="label" Grid.Row="1" Text="Laser Status" />
                 <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.LaserStatus}" FontWeight="SemiBold" />
@@ -105,19 +105,20 @@
                 <Border Classes="wrap" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3"><TextBlock Text="{Binding Job.CutSheetDescription}" /></Border>
                 <TextBlock Classes="label" Grid.Row="6" Text="Cut File" />
                 <Border Classes="wrap" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3"><TextBlock Text="{Binding Job.CutSheetFileId}" /></Border>
+                <!-- Material and the sheet quantity share a row, as the times below: the schedule message needs the room at 1024x700 with the notice -->
                 <TextBlock Classes="label" Grid.Row="7" Text="Material" />
-                <ContentControl Classes="field" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.MaterialId}" />
-                <TextBlock Classes="label" Grid.Row="8" Text="Sheet Qty" />
-                <ContentControl Classes="field" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.SheetsNeeded}" />
+                <ContentControl Classes="field" Grid.Row="7" Grid.Column="1" Content="{Binding Job.MaterialId}" />
+                <TextBlock Classes="label" Grid.Row="7" Grid.Column="2" Text="Qty" ToolTip.Tip="The number of sheets" />
+                <ContentControl Classes="field" Grid.Row="7" Grid.Column="3" Content="{Binding Job.SheetsNeeded}" AutomationProperties.Name="Sheet quantity" />
                 <!-- Average Cut Time (BR-TIME-03) and Est. Laser Time (BR-TIME-04) -->
-                <TextBlock Classes="label" Grid.Row="9" Text="Avg. Time" ToolTip.Tip="The average cut time of a sheet" />
-                <ContentControl Classes="field" Grid.Row="9" Grid.Column="1" Content="{Binding Job.LaserTimePerSheetSeconds, Converter={x:Static app:Format.Duration}}"
+                <TextBlock Classes="label" Grid.Row="8" Text="Avg. Time" ToolTip.Tip="The average cut time of a sheet" />
+                <ContentControl Classes="field" Grid.Row="8" Grid.Column="1" Content="{Binding Job.LaserTimePerSheetSeconds, Converter={x:Static app:Format.Duration}}"
                                 AutomationProperties.Name="Average cut time" />
-                <TextBlock Classes="label" Grid.Row="9" Grid.Column="2" Text="Est." ToolTip.Tip="The estimated laser time of the job" />
-                <ContentControl Classes="field" Grid.Row="9" Grid.Column="3" Content="{Binding Job.EstimatedSeconds, Converter={x:Static app:Format.Duration}}"
+                <TextBlock Classes="label" Grid.Row="8" Grid.Column="2" Text="Est." ToolTip.Tip="The estimated laser time of the job" />
+                <ContentControl Classes="field" Grid.Row="8" Grid.Column="3" Content="{Binding Job.EstimatedSeconds, Converter={x:Static app:Format.Duration}}"
                                 AutomationProperties.Name="Estimated laser time" />
-                <TextBlock Classes="label" Grid.Row="10" Text="Notes" />
-                <TextBlock Grid.Row="10" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Job.CutSheetNotes, TargetNullValue='No notes.'}"
+                <TextBlock Classes="label" Grid.Row="9" Text="Notes" />
+                <TextBlock Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Job.CutSheetNotes, TargetNullValue='No notes.'}"
                            TextTrimming="CharacterEllipsis" Margin="4,2" AutomationProperties.Name="Cut sheet notes" ToolTip.Tip="{Binding Job.CutSheetNotes}" />
               </Grid>
               <Border Grid.Row="1" Margin="0,4,0,0" Classes="message" Classes.refusal="{Binding Schedule.IsMessageRefusal}"
