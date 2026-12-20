@@ -45,7 +45,7 @@ public partial class StationSchedulingPage : Page
         Date = new TaskDateEditor(shell);
         Date.Changed += RefreshAsync;
         // UI-10: the product description, not the job description of layout 128 (product decision).
-        Day = new DaySchedule(shell, $"{station} Schedule", hasResource: false, "Product ID", "Product Description", item => item.ProductId,
+        Day = new DaySchedule(shell, $"{station} Schedule", hasResource: false, "Product ID", "Product", "Product Description", item => item.ProductId,
             (client, date, _) => client.StationDayAsync(station, date));
         Day.RowSelected += item => _ = SelectAsync(item.TaskId!.Value);
     }

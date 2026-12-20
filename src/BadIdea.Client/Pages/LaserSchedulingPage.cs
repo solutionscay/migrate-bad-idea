@@ -28,7 +28,7 @@ public partial class LaserSchedulingPage : Page
         Header.Changed += RefreshAsync;
         Schedule = new LaserScheduleEditor(shell);
         Schedule.Changed += RefreshAsync;
-        Day = new DaySchedule(shell, "Laser Schedule", hasResource: true, "Laser Status", "Description", item => item.Status,
+        Day = new DaySchedule(shell, "Laser Schedule", hasResource: true, "Laser Status", "Status", "Description", item => item.Status,
             (client, date, laser) => client.LaserDayAsync(date, laser!));
         Day.RowSelected += item => _ = SelectAsync(item.JobId);
     }

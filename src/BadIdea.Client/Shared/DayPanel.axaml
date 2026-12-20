@@ -46,23 +46,26 @@
       </Grid>
 
       <!-- Two lines for each row: the panel is narrow at 1024x700. The description is the second line. -->
-      <Grid Grid.Row="3" ColumnDefinitions="38,72,84,24,58" RowDefinitions="Auto,Auto" Margin="9,0,9,4">
-        <TextBlock Classes="head" Text="Job ID" TextTrimming="CharacterEllipsis" />
-        <TextBlock Classes="head" Grid.Column="1" Text="{Binding SecondHead}" TextTrimming="CharacterEllipsis" />
-        <TextBlock Classes="head" Grid.Column="2" Text="Due" TextTrimming="CharacterEllipsis" />
-        <TextBlock Classes="head" Grid.Column="3" Text="Priority" TextTrimming="CharacterEllipsis" ToolTip.Tip="Priority" />
-        <TextBlock Classes="head" Grid.Column="4" Text="Est. Time" TextTrimming="CharacterEllipsis" />
-        <TextBlock Classes="head" Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding DescriptionHead}" TextTrimming="CharacterEllipsis" FontStyle="Italic" />
+      <!-- #11: the panel is narrow at 1024x700. Short headers that show in full, each with its full name as a tooltip.
+           ListTable.FillWidth makes the widths of the header and the rows shares of the width, and gives a shortened row
+           text its tooltip. -->
+      <Grid Grid.Row="3" ColumnDefinitions="36,62,74,26,52" RowDefinitions="Auto,Auto" Margin="9,0,9,4">
+        <TextBlock Classes="head" Text="Job" ToolTip.Tip="Job ID" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="1" Text="{Binding SecondLabel}" ToolTip.Tip="{Binding SecondHead}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="2" Text="Due" ToolTip.Tip="Due Date" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="3" Text="Pri." ToolTip.Tip="Priority" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Column="4" Text="Est." ToolTip.Tip="Est. Time" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="head" Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding DescriptionHead}" ToolTip.Tip="{Binding DescriptionHead}" TextTrimming="CharacterEllipsis" FontStyle="Italic" />
       </Grid>
       <ListBox Grid.Row="4" Classes="rows" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="Day schedule">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="shared:DayRow">
-            <Grid ColumnDefinitions="38,72,84,24,58" RowDefinitions="Auto,Auto">
-              <TextBlock Text="{Binding Item.JobId}" TextTrimming="CharacterEllipsis" />
+            <Grid ColumnDefinitions="36,62,74,26,52" RowDefinitions="Auto,Auto">
+              <TextBlock Text="{Binding Item.JobId}" />
               <TextBlock Grid.Column="1" Text="{Binding Second}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
-              <TextBlock Grid.Column="2" Text="{Binding Item.DueDate, Converter={x:Static app:Format.Date}}" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
-              <TextBlock Grid.Column="3" Text="{Binding Item.Priority}" TextTrimming="CharacterEllipsis" />
-              <TextBlock Grid.Column="4" Text="{Binding Item.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="2" Text="{Binding Item.DueDate, Converter={x:Static app:Format.Date}}" />
+              <TextBlock Grid.Column="3" Text="{Binding Item.Priority}" />
+              <TextBlock Grid.Column="4" Text="{Binding Item.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" />
               <TextBlock Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding Item.Description}" TextTrimming="CharacterEllipsis" FontStyle="Italic"
                          Foreground="#3D5366" />
             </Grid>

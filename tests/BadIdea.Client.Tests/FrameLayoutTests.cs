@@ -176,6 +176,42 @@ public class FrameLayoutTests
     });
 
     /// <summary>
+    /// At 1024x700 the day panel of each scheduling screen (#11), with work for the shop's today: each column header
+    /// shows in full and has a tooltip with the column's full name, and a shortened text of a day row has a tooltip with
+    /// the full text; the other row texts (job, due date, priority, time) show in full.
+    /// </summary>
+    [Fact]
+    public Task The_day_panel_headers_show_in_full_and_its_rows_have_tooltips_at_1024x700() => UiSession.RunAsync(async () =>
+    {
+        using var server = new TestServer(("Seed:DemoStations", "true")); // work at each station for today
+        var (window, model, _) = await UiSession.OpenAsync(server, 1024, 700);
+        foreach (var key in ListPages.Where(k => k.StartsWith("scheduling/", StringComparison.Ordinal)))
+        {
+            var view = await OpenListPageAsync(window, model, key);
+            var panel = view.GetVisualDescendants().OfType<DayPanel>().Single();
+            var day = (DaySchedule)panel.DataContext!;
+            await UiSession.WaitForAsync(() => day.Rows.Count > 0, $"{key}: work for today");
+            UiSession.Settle(window);
+
+            var heads = panel.GetVisualDescendants().OfType<TextBlock>().Where(t => t.Classes.Contains("head") && t.IsEffectivelyVisible).ToList();
+            Assert.Equal(6, heads.Count);
+            foreach (var head in heads)
+            {
+                Assert.True(head.TextLayout.WidthIncludingTrailingWhitespace <= head.Bounds.Width + 0.5,
+                    $"{key}: the header \"{head.Text}\" needs {head.TextLayout.WidthIncludingTrailingWhitespace:0.#} and has {head.Bounds.Width:0.#}.");
+                Assert.True(ToolTip.GetTip(head) is string tip && tip.Length >= head.Text!.Length, $"{key}: the header \"{head.Text}\" has no tooltip with its name.");
+            }
+
+            var list = panel.GetVisualDescendants().OfType<ListBox>().Single();
+            foreach (var text in list.GetVisualDescendants().OfType<TextBlock>().Where(t => t.TextTrimming != Avalonia.Media.TextTrimming.None && t.IsEffectivelyVisible))
+                Assert.True(Equals(text.Text, ToolTip.GetTip(text)), $"{key}: the day row text \"{text.Text}\" has the tooltip \"{ToolTip.GetTip(text)}\".");
+            foreach (var text in list.GetVisualDescendants().OfType<TextBlock>().Where(t => t.TextTrimming == Avalonia.Media.TextTrimming.None && t.IsEffectivelyVisible && !string.IsNullOrEmpty(t.Text)))
+                Assert.True(text.TextLayout.WidthIncludingTrailingWhitespace <= text.Bounds.Width + 0.5, $"{key}: the day row text \"{text.Text}\" is cut off: it needs {text.TextLayout.WidthIncludingTrailingWhitespace:0.#} and has {text.Bounds.Width:0.#}.");
+        }
+        window.Close();
+    });
+
+    /// <summary>
     /// At 1024x700 with the notice of a lost connection, the panels of each list page do not scroll and each button of
     /// the page shows in full: PageRows takes the missing height from each part, also on the screens added after #17.
     /// </summary>

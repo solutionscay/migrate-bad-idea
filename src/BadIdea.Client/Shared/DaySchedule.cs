@@ -30,8 +30,9 @@ public partial class DaySchedule : ObservableObject
 
     /// <param name="title">"Laser Schedule" or "Brake Schedule".</param>
     /// <param name="hasResource">True on the laser screen: the person picks the laser.</param>
-    /// <param name="secondHead">The header of the second column.</param>
-    public DaySchedule(MainViewModel shell, string title, bool hasResource, string secondHead, string descriptionHead,
+    /// <param name="secondHead">The full name of the second column: its tooltip.</param>
+    /// <param name="secondLabel">The header of the second column, short enough for the panel at 1024x700.</param>
+    public DaySchedule(MainViewModel shell, string title, bool hasResource, string secondHead, string secondLabel, string descriptionHead,
         Func<DayItem, string?> second, Func<ShopClient, DateOnly, string?, Task<ScheduleDay>> load)
     {
         _shell = shell;
@@ -40,12 +41,14 @@ public partial class DaySchedule : ObservableObject
         Title = title;
         HasResource = hasResource;
         SecondHead = secondHead;
+        SecondLabel = secondLabel;
         DescriptionHead = descriptionHead;
     }
 
     public string Title { get; }
     public bool HasResource { get; }
     public string SecondHead { get; }
+    public string SecondLabel { get; }
     public string DescriptionHead { get; }
 
     /// <summary>The day. At the start the shop's today, from the server (#11): not the day of this computer.</summary>
