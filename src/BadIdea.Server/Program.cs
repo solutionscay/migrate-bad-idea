@@ -50,10 +50,12 @@ builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(optio
 
 var app = builder.Build();
 app.Services.GetRequiredService<ShopClock>(); // a wrong Shop:TimeZone stops the start with its message
+// #13: an end before the server runs disposes the app first: the console logger writes from a queue, and a process
+// that ends without the dispose can lose the message that says why.
 if (ResetCommand.IsAsked(args))
-    return await ResetCommand.RunAsync(app, args); // #13: "BadIdea.Server reset" deletes and loads the data, then ends
+    return await EndAsync(await ResetCommand.RunAsync(app, args)); // "BadIdea.Server reset" deletes and loads the data, then ends
 if (!DatabaseLock.TakeForServer(app))
-    return 1; // #13: one server for each database file, and no reset while it runs
+    return await EndAsync(1); // one server for each database file, and no reset while it runs
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
@@ -84,5 +86,11 @@ app.MapScheduleApi();
 app.MapHub<EventsHub>(ApiRoutes.Hub);
 app.Run();
 return 0;
+
+async Task<int> EndAsync(int code)
+{
+    await app.DisposeAsync();
+    return code;
+}
 
 public partial class Program;
