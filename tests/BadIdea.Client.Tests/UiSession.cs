@@ -125,6 +125,7 @@ public sealed class TestServer : IDisposable
     {
         _factory = new WebApplicationFactory<global::Program>().WithWebHostBuilder(host =>
             host.UseSetting("Database:Path", Path.Combine(_folder, "test.db"))
+                .UseSetting("Seed:DemoStations", "false") // #13: the tests count the jobs of the export and of the laser demo
                 .UseSetting("Urls", "http://127.0.0.1:0")); // else "Urls" of appsettings.json (port 5080) wins over UseKestrel(0)
         _factory.UseKestrel(0); // a free port on the loopback address
         Task.Run(_factory.StartServer).GetAwaiter().GetResult();

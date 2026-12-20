@@ -1,10 +1,28 @@
-# Builds the server, the client and the tests, and runs all tests, on each push and pull request.
+# Builds the server, the client and the tests, and runs the tests.
+# On a push to main and on a pull request: all server tests and a small client smoke set (about 1 to 2 minutes).
+# The full client suite (about 9 minutes on a runner) runs only by hand: Actions tab, "Build and test",
+# "Run workflow", with "full" checked.
 # The client tests show the real window without a screen (Avalonia.Headless with Skia), so no display is needed.
 name: Build and test
 
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - "filemaker-source/screenshots/**"
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - "filemaker-source/screenshots/**"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the whole client suite, not only the smoke set
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +41,11 @@ jobs:
       # The test servers watch no files: a runner can have a low inotify limit.
       DOTNET_USE_POLLING_FILE_WATCHER: "1"
       DOTNET_hostBuilder__reloadConfigOnChange: "false"
+      # The smoke set: every page opens from the navigation bar (PageTests), and nothing is cut off and the page fills
+      # the window at each size (LayoutTests, FrameLayoutTests), which is where dates and other texts of the runner's
+      # culture showed; TestServerTests checks the test server itself.
+      CLIENT_SMOKE: >-
+        FullyQualifiedName~BadIdea.Client.Tests.PageTests|FullyQualifiedName~BadIdea.Client.Tests.LayoutTests|FullyQualifiedName~BadIdea.Client.Tests.FrameLayoutTests|FullyQualifiedName~BadIdea.Client.Tests.TestServerTests
     steps:
       - uses: actions/checkout@v4
 
@@ -36,8 +59,16 @@ jobs:
       - name: Build
         run: dotnet build BadIdea.slnx --no-restore --configuration Release
 
-      - name: Test
-        run: dotnet test BadIdea.slnx --no-build --configuration Release --logger trx --results-directory TestResults
+      - name: Server tests
+        run: dotnet test tests/BadIdea.Server.Tests --no-build --configuration Release --logger trx --results-directory TestResults
+
+      - name: Client smoke tests
+        if: ${{ !inputs.full }}
+        run: dotnet test tests/BadIdea.Client.Tests --no-build --configuration Release --filter "$CLIENT_SMOKE" --logger trx --results-directory TestResults
+
+      - name: All client tests
+        if: ${{ inputs.full }}
+        run: dotnet test tests/BadIdea.Client.Tests --no-build --configuration Release --logger trx --results-directory TestResults
 
       - name: Keep the test results
         if: failure()

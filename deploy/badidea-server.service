@@ -1,0 +1,27 @@
+# The demo server as a systemd service, without Docker. It starts with the host and again after a crash.
+# Install (as root), from a folder with the published server (see the README, "Deploy the server"):
+#   useradd --system --no-create-home badidea
+#   cp -r publish/server /opt/badidea-server
+#   cp deploy/badidea-server.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now badidea-server
+# Reset the data: systemctl stop badidea-server, then
+#   runuser -u badidea -- env Database__Path=/var/lib/badidea-server/badidea.db /opt/badidea-server/BadIdea.Server reset
+# then systemctl start badidea-server.
+# There is no sign-in: open the port only on a private network or a VPN, never on the internet.
+[Unit]
+Description=Bad Idea demo server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=badidea
+# /var/lib/badidea-server, owned by the user above. The database stays there when the program is replaced.
+StateDirectory=badidea-server
+Environment=Urls=http://0.0.0.0:5080
+Environment=Database__Path=/var/lib/badidea-server/badidea.db
+ExecStart=/opt/badidea-server/BadIdea.Server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

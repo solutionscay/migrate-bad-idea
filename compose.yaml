@@ -1,0 +1,17 @@
+# The demo server on one host: docker compose up -d --build
+# The container starts again after a crash and after a restart of the host (when the Docker service starts with the
+# host, as it does by default). The database is in the volume badidea-data and stays when the container is replaced.
+# There is no sign-in: publish the port only on a private network or a VPN, never on the internet.
+services:
+  server:
+    build: .
+    image: badidea-server
+    restart: unless-stopped
+    ports:
+      # Set BADIDEA_PORT to use a different port on the host, for example BADIDEA_PORT=5090 docker compose up -d
+      - "${BADIDEA_PORT:-5080}:8080"
+    volumes:
+      - badidea-data:/data
+
+volumes:
+  badidea-data:
