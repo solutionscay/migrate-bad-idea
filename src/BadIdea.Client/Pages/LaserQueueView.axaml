@@ -88,10 +88,14 @@
                 <!-- #10: "Edit Time Worked", after the laser step is complete as in FileMaker (OP-TIME-01) -->
                 <Button Grid.ColumnSpan="4" Content="Edit Time Worked" Command="{Binding Times.OpenCommand}" IsVisible="{Binding Times.CanOpen}" HorizontalAlignment="Left"
                         VerticalAlignment="Top" FontSize="12" Padding="8,1" MinHeight="0" AutomationProperties.Name="Edit Time Worked" />
-                <TextBlock Classes="label" Grid.Row="1" Text="Laser Status" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="1" Content="{Binding Job.LaserStatus}" FontWeight="SemiBold" />
-                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Laser" />
-                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.LaserId}" />
+                <!-- #11: the laser and the laser date can change while the server permits it (OP-SCHED-01). The laser list is in
+                     the wider first column, and the labels of that column are short: its arrow needs the room at 1024x700. -->
+                <TextBlock Classes="label" Grid.Row="1" Text="Laser" />
+                <ComboBox Classes="edit" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Schedule.LaserChoices}" SelectedItem="{Binding Schedule.LaserId}"
+                          IsEnabled="{Binding Schedule.CanEditLaser}" AutomationProperties.Name="Laser"
+                          ToolTip.Tip="The lasers with a program file for the cut sheet." />
+                <TextBlock Classes="label" Grid.Row="1" Grid.Column="2" Text="Laser Status" />
+                <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding Job.LaserStatus}" FontWeight="SemiBold" />
                 <TextBlock Classes="label" Grid.Row="2" Text="Cut Sheet" />
                 <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Job.CutSheetId}" />
                 <TextBlock Classes="label" Grid.Row="3" Text="Description" />
@@ -102,12 +106,14 @@
                 <ContentControl Classes="field" Grid.Row="5" Grid.Column="1" Content="{Binding Job.MaterialId}" />
                 <TextBlock Classes="label" Grid.Row="5" Grid.Column="2" Text="Sheet Qty" />
                 <ContentControl Classes="field" Grid.Row="5" Grid.Column="3" Content="{Binding Job.SheetsNeeded}" />
-                <TextBlock Classes="label" Grid.Row="6" Text="Avg. Laser Time" />
+                <TextBlock Classes="label" Grid.Row="6" Text="Avg. Time" ToolTip.Tip="The average laser time of a sheet" />
                 <ContentControl Classes="field" Grid.Row="6" Grid.Column="1" Content="{Binding Job.LaserTimePerSheetSeconds, Converter={x:Static app:Format.Duration}}" />
                 <TextBlock Classes="label" Grid.Row="6" Grid.Column="2" Text="Est. Time" />
                 <ContentControl Classes="field" Grid.Row="6" Grid.Column="3" Content="{Binding Job.EstimatedSeconds, Converter={x:Static app:Format.Duration}}" />
                 <TextBlock Classes="label" Grid.Row="7" Text="Laser Date" />
-                <ContentControl Classes="field" Grid.Row="7" Grid.Column="1" Content="{Binding Job.LaserScheduleDate, Converter={x:Static app:Format.Date}}" />
+                <TextBox Classes="edit" Grid.Row="7" Grid.Column="1" Text="{Binding Schedule.LaserDate}" IsEnabled="{Binding Schedule.CanEditDate}"
+                         shared:CommitBox.Command="{Binding Schedule.SaveCommand}" AutomationProperties.Name="Laser date"
+                         ToolTip.Tip="A date. It saves when you press Enter or leave the box. Empty: no laser date." />
                 <TextBlock Classes="label" Grid.Row="7" Grid.Column="2" Text="Actual Time" IsVisible="{Binding IsLaserComplete}" />
                 <ContentControl Classes="field" Grid.Row="7" Grid.Column="3" IsVisible="{Binding IsLaserComplete}"
                                 Content="{Binding Job.ActualLaserSeconds, Converter={x:Static app:Format.Duration}}" />
@@ -128,6 +134,11 @@
                     </MultiBinding>
                   </Border.IsVisible>
                   <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+                <Border Classes="message" Classes.refusal="{Binding Schedule.IsMessageRefusal}"
+                        IsVisible="{Binding Schedule.Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Schedule.Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive"
+                             AutomationProperties.Name="Schedule message" />
                 </Border>
               </StackPanel>
 

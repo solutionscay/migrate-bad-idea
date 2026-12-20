@@ -151,7 +151,10 @@
                 <ContentControl Classes="field" Grid.Row="1" Grid.Column="3" Content="{Binding TaskDetail.EstimatedSeconds, Converter={x:Static app:Format.Duration}}"
                                 AutomationProperties.Name="Estimated time" />
                 <TextBlock Classes="label" Grid.Row="2" Text="{Binding DateLabel}" />
-                <ContentControl Classes="field" Grid.Row="2" Grid.Column="1" Content="{Binding TaskDetail.ScheduleDate, Converter={x:Static app:Format.Date}}" />
+                <!-- #11: the date can change while the server permits it (OP-SCHED-02) -->
+                <TextBox Classes="edit" Grid.Row="2" Grid.Column="1" Text="{Binding Date.Date}" IsEnabled="{Binding Date.CanEdit}"
+                         shared:CommitBox.Command="{Binding Date.SaveCommand}" AutomationProperties.Name="{Binding DateLabel}"
+                         ToolTip.Tip="A date. It saves when you press Enter or leave the box. Empty: no date." />
                 <TextBlock Classes="label" Grid.Row="2" Grid.Column="2" Text="Actual Time" />
                 <ContentControl Classes="field" Grid.Row="2" Grid.Column="3" Content="{Binding TaskDetail.ActualSeconds, Converter={x:Static app:Format.Duration}}"
                                 AutomationProperties.Name="Actual time" />
@@ -172,6 +175,11 @@
                     </MultiBinding>
                   </Border.IsVisible>
                   <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+                <Border Classes="message" Classes.refusal="{Binding Date.IsMessageRefusal}"
+                        IsVisible="{Binding Date.Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding Date.Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive"
+                             AutomationProperties.Name="Schedule message" />
                 </Border>
               </StackPanel>
 

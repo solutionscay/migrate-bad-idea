@@ -1,6 +1,7 @@
 using BadIdea.Contracts;
 using BadIdea.Server.Data;
 using BadIdea.Server.Laser;
+using BadIdea.Server.Scheduling;
 using BadIdea.Server.Times;
 using Microsoft.EntityFrameworkCore;
 
@@ -54,7 +55,7 @@ public class StationQueries(ShopDb db, TimeQueries times)
         var entries = await TimesAsync(task);
         var hasOpenEntry = entries.Any(t => t.TimeStop is null);
         var actions = TaskActions.All.Where(a => StationRules.Check(a, job, task, lineAt, hasOpenEntry) is null)
-            .Concat(TimeRules.TaskActions(task)).ToList();
+            .Concat(TimeRules.TaskActions(task)).Concat(ScheduleChecks.TaskActions(job, task)).ToList();
         var average = await times.AverageAsync(task.ProductId, task.ProcessId);
 
         // Items on Order with the process where each line is (UI-08), or "Completed".

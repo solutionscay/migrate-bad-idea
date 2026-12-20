@@ -44,7 +44,12 @@ public partial class StationQueuePage : Page
         Times = new TimeEditor(shell, hasQuantity: true, (client, id, edit) => client.EditTaskTimeAsync(id, edit));
         Times.Changed += RefreshAsync;
         PrintQuestion = new Printing.SheetQuestion(shell, Show);
+        Date = new TaskDateEditor(shell);
+        Date.Changed += RefreshAsync;
     }
+
+    /// <summary>The station date of the task (OP-SCHED-02, #11), while the server permits the edit.</summary>
+    public TaskDateEditor Date { get; }
 
     /// <summary>The Time Worked list of the task and "Edit Time Worked" (OP-TIME-01, #10). Always permitted at a station.</summary>
     public TimeEditor Times { get; }
@@ -154,6 +159,7 @@ public partial class StationQueuePage : Page
         TaskDetail = null;
         Header.Show(null, keepTyped: false);
         Times.Clear();
+        Date.Show(null, keepTyped: false);
         ShowPanel(null);
         if (!keepMessage) Message = null;
     }
@@ -226,6 +232,7 @@ public partial class StationQueuePage : Page
         _showingPanel = false;
         if (job is not null) Header.Show(job, keepTyped: true);
         Times.Show(task.Times, task.AllowedActions.Contains(TimeActions.EditTimes), keepTyped: sameTask);
+        Date.Show(task, keepTyped: sameTask);
         ShowPanel(task.Panel, sameTask ? SelectedItem?.Id : null);
         await ShowImageAsync(client);
     }
