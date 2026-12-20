@@ -1,11 +1,10 @@
 # The demo delivery (#13): the server image and the client packages.
 # Artifacts only: this workflow makes no release and publishes nothing. Download the packages from the run page.
+# It runs only by hand (Actions tab, "Delivery", "Run workflow"): three system runners and a Docker build are not
+# needed on every push.
 name: Delivery
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:

@@ -110,7 +110,7 @@ Start a second client to see the live updates.
 
 #### Client packages
 
-The client is a desktop program, not a web app. The [Delivery workflow](.github/workflows/delivery.yml) makes a package for each system. A package contains .NET, so the computer needs no .NET installation. Open the latest run of the workflow on the Actions tab, and download the artifact for your system (sign in to GitHub to download):
+The client is a desktop program, not a web app. The [Delivery workflow](.github/workflows/delivery.yml) makes a package for each system. A package contains .NET, so the computer needs no .NET installation. The workflow does not run on each push: to make packages, open the Actions tab, select **Delivery**, and click **Run workflow** (this needs write access to the repository). When the run is done, download the artifact for your system from the run page (sign in to GitHub to download):
 
 | System | Artifact | Start |
 |---|---|---|
