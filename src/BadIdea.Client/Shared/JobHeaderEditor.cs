@@ -142,12 +142,17 @@ public partial class JobHeaderEditor : ObservableObject
             IsWorking = true;
             try
             {
-                await client.UpdateJobAsync(job.JobId, new JobFields
+                var saved = await client.UpdateJobAsync(job.JobId, new JobFields
                 {
                     Version = job.Version, Customer = job.Customer, Description = job.Description,
                     ShippingId = ShippingId, Priority = Priority, DueDate = dueDate,
                     ProductId = job.ProductId, QuantityOrdered = job.QuantityOrdered, CutSheetId = job.CutSheetId, LaserId = job.LaserId,
                 });
+                // The saved values and the new version show before the lock opens (#24). Enter saves, the box is
+                // disabled while it saves and loses the focus, and that save waits here: it must find nothing changed,
+                // not send the old version. The screen reads the whole job again after this.
+                if (Job?.JobId == saved.JobId)
+                    Show(job with { Version = saved.Version, ShippingId = saved.ShippingId, Priority = saved.Priority, DueDate = saved.DueDate }, keepTyped: false);
                 Show($"Job {job.JobId} is saved.", false);
             }
             catch (JobRefusedException e)
