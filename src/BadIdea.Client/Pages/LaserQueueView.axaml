@@ -118,12 +118,13 @@
               <StackPanel Grid.Row="2" Spacing="6" Margin="0,0,0,8">
                 <TextBlock Text="{Binding BlockedNote}" IsVisible="{Binding BlockedNote, Converter={x:Static ObjectConverters.IsNotNull}}"
                            Foreground="#7A4B00" TextWrapping="Wrap" />
-                <!-- While the print question asks, it takes the place of the message, as the Complete question does -->
+                <!-- The print question takes the place of the message, as the Complete question does; the open time editor has its own message line -->
                 <Border Classes="message" Classes.refusal="{Binding IsMessageRefusal}">
                   <Border.IsVisible>
                     <MultiBinding Converter="{x:Static BoolConverters.And}">
                       <Binding Path="Message" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
                       <Binding Path="!PrintQuestion.IsAsking" />
+                      <Binding Path="!Times.IsOpen" />
                     </MultiBinding>
                   </Border.IsVisible>
                   <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive" />
