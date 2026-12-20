@@ -58,7 +58,7 @@ public static class ResetCommand
         await scope.ServiceProvider.GetRequiredService<Seeder>().RunAsync();
         if (jobs > 0)
         {
-            var added = await LargeData.AddJobsAsync(db, jobs);
+            var added = await LargeData.AddJobsAsync(db, jobs, scope.ServiceProvider.GetRequiredService<ShopClock>().Today);
             log.LogInformation("Reset: {Added} generated jobs added; the database has {Jobs} jobs.", added, await db.Jobs.CountAsync());
         }
         log.LogInformation("Reset complete. Start the server again.");

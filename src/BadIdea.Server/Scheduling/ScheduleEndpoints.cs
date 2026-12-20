@@ -14,6 +14,9 @@ public static class ScheduleEndpoints
     {
         var api = app.MapGroup(ApiRoutes.Base);
 
+        // The shop's day (#11): the schedule screens open on it, not on the day of the client computer.
+        api.MapGet("/shop/day", (ShopClock clock) => new ShopDay(clock.Today, clock.Zone.Id));
+
         // OP-SCHED-03 (A#42, A#43): the work of one day.
         api.MapGet("/schedule/laser", (ScheduleQueries queries, DateOnly? date, [FromQuery(Name = "laser_id")] string? laserId) =>
             queries.LaserDayAsync(date ?? throw Refusals.BadRequest("The request has no date."),

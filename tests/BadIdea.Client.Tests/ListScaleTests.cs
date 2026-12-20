@@ -31,7 +31,7 @@ public class ListScaleTests(ITestOutputHelper output)
         await Task.Run(async () =>
         {
             await using var db = new ShopDb(new DbContextOptionsBuilder<ShopDb>().UseSqlite($"Data Source={server.DatabasePath}").Options);
-            await LargeData.AddJobsAsync(db, 1000);
+            await LargeData.AddJobsAsync(db, 1000, DateOnly.FromDateTime(DateTime.Now)); // the shop day of the test server: its local zone
         });
         using var http = new HttpClient { BaseAddress = server.Address };
         var laserCount = (await http.GetFromJsonAsync<List<LaserQueueRow>>("/api/v1/laser-queue", ApiJson.Options))!.Count;

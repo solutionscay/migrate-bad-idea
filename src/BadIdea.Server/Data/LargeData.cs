@@ -14,7 +14,8 @@ public static class LargeData
 {
     /// <summary>Adds jobs until the database has <paramref name="total"/> jobs.</summary>
     /// <returns>The number of jobs added.</returns>
-    public static async Task<int> AddJobsAsync(ShopDb db, int total)
+    /// <param name="today">The shop's day (<see cref="ShopClock"/>).</param>
+    public static async Task<int> AddJobsAsync(ShopDb db, int total, DateOnly today)
     {
         var count = await db.Jobs.CountAsync();
         if (count >= total) return 0;
@@ -25,7 +26,6 @@ public static class LargeData
         var steps = await DemoData.Steps.ReadAsync(db);
         string[] stations = ["Brake", "Weld", "Blast", "Tap", "Finishing"];
         var random = new Random(13);
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var nextJobId = await db.Jobs.MaxAsync(j => j.JobId) + 1;
 
         await using var transaction = await db.Database.BeginTransactionAsync();

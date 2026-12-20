@@ -50,3 +50,6 @@ public record DayItem(
 /// </summary>
 /// <param name="Resource">The laser ("Ventis 2") or the process ("Brake").</param>
 public record ScheduleDay(DateOnly Date, string Resource, IReadOnlyList<DayItem> Items, double TotalSeconds, bool Full);
+
+/// <summary>The shop's day (#11): the date in the shop's time zone, and the id of that zone.</summary>
+public record ShopDay(DateOnly Date, string TimeZone);

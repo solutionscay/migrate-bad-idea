@@ -9,7 +9,7 @@ namespace BadIdea.Server.Jobs;
 /// Create, edit and release a job (OP-JOB-01 to OP-JOB-03). Each command runs in <see cref="CommandRunner"/>: one
 /// transaction that starts with BEGIN IMMEDIATE, so two requests at the same time run one after the other.
 /// </summary>
-public class JobCommands(ShopDb db, CommandRunner runner)
+public class JobCommands(ShopDb db, CommandRunner runner, ShopClock clock)
 {
     /// <summary>OP-JOB-01, BR-JOB-01: the server gives the number (D-24: one more than the highest), the status Entry and today.</summary>
     /// <returns>The new job number.</returns>
@@ -20,7 +20,7 @@ public class JobCommands(ShopDb db, CommandRunner runner)
         await runner.RunAsync("the new job", async changes =>
         {
             jobId = (await db.Jobs.MaxAsync(j => (int?)j.JobId) ?? 0) + 1;
-            var job = new Job { JobId = jobId, JobStatusId = JobStates.Entry, StartDate = DateOnly.FromDateTime(DateTime.Now) };
+            var job = new Job { JobId = jobId, JobStatusId = JobStates.Entry, StartDate = clock.Today }; // the shop's day (#11)
             db.Add(job);
             await ApplyAsync(job, fields, isNew: true, hasLines: false);
             await db.SaveChangesAsync();

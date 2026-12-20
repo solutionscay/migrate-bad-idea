@@ -344,6 +344,39 @@ public class SchedulingTests
 
     // ---------------------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The day panels open on the shop's today from the server (#11), not on the day of the client computer. The shop
+    /// is in a time zone whose date is not the date here: Kiritimati (UTC+14) and Pago Pago (UTC-11) are always on
+    /// different dates, so one of them differs from this computer's date.
+    /// </summary>
+    [Fact]
+    public Task The_day_panels_open_on_the_shop_day_of_the_server() => UiSession.RunAsync(async () =>
+    {
+        var here = DateOnly.FromDateTime(DateTime.Now);
+        var zone = new[] { "Pacific/Kiritimati", "Pacific/Pago_Pago" }
+            .First(id => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, TimeZoneInfo.FindSystemTimeZoneById(id)).DateTime) != here);
+        using var server = new TestServer(("Shop:TimeZone", zone));
+        var (_, model, _) = await OpenAsync(server);
+        var shop = await Task.Run(() => model.Client!.ShopDayAsync());
+        Assert.NotEqual(here, shop.Date);
+
+        var laser = await OpenLaserAsync(model);
+        await UiSession.WaitForAsync(() => laser.Day.Day is not null, "the laser day");
+        Assert.Equal(shop.Date, laser.Day.Date);
+        Assert.Equal(shop.Date, laser.Day.Day!.Date);
+
+        model.OpenPage(PageKeys.Scheduling("weld"));
+        var weld = (StationSchedulingPage)model.GetPage(PageKeys.Scheduling("weld"));
+        await UiSession.WaitForAsync(() => weld.Day.Day is not null, "the Weld day");
+        Assert.Equal(shop.Date, weld.Day.Day!.Date);
+
+        // A day that the person picks stays: a refresh does not take the panel back to today.
+        laser.Day.NextDayCommand.Execute(null);
+        await UiSession.WaitForAsync(() => laser.Day.Day?.Date == shop.Date.AddDays(1), "the next day");
+        await laser.RefreshAsync(model.Client!);
+        Assert.Equal(shop.Date.AddDays(1), laser.Day.Date);
+    });
+
     private static async Task<(MainWindow Window, MainViewModel Model, LaserQueuePage Laser)> OpenAsync(TestServer server, int width = 1400, int height = 860)
     {
         var opened = await UiSession.OpenAsync(server, width, height);

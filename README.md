@@ -61,6 +61,9 @@ At the first start, the database is empty and the server loads the FileMaker exp
 | Database file | `Database__Path` | `data/badidea.db` in the working folder |
 | Add six demo jobs at the first start | `Seed__DemoQueue` | `true` |
 | Add demo work in Entry and at each station at the first start | `Seed__DemoStations` | `true` |
+| Time zone of the shop (an IANA id, for example `America/Chicago`) | `Shop__TimeZone` | the time zone of the server computer |
+
+The shop's day is the date in that time zone. The server uses it for "today": the start date of a new job, the dates of the demo work, and the day that Laser Scheduling and Station Scheduling open on. A client in another time zone still opens on the shop's day. Set `Shop__TimeZone` when the server computer is not in the shop's time zone, for example in a container, which runs on UTC (`BADIDEA_TIMEZONE=America/Chicago docker compose up -d`). A name that is not a time zone stops the server at the start.
 
 In the export, the laser step of every released job is complete, so the real laser queue is empty. For that reason the first start adds six demo jobs, 1018 to 1023. Each one repeats a real job. Select "Task Complete" in the client to see the original jobs.
 
@@ -71,7 +74,7 @@ The export also leaves Job Entry and some station queues without work, so the fi
 | 1024 | Job Entry, status Entry | "Demo: ready to release": click Move To Job Queue |
 | 1025 to 1029 | Brake, Weld, Blast, Tap and Finishing Queue | "Demo: waiting at …": the laser is done, and the next task of each line is Ready, scheduled for today |
 
-"Scheduled for today" is the schedule date of the task, which the station queues show. The scheduling screens come later (#11).
+"Scheduled for today" is the schedule date of the task, which the station queues and Station Scheduling show. The laser demo jobs are scheduled on their laser for today, so Laser Scheduling shows them too. "Today" is the shop's day (`Shop__TimeZone`).
 
 ### Reset the data
 

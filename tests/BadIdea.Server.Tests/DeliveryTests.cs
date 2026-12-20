@@ -5,6 +5,7 @@ using BadIdea.Contracts;
 using BadIdea.Server.Data;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BadIdea.Server.Tests;
 
@@ -14,7 +15,7 @@ namespace BadIdea.Server.Tests;
 /// </summary>
 public class DeliveryTests
 {
-    private static readonly DateOnly Today = DateOnly.FromDateTime(DateTime.UtcNow);
+    private static readonly DateOnly Today = DateOnly.FromDateTime(DateTime.Now); // the shop day of a test server without Shop:TimeZone (#11)
 
     /// <summary>
     /// After the first start: a job in Entry that a person can release, the laser demo jobs, and at each station a job
@@ -128,7 +129,7 @@ public class DeliveryTests
     public async Task The_large_data_set_has_jobs_at_each_step_and_keeps_the_rules()
     {
         using var server = new TestHost(("Seed:DemoStations", "true"));
-        await server.WithDbAsync(async db => Assert.Equal(1000 - 23, await LargeData.AddJobsAsync(db, 1000)));
+        await server.WithDbAsync(async db => Assert.Equal(1000 - 23, await LargeData.AddJobsAsync(db, 1000, ShopToday(server))));
 
         await server.WithDbAsync(async db =>
         {
@@ -159,7 +160,7 @@ public class DeliveryTests
 
         // The same number gives the same data.
         using var again = new TestHost(("Seed:DemoStations", "true"));
-        await again.WithDbAsync(db => LargeData.AddJobsAsync(db, 1000));
+        await again.WithDbAsync(db => LargeData.AddJobsAsync(db, 1000, ShopToday(again)));
         string Fingerprint(TestHost host) => host.Scoped(db => string.Join(";", db.Jobs.OrderBy(j => j.JobId).AsEnumerable()
             .Select(j => $"{j.JobId} {j.JobStatusId} {j.Customer} {j.QuantityOrdered} {j.ProductId} {j.DueDate}")));
         Assert.Equal(Fingerprint(server), Fingerprint(again));
@@ -257,4 +258,6 @@ public class DeliveryTests
         connection.Open();
         return connection;
     }
+
+    private static DateOnly ShopToday(TestHost host) => host.Services.GetRequiredService<ShopClock>().Today;
 }

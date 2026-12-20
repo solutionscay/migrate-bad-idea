@@ -13,6 +13,9 @@ public class ScheduleRefusedException(string message, string code, object? curre
 /// <summary>The calls of scheduling (OP-SCHED-01 to OP-SCHED-03, #11).</summary>
 public sealed partial class ShopClient
 {
+    /// <summary>The shop's day (#11): the date in the server's time zone, or in Shop:TimeZone.</summary>
+    public Task<ShopDay> ShopDayAsync() => GetAsync<ShopDay>("shop/day");
+
     public Task<ScheduleDay> LaserDayAsync(DateOnly date, string laserId) =>
         GetAsync<ScheduleDay>($"schedule/laser?date={date:yyyy-MM-dd}&laser_id={Uri.EscapeDataString(laserId)}");
 

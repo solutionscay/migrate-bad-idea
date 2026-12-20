@@ -15,9 +15,9 @@ public static class DemoData
     private static readonly (string Process, int Source)[] StationJobs =
         [("Brake", 1006), ("Weld", 1014), ("Blast", 1009), ("Tap", 1015), ("Finishing", 1008)];
 
-    public static async Task AddAsync(ShopDb db)
+    /// <param name="today">The shop's day (<see cref="ShopClock"/>).</param>
+    public static async Task AddAsync(ShopDb db, DateOnly today)
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var now = DateTime.UtcNow;
         var nextJobId = await db.Jobs.MaxAsync(j => j.JobId) + 1;
         var steps = await Steps.ReadAsync(db);
@@ -37,9 +37,8 @@ public static class DemoData
     }
 
     /// <summary>
-    /// The schedule date of a task that the demo makes Ready. Today the station queues show task.schedule_date, and
-    /// nothing else schedules a task. #11 (scheduling): when it adds its own schedule, set it here, so that the demo
-    /// work is "scheduled for today" in that screen too.
+    /// The schedule date of a task that the demo makes Ready: the date that the station queues and Station Scheduling
+    /// (#11) show. The demo work is scheduled for the shop's today, so it shows in Station Scheduling at the start.
     /// </summary>
     public static DateOnly? Schedule(DateOnly day) => day;
 

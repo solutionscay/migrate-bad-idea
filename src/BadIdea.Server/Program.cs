@@ -1,4 +1,5 @@
 using BadIdea.Contracts;
+using BadIdea.Server;
 using BadIdea.Server.Api;
 using BadIdea.Server.CutSheets;
 using BadIdea.Server.Data;
@@ -25,6 +26,8 @@ builder.Services.AddDbContext<ShopDb>((services, options) =>
     options.UseSqlite(new SqliteConnectionStringBuilder { DataSource = path }.ToString());
 });
 builder.Services.AddSingleton<LoadReport>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<ShopClock>(); // #11: the shop's day, Shop:TimeZone
 builder.Services.AddScoped<Seeder>();
 builder.Services.AddScoped<CommandRunner>();
 builder.Services.AddScoped<LaserQueries>();
@@ -46,6 +49,7 @@ builder.Services.ConfigureHttpJsonOptions(options => ApiJson.Configure(options.S
 builder.Services.AddSignalR().AddJsonProtocol(options => ApiJson.Configure(options.PayloadSerializerOptions));
 
 var app = builder.Build();
+app.Services.GetRequiredService<ShopClock>(); // a wrong Shop:TimeZone stops the start with its message
 if (ResetCommand.IsAsked(args))
     return await ResetCommand.RunAsync(app, args); // #13: "BadIdea.Server reset" deletes and loads the data, then ends
 if (!DatabaseLock.TakeForServer(app))

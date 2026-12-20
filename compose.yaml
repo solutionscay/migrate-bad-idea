@@ -10,6 +10,10 @@ services:
     ports:
       # Set BADIDEA_PORT to use a different port on the host, for example BADIDEA_PORT=5090 docker compose up -d
       - "${BADIDEA_PORT:-5080}:8080"
+    environment:
+      # The container runs on UTC: set the shop's time zone (an IANA id), for example BADIDEA_TIMEZONE=America/Chicago.
+      # Empty: the time zone of the container. See "Shop__TimeZone" in the README.
+      Shop__TimeZone: ${BADIDEA_TIMEZONE:-}
     volumes:
       - badidea-data:/data
 

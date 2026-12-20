@@ -10,7 +10,7 @@ namespace BadIdea.Server.Data;
 /// Creates the database and, when it is new, loads the real FileMaker export from the seed folder in one transaction.
 /// Each row that the load skips, repairs or adds goes to <see cref="LoadReport"/> and to the log, one line for each row.
 /// </summary>
-public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger<Seeder> log)
+public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ShopClock clock, ILogger<Seeder> log)
 {
     private readonly string _seedDir = Path.Combine(AppContext.BaseDirectory, "seed");
     private readonly Dictionary<(string Table, string RowId), StoredFile> _files = [];
@@ -40,7 +40,7 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
         if (config.GetValue("Seed:DemoQueue", true))
             await AddDemoJobsAsync();
         if (config.GetValue("Seed:DemoStations", true))
-            await DemoData.AddAsync(db); // #13: a job in Entry and work at each station
+            await DemoData.AddAsync(db, clock.Today); // #13: a job in Entry and work at each station
         await transaction.CommitAsync();
         log.LogInformation("Load complete: {Jobs} jobs, {Tasks} tasks, {Runs} laser runs. {Skipped} rows skipped, {Repaired} repaired, {Added} added.",
             await db.Jobs.CountAsync(), await db.SubJobTasks.CountAsync(), await db.LaserRuns.CountAsync(),
@@ -359,7 +359,7 @@ public class Seeder(ShopDb db, IConfiguration config, LoadReport report, ILogger
     private async Task AddDemoJobsAsync()
     {
         int[] sources = [1006, 1008, 1009, 1010, 1014, 1015];
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = clock.Today; // the shop's day (#11), not the UTC date
         var nextJobId = await db.Jobs.MaxAsync(j => j.JobId) + 1; // 1018, the next serial value in FileMaker
 
         foreach (var sourceId in sources)

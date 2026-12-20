@@ -24,6 +24,9 @@ public partial class DaySchedule : ObservableObject
     private readonly Func<DayItem, string?> _second;
     private readonly SemaphoreSlim _loadLock = new(1);
     private bool _selecting;
+    private ShopClient? _shopDayOf; // the server whose shop day the panel has read
+    private bool _dayMoved;         // the person picked a day: the panel keeps it
+    private bool _settingShopDay;
 
     /// <param name="title">"Laser Schedule" or "Brake Schedule".</param>
     /// <param name="hasResource">True on the laser screen: the person picks the laser.</param>
@@ -45,7 +48,7 @@ public partial class DaySchedule : ObservableObject
     public string SecondHead { get; }
     public string DescriptionHead { get; }
 
-    /// <summary>The day. Today at the start.</summary>
+    /// <summary>The day. At the start the shop's today, from the server (#11): not the day of this computer.</summary>
     [ObservableProperty, NotifyPropertyChangedFor(nameof(SelectedDate), nameof(TotalLabel), nameof(DateText))]
     public partial DateOnly Date { get; set; } = DateOnly.FromDateTime(DateTime.Today);
 
@@ -112,6 +115,18 @@ public partial class DaySchedule : ObservableObject
         await _loadLock.WaitAsync();
         try
         {
+            if (_shopDayOf != client)
+            {
+                var shop = await client.ShopDayAsync();
+                if (client != _shell.Client) return;
+                _shopDayOf = client;
+                if (!_dayMoved)
+                {
+                    _settingShopDay = true;
+                    Date = shop.Date;
+                    _settingShopDay = false;
+                }
+            }
             var (date, resource) = (Date, Resource);
             if (HasResource && resource is null)
             {
@@ -139,6 +154,8 @@ public partial class DaySchedule : ObservableObject
         Resources.Clear();
         Resource = null;
         Error = null;
+        _shopDayOf = null; // the new server's day
+        _dayMoved = false;
     }
 
     private void Show(ScheduleDay? day)
@@ -154,7 +171,12 @@ public partial class DaySchedule : ObservableObject
 
     private Task RefreshAsync() => _shell.Client is { } client ? RefreshAsync(client) : Task.CompletedTask;
 
-    partial void OnDateChanged(DateOnly value) => _ = RefreshAsync();
+    partial void OnDateChanged(DateOnly value)
+    {
+        if (_settingShopDay) return; // the read of the day follows in the same refresh
+        _dayMoved = true;
+        _ = RefreshAsync();
+    }
     partial void OnResourceChanged(string? value) => _ = RefreshAsync();
 
     partial void OnSelectedChanged(DayRow? value)

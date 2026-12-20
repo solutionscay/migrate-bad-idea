@@ -121,12 +121,16 @@ public sealed class TestServer : IDisposable
     private readonly WebApplicationFactory<global::Program> _factory;
     private readonly string _folder = Directory.CreateTempSubdirectory("badidea-client-test-").FullName;
 
-    public TestServer()
+    /// <param name="settings">More server settings, for example Shop:TimeZone.</param>
+    public TestServer(params (string Key, string Value)[] settings)
     {
         _factory = new WebApplicationFactory<global::Program>().WithWebHostBuilder(host =>
+        {
             host.UseSetting("Database:Path", Path.Combine(_folder, "test.db"))
                 .UseSetting("Seed:DemoStations", "false") // #13: the tests count the jobs of the export and of the laser demo
-                .UseSetting("Urls", "http://127.0.0.1:0")); // else "Urls" of appsettings.json (port 5080) wins over UseKestrel(0)
+                .UseSetting("Urls", "http://127.0.0.1:0"); // else "Urls" of appsettings.json (port 5080) wins over UseKestrel(0)
+            foreach (var (key, value) in settings) host.UseSetting(key, value);
+        });
         _factory.UseKestrel(0); // a free port on the loopback address
         Task.Run(_factory.StartServer).GetAwaiter().GetResult();
         Address = _factory.ClientOptions.BaseAddress;
