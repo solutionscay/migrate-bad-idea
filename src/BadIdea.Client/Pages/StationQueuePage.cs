@@ -46,6 +46,8 @@ public partial class StationQueuePage : Page
         PrintQuestion = new Printing.SheetQuestion(shell, Show);
         Date = new TaskDateEditor(shell);
         Date.Changed += RefreshAsync;
+        // One message line at a time: a message of the date editor takes the place of the message of a command (see Show).
+        Date.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(TaskDateEditor.Message) && Date.Message is not null) Message = null; };
     }
 
     /// <summary>The station date of the task (OP-SCHED-02, #11), while the server permits the edit.</summary>
@@ -340,6 +342,7 @@ public partial class StationQueuePage : Page
 
     private void Show(string text, bool refusal)
     {
+        Date.Message = null; // the newer message takes the place of the older
         IsMessageRefusal = refusal;
         Message = text;
     }

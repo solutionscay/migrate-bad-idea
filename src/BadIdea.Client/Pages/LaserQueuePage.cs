@@ -27,6 +27,8 @@ public partial class LaserQueuePage : Page
         PrintQuestion = new Printing.SheetQuestion(shell, Show);
         Schedule = new LaserScheduleEditor(shell);
         Schedule.Changed += RefreshAsync;
+        // One message line at a time: a message of the schedule editor takes the place of the message of a command (see Show).
+        Schedule.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(LaserScheduleEditor.Message) && Schedule.Message is not null) Message = null; };
     }
 
     /// <summary>The laser and the laser date of the job (OP-SCHED-01, #11), while the server permits the edit.</summary>
@@ -244,6 +246,7 @@ public partial class LaserQueuePage : Page
 
     private void Show(string text, bool refusal)
     {
+        Schedule.Message = null; // the newer message takes the place of the older
         IsMessageRefusal = refusal;
         Message = text;
     }
