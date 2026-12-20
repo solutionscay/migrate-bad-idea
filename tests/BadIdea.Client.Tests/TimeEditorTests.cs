@@ -181,7 +181,9 @@ public class TimeEditorTests
         Assert.Equal(typed, Box(window, "Edit start").Text);
         Assert.Same(brake.TaskDetail!.Times[1], brake.Times.Selected);
         UiSession.Click(window, Button(window, "Save"));
-        await UiSession.WaitForAsync(() => brake.Times.Message == "The time record is saved.", "the second save");
+        // The message comes with the answer of the save; the list shows the new start after the refresh that follows.
+        await UiSession.WaitForAsync(() => brake.Times.Message == "The time record is saved."
+            && brake.TaskDetail?.Times[1].TimeStart is { } start && Math.Abs((start - record.TimeStart.AddSeconds(-90)).TotalSeconds) < 1, "the second save and the refresh");
         Assert.Equal(record.TimeStart.AddSeconds(-90), brake.TaskDetail!.Times[1].TimeStart, TimeSpan.FromSeconds(1));
 
         // A correction in a different client: the list shows it without a click, the selected record stays.
